@@ -1,0 +1,1109 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Crop Farming Form</title>
+        <!-- Bootstrap CSS -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+        />
+        <!-- Font Awesome -->
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+        />
+
+        <style>
+    :root {
+        --primary-green: #28a745;
+        --secondary-green: #20c997;
+        --light-green: #d4edda;
+        --dark-green: #155724;
+    }
+
+    body {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        min-height: 100vh;
+    }
+
+    .main-container {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        margin: 2rem auto;
+        padding: 2rem;
+        max-width: 1200px;
+    }
+
+    .form-header {
+        text-align: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 3px solid var(--primary-green);
+    }
+
+    .form-header h2 {
+        color: var(--primary-green);
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+        color: var(--primary-green);
+        font-weight: 600;
+        margin: 2rem 0 1rem 0;
+        padding: 0.75rem 1rem;
+        background: var(--light-green);
+        border-left: 4px solid var(--primary-green);
+        border-radius: 0 8px 8px 0;
+        display: flex;
+        align-items: center;
+    }
+
+    .section-title i {
+        margin-right: 0.5rem;
+        font-size: 1.2rem;
+    }
+
+    .question-section {
+        margin-bottom: 2rem;
+        padding: 1.5rem;
+        border-radius: 12px;
+        background: #f8f9fa;
+        border: 1px solid #e9ecef;
+    }
+
+    .question-title {
+        color: var(--dark-green);
+        font-weight: 600;
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+    }
+
+    .conditional-section {
+        animation: fadeIn 0.3s ease-in-out;
+        border: 2px dashed var(--secondary-green);
+        border-radius: 10px;
+        padding: 1.5rem;
+        margin: 1rem 0;
+        background: rgba(32, 201, 151, 0.05);
+    }
+
+    .conditional-section h5 {
+        color: var(--secondary-green);
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+    }
+
+    .conditional-section h5:before {
+        content: "✓";
+        background: var(--secondary-green);
+        color: white;
+        border-radius: 50%;
+        width: 25px;
+        height: 25px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 0.5rem;
+        font-size: 0.9rem;
+        font-weight: bold;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .btn-primary {
+        background: linear-gradient(
+            45deg,
+            var(--primary-green),
+            var(--secondary-green)
+        );
+        border: none;
+        border-radius: 25px;
+        padding: 12px 30px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+        transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+        background: linear-gradient(45deg, #218838, #1abc9c);
+    }
+
+    .card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        margin-bottom: 1.5rem;
+    }
+
+    .card-body {
+        padding: 1.5rem;
+    }
+
+    /* Checkbox and radio styling - More compact */
+    .form-check {
+        padding: 8px 10px;
+        margin-bottom: 8px;
+        background: white;
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        position: relative;
+    }
+
+    .form-check:hover {
+        border-color: var(--primary-green);
+        background-color: rgba(40, 167, 69, 0.05);
+    }
+
+    .form-check:has(.form-check-input:checked) {
+        background-color: rgba(40, 167, 69, 0.08);
+        border-color: var(--primary-green);
+    }
+
+    .form-check-input {
+        width: 20px;
+        height: 20px;
+        margin-right: 10px;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    .form-check-input:checked {
+        background-color: var(--primary-green);
+        border-color: var(--primary-green);
+    }
+
+    .form-check-input:focus {
+        box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+    }
+
+    .form-check-label {
+        cursor: pointer;
+        font-weight: 500;
+        color: #495057;
+        user-select: none;
+        flex-grow: 1;
+        line-height: 1.4;
+        margin: 0;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        font-size: 0.95rem;
+    }
+
+    .form-control,
+    .form-select {
+        border-radius: 8px;
+        border: 2px solid #e9ecef;
+        transition: border-color 0.3s ease;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: var(--primary-green);
+        box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.1);
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #495057;
+        margin-bottom: 0.5rem;
+    }
+
+    .btn-outline-success {
+        border: 2px solid var(--secondary-green);
+        color: var(--secondary-green);
+        background: transparent;
+        border-radius: 25px;
+        padding: 10px 20px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .btn-outline-success:hover {
+        background: var(--secondary-green);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(32, 201, 151, 0.3);
+    }
+
+    .btn-outline-danger {
+        border: 2px solid #dc3545;
+        color: #dc3545;
+        background: transparent;
+        border-radius: 20px;
+        padding: 5px 15px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    .btn-outline-danger:hover {
+        background: #dc3545;
+        color: white;
+        transform: translateY(-1px);
+        box-shadow: 0 3px 10px rgba(220, 53, 69, 0.3);
+    }
+
+    .formset-form {
+        position: relative;
+        transition: all 0.3s ease;
+    }
+
+    .formset-form.removing {
+        opacity: 0;
+        transform: translateX(-100%);
+        margin-bottom: 0;
+    }
+
+    .formset-form.adding {
+        animation: slideInFromRight 0.4s ease-out;
+    }
+
+    @keyframes slideInFromRight {
+        from {
+            opacity: 0;
+            transform: translateX(50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    .yes-no-radio {
+        display: flex;
+        gap: 2rem;
+        margin: 1.5rem 0;
+    }
+
+    .yes-no-radio .form-check {
+        position: relative;
+        display: inline-block;
+        cursor: pointer;
+        padding: 12px 20px;
+        border-radius: 8px;
+        transition: background-color 0.2s ease;
+        border: 2px solid transparent;
+        background-color: #f8f9fa;
+        min-height: auto;
+    }
+
+    .yes-no-radio .form-check:hover {
+        background-color: rgba(40, 167, 69, 0.05);
+        border-color: rgba(40, 167, 69, 0.2);
+    }
+
+    .yes-no-radio .form-check-input {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 18px;
+        height: 18px;
+        margin: 0;
+        cursor: pointer;
+    }
+
+    .yes-no-radio .form-check-label {
+        font-weight: 500;
+        color: #495057;
+        margin: 0;
+        cursor: pointer;
+        user-select: none;
+        padding-left: 35px;
+        line-height: 1.4;
+        display: block;
+    }
+
+    .yes-no-radio .form-check-input:checked + .form-check-label {
+        color: var(--primary-green);
+        font-weight: 600;
+    }
+
+    .yes-no-radio .form-check:has(.form-check-input:checked) {
+        background-color: rgba(40, 167, 69, 0.08);
+        border-color: var(--primary-green);
+    }
+
+    /* Checkbox grid layout for multi-column checkboxes */
+    .row {
+        margin-left: -8px;
+        margin-right: -8px;
+    }
+
+    .row > [class*='col-'] {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    /* Ensure checkbox sections don't get squashed */
+    .checkbox-grid .row,
+    .checkbox-container .row,
+    .row:has(.form-check) {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    /* Desktop: 3 columns for checkboxes */
+    @media (min-width: 769px) {
+        .row > .col-md-4:has(.form-check) {
+            flex: 0 0 33.333333%;
+            max-width: 33.333333%;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .main-container {
+            margin: 1rem;
+            padding: 1.5rem;
+            border-radius: 10px;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            padding: 0.5rem 0.75rem;
+        }
+
+        .conditional-section {
+            padding: 1rem;
+        }
+
+        .yes-no-radio {
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        /* Mobile checkbox improvements - Full width stacking */
+        .row {
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        .row > [class*='col-'] {
+            padding-left: 0;
+            padding-right: 0;
+        }
+        
+        /* Force all checkbox columns to full width on mobile */
+        .row > .col-md-4,
+        .row > .col-md-6,
+        .row > .col-md-3,
+        .row > [class*='col-md-'] {
+            flex: 0 0 100% !important;
+            max-width: 100% !important;
+            margin-bottom: 6px;
+        }
+        
+        /* Slightly larger checkboxes on mobile for easier tapping */
+        .form-check {
+            padding: 10px 12px;
+            margin-bottom: 8px;
+        }
+        
+        .form-check-input {
+            width: 22px;
+            height: 22px;
+            margin-right: 12px;
+        }
+        
+        .form-check-label {
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Yes/No radios on mobile */
+        .yes-no-radio .form-check-input {
+            width: 20px;
+            height: 20px;
+        }
+
+        .yes-no-radio .form-check {
+            padding: 14px 18px;
+        }
+
+        .yes-no-radio .form-check-label {
+            padding-left: 35px;
+            font-size: 0.95rem;
+        }
+
+        /* Question sections - better spacing */
+        .question-section {
+            padding: 1rem;
+        }
+
+        .question-title {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+    }
+
+    /* Extra small screens (phones in portrait) */
+    @media (max-width: 480px) {
+        .main-container {
+            margin: 0.5rem;
+            padding: 1rem;
+        }
+
+        .form-check {
+            padding: 10px 12px;
+        }
+
+        .form-check-label {
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+    }
+</style>
+    </head>
+    <body>
+        {% load crispy_forms_tags %}
+
+        <div class="main-container">
+            <div class="form-header">
+                <h2>
+                    <i class="fas fa-seedling me-2"></i>Crop Farming Activity
+                </h2>
+                <p class="subtitle">
+                    Record your daily crop farming activities
+                </p>
+            </div>
+
+            <form
+                method="post"
+                enctype="multipart/form-data"
+                class="needs-validation"
+                novalidate
+            >
+                {% csrf_token %}
+                <!-- Hidden fields for Django step routing -->
+                <input type="hidden" name="step" value="crop_farming" />
+                <input
+                    type="hidden"
+                    name="production_data_id"
+                    value="{{ production_data_id }}"
+                />
+
+                <!-- Basic Crop Farming Information -->
+                <div class="card">
+                    <div class="card-body">{{ crop_farming_form|crispy }}</div>
+                </div>
+
+                <!-- Harvest Section -->
+                <div class="question-section">
+                    <div class="question-title">
+                        <i class="fas fa-warehouse me-2"></i>Did you harvest any
+                        produce today?
+                    </div>
+                    <div class="yes-no-radio">
+                        <div class="form-check">
+                            <input
+                                class="form-check-input"
+                                type="radio"
+                                name="harvested_today"
+                                id="harvest_yes"
+                                value="true"
+                                {%
+                                if
+                                initial_states.harvested_today
+                                %}checked{%
+                                endif
+                                %}
+                            />
+                            <label class="form-check-label" for="harvest_yes"
+                                >Yes</label
+                            >
+                        </div>
+                        <div class="form-check">
+                            <input
+                                class="form-check-input"
+                                type="radio"
+                                name="harvested_today"
+                                id="harvest_no"
+                                value="false"
+                                {%
+                                if
+                                initial_states.harvested_today=""
+                                ="False"
+                                %}checked{%
+                                endif
+                                %}
+                            />
+                            <label class="form-check-label" for="harvest_no"
+                                >No</label
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Harvest Details (shown when Yes selected) -->
+                    <div
+                        id="harvest-details"
+                        class="conditional-section"
+                        style="display: none"
+                    >
+                        <h5>
+                            <i class="fas fa-warehouse me-2"></i>Harvest Details
+                        </h5>
+                        {{ harvest_formset.management_form }}
+                        <div id="harvest-forms-container">
+                            {% for form in harvest_formset %}
+                            <div
+                                class="card mb-3 formset-form"
+                                data-form-prefix="harvest"
+                                data-form-index="{{ forloop.counter0 }}"
+                            >
+                                <div class="card-body">
+                                    {{ form|crispy }} {% if not forloop.first %}
+                                    <button
+                                        type="button"
+                                        class="btn btn-outline-danger btn-sm remove-form-btn mt-2"
+                                    >
+                                        <i class="fas fa-trash me-1"></i>Remove
+                                        Harvest
+                                    </button>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <button
+                            type="button"
+                            class="btn btn-outline-success"
+                            id="add-harvest-btn"
+                        >
+                            <i class="fas fa-plus me-2"></i>Add Harvest
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sales Section -->
+                <div class="question-section">
+                    <div class="question-title">
+                        <i class="fas fa-coins me-2"></i>Did you sell or
+                        distribute any produce today?
+                    </div>
+                    <div class="yes-no-radio">
+                        <div class="form-check">
+                            <input
+                                class="form-check-input"
+                                type="radio"
+                                name="sold_produce_today"
+                                id="sales_yes"
+                                value="true"
+                                {%
+                                if
+                                initial_states.sold_produce_today
+                                %}checked{%
+                                endif
+                                %}
+                            />
+                            <label class="form-check-label" for="sales_yes"
+                                >Yes</label
+                            >
+                        </div>
+                        <div class="form-check">
+                            <input
+                                class="form-check-input"
+                                type="radio"
+                                name="sold_produce_today"
+                                id="sales_no"
+                                value="false"
+                                {%
+                                if
+                                initial_states.sold_produce_today=""
+                                ="False"
+                                %}checked{%
+                                endif
+                                %}
+                            />
+                            <label class="form-check-label" for="sales_no"
+                                >No</label
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Sales Details (shown when Yes selected) -->
+                    <div
+                        id="sales-details"
+                        class="conditional-section"
+                        style="display: none"
+                    >
+                        <h5><i class="fas fa-coins me-2"></i>Sales Details</h5>
+                        {{ sales_formset.management_form }}
+                        <div id="sales-forms-container">
+                            {% for form in sales_formset %}
+                            <div
+                                class="card mb-3 formset-form"
+                                data-form-prefix="sales"
+                                data-form-index="{{ forloop.counter0 }}"
+                            >
+                                <div class="card-body">
+                                    {{ form|crispy }} {% if not forloop.first %}
+                                    <button
+                                        type="button"
+                                        class="btn btn-outline-danger btn-sm remove-form-btn mt-2"
+                                    >
+                                        <i class="fas fa-trash me-1"></i>Remove
+                                        Sale
+                                    </button>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <button
+                            type="button"
+                            class="btn btn-outline-success"
+                            id="add-sales-btn"
+                        >
+                            <i class="fas fa-plus me-2"></i>Add Sale
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pest Monitoring Section -->
+                <div class="question-section">
+                    <div class="question-title">
+                        <i class="fas fa-bug me-2"></i>Were there any pests
+                        observed?
+                    </div>
+                    <div class="yes-no-radio">
+                        <div class="form-check">
+                            <input
+                                class="form-check-input"
+                                type="radio"
+                                name="pests_observed"
+                                id="pests_yes"
+                                value="true"
+                                {%
+                                if
+                                initial_states.pests_observed
+                                %}checked{%
+                                endif
+                                %}
+                            />
+                            <label class="form-check-label" for="pests_yes"
+                                >Yes</label
+                            >
+                        </div>
+                        <div class="form-check">
+                            <input
+                                class="form-check-input"
+                                type="radio"
+                                name="pests_observed"
+                                id="pests_no"
+                                value="false"
+                                {%
+                                if
+                                initial_states.pests_observed=""
+                                ="False"
+                                %}checked{%
+                                endif
+                                %}
+                            />
+                            <label class="form-check-label" for="pests_no"
+                                >No</label
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Pest Details (shown when Yes selected) -->
+                    <div
+                        id="pest-details"
+                        class="conditional-section"
+                        style="display: none"
+                    >
+                        <h5>
+                            <i class="fas fa-bug me-2"></i>Pest Identification
+                        </h5>
+                        {{ pest_form|crispy }}
+                    </div>
+                </div>
+
+                <!-- Disease Monitoring Section -->
+                <div class="question-section">
+                    <div class="question-title">
+                        <i class="fas fa-virus me-2"></i>Were there any diseases
+                        observed?
+                    </div>
+                    <div class="yes-no-radio">
+                        <div class="form-check">
+                            <input
+                                class="form-check-input"
+                                type="radio"
+                                name="diseases_observed"
+                                id="diseases_yes"
+                                value="true"
+                                {%
+                                if
+                                initial_states.diseases_observed
+                                %}checked{%
+                                endif
+                                %}
+                            />
+                            <label class="form-check-label" for="diseases_yes"
+                                >Yes</label
+                            >
+                        </div>
+                        <div class="form-check">
+                            <input
+                                class="form-check-input"
+                                type="radio"
+                                name="diseases_observed"
+                                id="diseases_no"
+                                value="false"
+                                {%
+                                if
+                                initial_states.diseases_observed=""
+                                ="False"
+                                %}checked{%
+                                endif
+                                %}
+                            />
+                            <label class="form-check-label" for="diseases_no"
+                                >No</label
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Disease Details (shown when Yes selected) -->
+                    <div
+                        id="disease-details"
+                        class="conditional-section"
+                        style="display: none"
+                    >
+                        <h5>
+                            <i class="fas fa-virus me-2"></i>Disease
+                            Identification
+                        </h5>
+                        {{ disease_form|crispy }}
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-arrow-right me-2"></i>Continue
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Bootstrap JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                // Function to toggle conditional sections
+                function setupConditionalSection(radioName, sectionId) {
+                    const radios = document.querySelectorAll(
+                        `input[name="${radioName}"]`,
+                    );
+                    const section = document.getElementById(sectionId);
+
+                    radios.forEach((radio) => {
+                        radio.addEventListener("change", () => {
+                            if (radio.value === "true" && radio.checked) {
+                                section.style.display = "block";
+                                section.scrollIntoView({
+                                    behavior: "smooth",
+                                    block: "start",
+                                    inline: "nearest",
+                                });
+                            } else if (
+                                radio.value === "false" &&
+                                radio.checked
+                            ) {
+                                section.style.display = "none";
+                            }
+                        });
+
+                        // Set initial state on page load
+                        if (radio.checked) {
+                            section.style.display =
+                                radio.value === "true" ? "block" : "none";
+                        }
+                    });
+                }
+
+                // Initialize all conditional sections
+                setupConditionalSection("harvested_today", "harvest-details");
+                setupConditionalSection("sold_produce_today", "sales-details");
+                setupConditionalSection("pests_observed", "pest-details");
+                setupConditionalSection("diseases_observed", "disease-details");
+
+                // Dynamic Formset Management
+                function initializeFormsetButtons() {
+                    // Add Harvest Button
+                    const addHarvestBtn =
+                        document.getElementById("add-harvest-btn");
+                    if (addHarvestBtn) {
+                        addHarvestBtn.addEventListener("click", function () {
+                            addFormToFormset(
+                                "harvest",
+                                "harvest-forms-container",
+                            );
+                        });
+                    }
+
+                    // Add Sales Button
+                    const addSalesBtn =
+                        document.getElementById("add-sales-btn");
+                    if (addSalesBtn) {
+                        addSalesBtn.addEventListener("click", function () {
+                            addFormToFormset("sales", "sales-forms-container");
+                        });
+                    }
+
+                    // Remove form buttons (event delegation)
+                    document.addEventListener("click", function (e) {
+                        if (e.target.closest(".remove-form-btn")) {
+                            const formDiv = e.target.closest(".formset-form");
+                            removeFormFromFormset(formDiv);
+                        }
+                    });
+                }
+
+                function addFormToFormset(prefix, containerId) {
+                    const container = document.getElementById(containerId);
+                    const totalFormsInput = document.querySelector(
+                        `input[name="${prefix}-TOTAL_FORMS"]`,
+                    );
+                    const currentFormCount = parseInt(totalFormsInput.value);
+
+                    // Get the first form as a template
+                    const templateForm =
+                        container.querySelector(".formset-form");
+                    if (!templateForm) return;
+
+                    // Clone the template form
+                    const newForm = templateForm.cloneNode(true);
+
+                    // Update form index
+                    updateFormIndex(newForm, prefix, currentFormCount);
+
+                    // Clear form values
+                    clearFormValues(newForm);
+
+                    // Add remove button if it doesn't exist
+                    addRemoveButton(newForm, prefix);
+
+                    // Add animation class
+                    newForm.classList.add("adding");
+
+                    // Update form index attribute
+                    newForm.setAttribute("data-form-index", currentFormCount);
+
+                    // Append to container
+                    container.appendChild(newForm);
+
+                    // Update total forms count
+                    totalFormsInput.value = currentFormCount + 1;
+
+                    // Scroll to new form
+                    newForm.scrollIntoView({
+                        behavior: "smooth",
+                        block: "center",
+                    });
+                }
+
+                function removeFormFromFormset(formDiv) {
+                    const container = formDiv.parentNode;
+                    const prefix = formDiv.getAttribute("data-form-prefix");
+                    const totalFormsInput = document.querySelector(
+                        `input[name="${prefix}-TOTAL_FORMS"]`,
+                    );
+
+                    // Add removing animation
+                    formDiv.classList.add("removing");
+
+                    setTimeout(() => {
+                        formDiv.remove();
+
+                        // Update total forms count
+                        const currentTotal = parseInt(totalFormsInput.value);
+                        totalFormsInput.value = currentTotal - 1;
+
+                        // Reindex remaining forms
+                        reindexForms(container, prefix);
+                    }, 300);
+                }
+
+                function updateFormIndex(formElement, prefix, newIndex) {
+                    // Update all form field names and IDs
+                    const formFields = formElement.querySelectorAll(
+                        "input, select, textarea, label",
+                    );
+
+                    formFields.forEach((field) => {
+                        ["name", "id", "for"].forEach((attr) => {
+                            if (field.hasAttribute(attr)) {
+                                const attrValue = field.getAttribute(attr);
+                                const regex = new RegExp(
+                                    `${prefix}-(\\d+)-`,
+                                    "g",
+                                );
+                                const newValue = attrValue.replace(
+                                    regex,
+                                    `${prefix}-${newIndex}-`,
+                                );
+                                field.setAttribute(attr, newValue);
+                            }
+                        });
+                    });
+                }
+
+                function clearFormValues(formElement) {
+                    const fields = formElement.querySelectorAll(
+                        "input, select, textarea",
+                    );
+                    fields.forEach((field) => {
+                        if (
+                            field.type === "checkbox" ||
+                            field.type === "radio"
+                        ) {
+                            field.checked = false;
+                        } else {
+                            field.value = "";
+                        }
+                        // Remove any validation classes
+                        field.classList.remove("is-valid", "is-invalid");
+                    });
+                }
+
+                function addRemoveButton(formElement, prefix) {
+                    const cardBody = formElement.querySelector(".card-body");
+
+                    // Check if remove button already exists
+                    if (!cardBody.querySelector(".remove-form-btn")) {
+                        const removeBtn = document.createElement("button");
+                        removeBtn.type = "button";
+                        removeBtn.className =
+                            "btn btn-outline-danger btn-sm remove-form-btn mt-2";
+                        removeBtn.innerHTML = `<i class="fas fa-trash me-1"></i>Remove ${prefix === "harvest" ? "Harvest" : "Sale"}`;
+                        cardBody.appendChild(removeBtn);
+                    }
+                }
+
+                function reindexForms(container, prefix) {
+                    const forms = container.querySelectorAll(".formset-form");
+                    forms.forEach((form, index) => {
+                        form.setAttribute("data-form-index", index);
+                        updateFormIndex(form, prefix, index);
+                    });
+                }
+
+                // Initialize formset functionality
+                initializeFormsetButtons();
+
+                // Form validation
+                const form = document.querySelector(".needs-validation");
+                form.addEventListener("submit", function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+
+                        // Show error message
+                        const errorAlert = document.createElement("div");
+                        errorAlert.className =
+                            "alert alert-danger alert-dismissible fade show mt-3";
+                        errorAlert.innerHTML = `
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Please fill in all required fields before submitting.
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    `;
+                        form.insertBefore(errorAlert, form.firstChild);
+
+                        // Scroll to top to show error
+                        form.scrollIntoView({
+                            behavior: "smooth",
+                            block: "start",
+                        });
+                    }
+                    form.classList.add("was-validated");
+                });
+
+                // Enhanced visual feedback for form interactions
+                const formControls = document.querySelectorAll(
+                    ".form-control, .form-select",
+                );
+                formControls.forEach((control) => {
+                    control.addEventListener("focus", function () {
+                        this.parentElement.style.transform = "scale(1.02)";
+                        this.parentElement.style.transition =
+                            "transform 0.2s ease";
+                    });
+
+                    control.addEventListener("blur", function () {
+                        this.parentElement.style.transform = "scale(1)";
+                    });
+                });
+
+                // Preserve form state on page refresh/back navigation
+                function preserveFormState() {
+                    // Save radio button states
+                    const radios = document.querySelectorAll(
+                        'input[type="radio"]',
+                    );
+                    radios.forEach((radio) => {
+                        const savedValue = localStorage.getItem(
+                            `form_${radio.name}`,
+                        );
+                        if (savedValue === radio.value) {
+                            radio.checked = true;
+                            // Trigger change event to show/hide conditional sections
+                            radio.dispatchEvent(new Event("change"));
+                        }
+
+                        // Save state on change
+                        radio.addEventListener("change", function () {
+                            if (this.checked) {
+                                localStorage.setItem(
+                                    `form_${this.name}`,
+                                    this.value,
+                                );
+                            }
+                        });
+                    });
+                }
+
+                // Clear saved form state on successful submission
+                form.addEventListener("submit", function () {
+                    if (form.checkValidity()) {
+                        // Clear saved form state
+                        [
+                            "harvested_today",
+                            "sold_produce_today",
+                            "pests_observed",
+                            "diseases_observed",
+                        ].forEach((name) => {
+                            localStorage.removeItem(`form_${name}`);
+                        });
+                    }
+                });
+
+                // Initialize form state preservation
+                preserveFormState();
+            });
+        </script>
+    </body>
+</html>

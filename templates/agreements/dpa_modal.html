@@ -1,0 +1,422 @@
+<!-- templates/agreements/dpa_modal.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Processing Agreement</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .dpa-header {
+            background: #2f6f7a;
+            color: white;
+            padding: 30px;
+            border-radius: 10px 10px 0 0;
+            margin-bottom: 30px;
+        }
+        .dpa-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .dpa-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-left: 4px solid #a2cc39;
+            border-radius: 5px;
+        }
+        .dpa-section h3 {
+            color: #2f6f7a;
+            margin-bottom: 15px;
+        }
+        .signature-section {
+            background: white;
+            border: 2px solid #dee2e6;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 10px;
+        }
+        .party-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        .party-box {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .party-box h4 {
+            color: #2f6f7a;
+            border-bottom: 2px solid #a2cc39;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .form-label {
+            font-weight: 600;
+            color: #495057;
+        }
+        .btn-sign {
+            background: #a2cc39;
+            border: none;
+            color: white;
+            padding: 12px 40px;
+            font-size: 18px;
+            border-radius: 5px;
+        }
+        .btn-sign:hover {
+            background: #8fb32f;
+            color: white;
+        }
+        .btn-download {
+            background: #2f6f7a;
+            border: none;
+            color: white;
+        }
+        .btn-download:hover {
+            background: #1f5f6a;
+            color: white;
+        }
+        @media print {
+            .no-print {
+                display: none;
+            }
+            .dpa-content {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="modal fade" id="dpaModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Data Processing Agreement (DPA)</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="dpa-content">
+                    <!-- DPA Header -->
+                    <div class="dpa-header text-center">
+                        <h1>DATA PROCESSING AGREEMENT</h1>
+                        <p class="mb-0">In accordance with the Protection of Personal Information Act (PoPIA)</p>
+                        <p class="mt-2"><small>Agreement ID: <span id="dpaId"></span> | Date: <span id="dpaDate"></span></small></p>
+                    </div>
+
+                    <!-- Party Information -->
+                    <div class="party-info">
+                        <div class="party-box">
+                            <h4>Data Controller (Client)</h4>
+                            <div class="mb-3">
+                                <label class="form-label">Organization Name:</label>
+                                <input type="text" class="form-control" id="controllerName" placeholder="Your Organization Name">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Registration Number:</label>
+                                <input type="text" class="form-control" id="controllerRegNo" placeholder="Company Registration Number">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Authorized Representative:</label>
+                                <input type="text" class="form-control" id="controllerRep" placeholder="Full Name">
+                            </div>
+                        </div>
+                        
+                        <div class="party-box">
+                            <h4>Data Processor (Service Provider)</h4>
+                            <p><strong>Organization:</strong> [Your Company Name]</p>
+                            <p><strong>Registration:</strong> [Your Registration Number]</p>
+                            <p><strong>Address:</strong> [Your Company Address]</p>
+                            <p><strong>Contact:</strong> [Your Contact Details]</p>
+                        </div>
+                    </div>
+
+                    <!-- DPA Sections -->
+                    <div class="dpa-section">
+                        <h3>1. Purpose & Scope</h3>
+                        <p>This Data Processing Agreement ("DPA") forms part of the service agreement between the parties and governs the processing of personal information by the Processor on behalf of the Controller.</p>
+                        <p>The Processor will process personal information strictly for delivering the services described in the main agreement and in accordance with the Protection of Personal Information Act (PoPIA).</p>
+                    </div>
+
+                    <div class="dpa-section">
+                        <h3>2. Definitions & Roles</h3>
+                        <ul>
+                            <li><strong>Controller (Responsible Party):</strong> The Client who determines the purpose and means of processing</li>
+                            <li><strong>Processor (Operator):</strong> The Service Provider who processes data on behalf of the Controller</li>
+                            <li><strong>Personal Information:</strong> Any information relating to an identifiable person</li>
+                            <li><strong>Processing:</strong> Any operation performed on personal information</li>
+                        </ul>
+                    </div>
+
+                    <div class="dpa-section">
+                        <h3>3. Processor Obligations</h3>
+                        <p>The Processor undertakes to:</p>
+                        <ol>
+                            <li>Process personal information only for agreed purposes and on documented instructions</li>
+                            <li>Implement appropriate technical and organizational security measures</li>
+                            <li>Ensure all personnel are bound by confidentiality obligations</li>
+                            <li>Notify the Controller of any data breach without undue delay (within 72 hours)</li>
+                            <li>Assist with data subject requests and regulatory compliance</li>
+                            <li>Not engage sub-processors without prior written consent</li>
+                            <li>Delete or return all personal information upon termination</li>
+                            <li>Maintain complete records of processing activities</li>
+                            <li>Cooperate with compliance audits and assessments</li>
+                        </ol>
+                    </div>
+
+                    <div class="dpa-section">
+                        <h3>4. Controller Obligations</h3>
+                        <p>The Controller undertakes to:</p>
+                        <ol>
+                            <li>Ensure lawful collection and processing of personal information</li>
+                            <li>Provide clear, lawful instructions for processing</li>
+                            <li>Maintain necessary consents and legal bases</li>
+                            <li>Inform the Processor of retention and deletion requirements</li>
+                            <li>Comply with all applicable data protection laws</li>
+                        </ol>
+                    </div>
+
+                    <div class="dpa-section">
+                        <h3>5. Security Measures</h3>
+                        <p>The Processor implements the following security measures:</p>
+                        <ul>
+                            <li>Encryption of data in transit and at rest</li>
+                            <li>Access controls and authentication systems</li>
+                            <li>Regular security assessments and penetration testing</li>
+                            <li>Secure backup and disaster recovery procedures</li>
+                            <li>Physical security of data centers</li>
+                            <li>Employee training and awareness programs</li>
+                            <li>Incident response and management procedures</li>
+                        </ul>
+                    </div>
+
+                    <div class="dpa-section">
+                        <h3>6. Sub-Processors</h3>
+                        <p>Current authorized sub-processors:</p>
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Sub-Processor</th>
+                                    <th>Purpose</th>
+                                    <th>Location</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Cloud Hosting Provider</td>
+                                    <td>Infrastructure & Storage</td>
+                                    <td>South Africa</td>
+                                </tr>
+                                <tr>
+                                    <td>Backup Service Provider</td>
+                                    <td>Data Backup & Recovery</td>
+                                    <td>South Africa</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p>The Processor will notify the Controller of any intended changes to sub-processors with 30 days notice.</p>
+                    </div>
+
+                    <div class="dpa-section">
+                        <h3>7. Data Transfers</h3>
+                        <p>Any cross-border transfers of personal information will comply with Chapter 9 of PoPIA and include appropriate safeguards such as:</p>
+                        <ul>
+                            <li>Binding corporate rules</li>
+                            <li>Standard contractual clauses</li>
+                            <li>Adequacy assessments</li>
+                            <li>Explicit consent where required</li>
+                        </ul>
+                    </div>
+
+                    <div class="dpa-section">
+                        <h3>8. Data Breach Procedures</h3>
+                        <p>In the event of a personal data breach, the Processor will:</p>
+                        <ol>
+                            <li>Immediately contain and assess the breach</li>
+                            <li>Notify the Controller within 72 hours</li>
+                            <li>Provide detailed information including:
+                                <ul>
+                                    <li>Nature and extent of the breach</li>
+                                    <li>Categories and number of data subjects affected</li>
+                                    <li>Likely consequences</li>
+                                    <li>Mitigation measures taken</li>
+                                </ul>
+                            </li>
+                            <li>Cooperate fully with investigation and remediation</li>
+                            <li>Document all breaches and responses</li>
+                        </ol>
+                    </div>
+
+                    <div class="dpa-section">
+                        <h3>9. Audit Rights</h3>
+                        <p>The Controller may, upon reasonable notice:</p>
+                        <ul>
+                            <li>Request compliance certificates and audit reports</li>
+                            <li>Conduct on-site audits (maximum once per year)</li>
+                            <li>Review processing records and security measures</li>
+                            <li>Engage third-party auditors under confidentiality agreements</li>
+                        </ul>
+                    </div>
+
+                    <div class="dpa-section">
+                        <h3>10. Data Retention & Deletion</h3>
+                        <p>Upon termination of services or upon request:</p>
+                        <ul>
+                            <li>All personal information will be deleted or returned within 30 days</li>
+                            <li>Backup data will be purged within standard retention cycles (maximum 90 days)</li>
+                            <li>Certificates of deletion will be provided upon request</li>
+                            <li>Anonymized data may be retained for analytics purposes</li>
+                        </ul>
+                    </div>
+
+                    <div class="dpa-section">
+                        <h3>11. Liability & Indemnification</h3>
+                        <p>Each party shall be liable for its own compliance with data protection laws. The Processor's liability is limited to direct damages caused by breach of this DPA, subject to the limitations in the main agreement.</p>
+                    </div>
+
+                    <div class="dpa-section">
+                        <h3>12. Term & Termination</h3>
+                        <p>This DPA shall remain in effect for the duration of the main service agreement and shall continue until all personal information is deleted or returned.</p>
+                    </div>
+
+                    <!-- Digital Signature Section -->
+                    <div class="signature-section">
+                        <h3 class="text-center mb-4">Digital Signature & Agreement</h3>
+                        
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="confirmDPA">
+                            <label class="form-check-label" for="confirmDPA">
+                                I confirm that I am authorized to sign this Data Processing Agreement on behalf of the Controller organization and that all information provided is accurate.
+                            </label>
+                        </div>
+                        
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="acceptDPA">
+                            <label class="form-check-label" for="acceptDPA">
+                                I have read, understood, and agree to be bound by the terms of this Data Processing Agreement.
+                            </label>
+                        </div>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <p><strong>Signed Digitally By:</strong> <span id="signerName"></span></p>
+                                <p><strong>Date:</strong> <span id="signDate"></span></p>
+                                <p><strong>IP Address:</strong> <span id="signIP"></span></p>
+                            </div>
+                            <div class="col-md-6 text-end">
+                                <button class="btn btn-sign" onclick="signDPA()" id="signDPABtn" disabled>
+                                    Sign Agreement
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="modal-footer no-print">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-download" onclick="downloadDPA()">
+                    Download PDF
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Initialize DPA
+document.addEventListener('DOMContentLoaded', function() {
+    // Generate DPA ID
+    const dpaId = 'DPA-' + Date.now();
+    document.getElementById('dpaId').textContent = dpaId;
+    
+    // Set current date
+    const currentDate = new Date().toLocaleDateString();
+    document.getElementById('dpaDate').textContent = currentDate;
+    document.getElementById('signDate').textContent = currentDate;
+    
+    // Get IP address
+    fetch('/api/get-ip/')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('signIP').textContent = data.ip || 'Unknown';
+        });
+    
+    // Listen to form changes
+    document.getElementById('controllerRep').addEventListener('input', function() {
+        document.getElementById('signerName').textContent = this.value;
+    });
+    
+    // Enable sign button when both checkboxes are checked
+    const confirmCheck = document.getElementById('confirmDPA');
+    const acceptCheck = document.getElementById('acceptDPA');
+    
+    function checkSignReady() {
+        const ready = confirmCheck.checked && acceptCheck.checked && 
+                     document.getElementById('controllerName').value &&
+                     document.getElementById('controllerRep').value;
+        document.getElementById('signDPABtn').disabled = !ready;
+    }
+    
+    confirmCheck.addEventListener('change', checkSignReady);
+    acceptCheck.addEventListener('change', checkSignReady);
+    document.getElementById('controllerName').addEventListener('input', checkSignReady);
+    document.getElementById('controllerRep').addEventListener('input', checkSignReady);
+});
+
+function signDPA() {
+    const dpaData = {
+        dpa_id: document.getElementById('dpaId').textContent,
+        controller_name: document.getElementById('controllerName').value,
+        controller_reg: document.getElementById('controllerRegNo').value,
+        controller_rep: document.getElementById('controllerRep').value,
+        sign_date: new Date().toISOString(),
+        ip_address: document.getElementById('signIP').textContent
+    };
+    
+    // Send to server
+    fetch('/agreements/sign-dpa/', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCookie('csrftoken')
+        },
+        body: JSON.stringify(dpaData)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('DPA signed successfully!');
+            // Close modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('dpaModal'));
+            modal.hide();
+        }
+    });
+}
+
+function downloadDPA() {
+    window.print();
+}
+
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+</script>
+
+</body>
+</html>

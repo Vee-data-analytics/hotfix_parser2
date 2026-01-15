@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics & Insights - Green Business</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chart.js/3.9.1/chart.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.18.1/plotly.min.js"></script>
+    <style>
+        :root {
+            --primary-green: #28a745;
+            --secondary-green: #20c997;
+            --dark-green: #155724;
+            --light-green: #d4edda;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .dashboard-header {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        .kpi-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            overflow: hidden;
+        }
+        
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .kpi-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+        }
+        
+        .kpi-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark-green);
+            margin: 0;
+        }
+        
+        .section-nav .nav-link.active {
+            background: var(--primary-green);
+            color: white;
+        }
+        
+        .chart-container {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .activity-section {
+            display: none;
+        }
+        
+        .activity-section.active {
+            display: block;
+        }
+        
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .metric-trend {
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .trend-up { color: #28a745; }
+        .trend-down { color: #dc3545; }
+
+        .nav-pills .nav-link {
+            margin: 0.2rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-pills .nav-link:hover {
+            background-color: var(--light-green);
+            color: var(--dark-green);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <!-- <a class="navbar-brand" href="/dashboard/"> -->
+                <i class="fas fa-leaf me-2"></i>Green Business Analytics
+            </a>
+            <div class="navbar-nav ms-auto">
+                <span class="badge bg-success me-3" id="userRole">Loading...</span>
+                <button class="btn btn-outline-success" onclick="exportData()">
+                    <i class="fas fa-download me-1"></i>Export Data
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="display-5 fw-bold mb-2">Analytics & Insights</h1>
+                    <p class="lead mb-0" id="headerDescription">
+                        Production trends and performance insights
+                    </p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <div class="d-flex align-items-center justify-content-end">
+                        <i class="fas fa-calendar-alt me-2"></i>
+                        <span id="currentDate"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Filter Controls -->
+        <div class="row mb-4">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-body">
+                        <form id="dateFilterForm" class="row align-items-end">
+                            <div class="col-md-4">
+                                <label for="start_date" class="form-label">Start Date</label>
+                                <input type="date" class="form-control" id="start_date" name="start_date">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="end_date" class="form-label">End Date</label>
+                                <input type="date" class="form-control" id="end_date" name="end_date">
+                            </div>
+                            <div class="col-md-4">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-filter me-1"></i>Apply Filter
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="d-flex gap-2">
+                    <button class="btn btn-outline-secondary" onclick="setQuickFilter('week')">This Week</button>
+                    <button class="btn btn-outline-secondary" onclick="setQuickFilter('month')">This Month</button>
+                    <button class="btn btn-outline-secondary" onclick="setQuickFilter('quarter')">Quarter</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Navigation -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <ul class="nav nav-pills justify-content-center flex-wrap">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" onclick="showSection('overview')" data-section="overview">
+                            <i class="fas fa-tachometer-alt me-2"></i>Overview
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('crop-farming')" data-section="crop-farming">
+                            <i class="fas fa-seedling me-2"></i>Crop Farming
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('charcoal')" data-section="charcoal">
+                            <i class="fas fa-fire me-2"></i>Charcoal
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('firewood')" data-section="firewood">
+                            <i class="fas fa-tree me-2"></i>Firewood
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('land-restoration')" data-section="land-restoration">
+                            <i class="fas fa-leaf me-2"></i>Land Restoration
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('livestock')" data-section="livestock">
+                            <i class="fas fa-horse me-2"></i>Livestock Feed
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('bush-clearing')" data-section="bush-clearing">
+                            <i class="fas fa-cut me-2"></i>Bush Clearing
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('briquette')" data-section="briquette">
+                            <i class="fas fa-cubes me-2"></i>Briquettes
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('biochar')" data-section="biochar">
+                            <i class="fas fa-flask me-2"></i>Biochar
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showSection('herbicide')" data-section="herbicide">
+                            <i class="fas fa-spray-can me-2"></i>Herbicide
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div class="loading-spinner" id="loadingSpinner">
+            <div class="spinner-border text-success" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-2">Loading analytics data...</p>
+        </div>
+
+        <!-- Overview Section -->
+        <div id="overview-section" class="activity-section active">
+            <div class="row mb-4" id="overviewKPIs">
+                <!-- KPIs will be loaded here -->
+            </div>
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="chart-container">
+                        <h5 class="chart-title">Production Trends Over Time</h5>
+                        <div id="productionTrendChart" style="height: 400px;"></div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="chart-container">
+                        <h5 class="chart-title">Activity Distribution</h5>
+                        <canvas id="activityDistributionChart" width="400" height="400"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="chart-container">
+                        <h5 class="chart-title">Revenue by Province</h5>
+                        <canvas id="revenueByProvinceChart" width="400" height="300"></canvas>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="chart-container">
+                        <h5 class="chart-title">Business Performance Comparison</h5>
+                        <div id="businessComparisonChart" style="height: 300px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Crop Farming Section -->
+        <div id="crop-farming-section" class="activity-section">
+            <div class="row mb-4" id="cropFarmingKPIs"></div>
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="chart-container">
+                        <h5 class="chart-title">Harvest vs Sales by Crop Type</h5>
+                        <canvas id="harvestSalesChart" width="400" height="300"></canvas>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="chart-container">
+                        <h5 class="chart-title">Input Usage Distribution</h5>
+                        <canvas id="inputUsageChart" width="400" height="300"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="chart-container">
+                        <h5 class="chart-title">Pest & Disease Incidents</h5>
+                        <canvas id="pestDiseaseChart" width="400" height="250"></canvas>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="chart-container">
+                        <h5 class="chart-title">Yield per Hectare Trends</h5>
+                        <div id="yieldTrendsChart" style="height: 250px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charcoal Section -->
+        <div id="charcoal-section" class="activity-section">
+            <div class="row mb-4" id="charcoalKPIs"></div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="chart-container">
+                        <h5 class="chart-title">Daily Charcoal Production</h5>
+                        <div id="charcoalProductionChart" style="height: 300px;"></div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="chart-container">
+                        <h5 class="chart-title">Production vs Sales</h5>
+                        <canvas id="charcoalProdSalesChart" width="400" height="300"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-container">
+                <h5 class="chart-title">Kiln Efficiency Analysis</h5>
+                <div id="kilnEfficiencyChart" style="height: 300px;"></div>
+            </div>
+        </div>
+
+        <!-- Firewood Section -->
+        <div id="firewood-section" class="activity-section">
+            <div class="row mb-4" id="firewoodKPIs"></div>
+            <div class="chart-container">
+                <h5 class="chart-title">Firewood Production & Sales Trends</h5>
+                <div id="firewoodTrendChart" style="height: 400px;"></div>
+            </div>
+        </div>
+
+        <!-- Land Restoration Section -->
+        <div id="land-restoration-section" class="activity-section">
+            <div class="row mb-4" id="landRestorationKPIs"></div>
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="chart-container">
+                        <h5 class="chart-title">Monthly Land Restoration Progress</h5>
+                        <div id="restorationProgressChart" style="height: 300px;"></div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="chart-container">
+                        <h5 class="chart-title">Erosion Control Methods</h5>
+                        <canvas id="erosionMethodsChart" width="400" height="300"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Livestock Feed Section -->
+        <div id="livestock-section" class="activity-section">
+            <div class="row mb-4" id="livestockKPIs"></div>
+            <div class="chart-container">
+                <h5 class="chart-title">Livestock Feed Production & Stock Levels</h5>
+                <div id="livestockFeedChart" style="height: 400px;"></div>
+            </div>
+        </div>
+
+        <!-- Bush Clearing Section -->
+        <div id="bush-clearing-section" class="activity-section">
+            <div class="row mb-4" id="bushClearingKPIs"></div>
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="chart-container">
+                        <h5 class="chart-title">Monthly Bush Clearing Progress</h5>
+                        <div id="bushClearingProgressChart" style="height: 300px;"></div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="chart-container">
+                        <h5 class="chart-title">Clearing Methods Distribution</h5>
+                        <canvas id="clearingMethodsChart" width="400" height="300"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Briquette Section -->
+        <div id="briquette-section" class="activity-section">
+            <div class="row mb-4" id="briquetteKPIs"></div>
+            <div class="chart-container">
+                <h5 class="chart-title">Briquette Production Trends</h5>
+                <div id="briquetteProductionChart" style="height: 400px;"></div>
+            </div>
+        </div>
+
+        <!-- Biochar Section -->
+        <div id="biochar-section" class="activity-section">
+            <div class="row mb-4" id="biocharKPIs"></div>
+            <div class="chart-container">
+                <h5 class="chart-title">Biochar Production Trends</h5>
+                <div id="biocharProductionChart" style="height: 400px;"></div>
+            </div>
+        </div>
+
+        <!-- Herbicide Section -->
+        <div id="herbicide-section" class="activity-section">
+            <div class="row mb-4" id="herbicideKPIs"></div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="chart-container">
+                        <h5 class="chart-title">Herbicide Usage by Type</h5>
+                        <canvas id="herbicideUsageChart" width="400" height="300"></canvas>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="chart-container">
+                        <h5 class="chart-title">Species Targeted Distribution</h5>
+                        <canvas id="speciesTargetedChart" width="400" height="300"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Global variables
+        let currentSection = 'overview';
+        let currentDateRange = {
+            start: '',
+            end: ''
+        };
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeDates();
+            setCurrentDate();
+            loadSectionData(currentSection);
+            
+            document.getElementById('dateFilterForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                updateDateRange();
+            });
+        });
+
+        function initializeDates() {
+            const endDate = new Date();
+            const startDate = new Date();
+            startDate.setDate(startDate.getDate() - 30);
+            
+            currentDateRange.start = startDate.toISOString().split('T')[0];
+            currentDateRange.end = endDate.toISOString().split('T')[0];
+            
+            document.getElementById('start_date').value = currentDateRange.start;
+            document.getElementById('end_date').value = currentDateRange.end;
+        }
+
+        function setCurrentDate() {
+            const now = new Date();
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+
+        function showSection(sectionName) {
+            document.querySelectorAll('.activity-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            document.getElementById(sectionName + '-section').classList.add('active');
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector(`[data-section="${sectionName}"]`).classList.add('active');
+            
+            currentSection = sectionName;
+            loadSectionData(sectionName);
+        }
+
+        function loadSectionData(sectionName) {
+            showLoadingSpinner(true);
+            
+            const url = `/analytics/api/${sectionName}/`;
+            const params = new URLSearchParams({
+                start_date: currentDateRange.start,
+                end_date: currentDateRange.end
+            });
+            
+            fetch(`${url}?${params}`)
+                .then(response => response.json())
+                .then(data => {
+                    renderSectionData(sectionName, data);
+                    showLoadingSpinner(false);
+                })
+                .catch(error => {
+                    console.error('Error loading data:', error);
+                    showLoadingSpinner(false);
+                    showErrorMessage(`Failed to load ${sectionName} data. Please try again.`);
+                });
+        }
+
+        function renderSectionData(sectionName, data) {
+            switch(sectionName) {
+                case 'overview':
+                    renderOverview(data);
+                    break;
+                case 'crop-farming':
+                    renderCropFarming(data);
+                    break;
+                case 'charcoal':
+                    renderCharcoal(data);
+                    break;
+                case 'firewood':
+                    renderFirewood(data);
+                    break;
+                case 'land-restoration':
+                    renderLandRestoration(data);
+                    break;
+                case 'livestock':
+                    renderLivestock(data);
+                    break;
+                case 'bush-clearing':
+                    renderBushClearing(data);
+                    break;
+                case 'briquette':
+                    renderBriquette(data);
+                    break;
+                case 'biochar':
+                    renderBiochar(data);
+                    break;
+                case 'herbicide':
+                    renderHerbicide(data);
+                    break;
+            }
+        }
+
+        function renderOverview(data) {
+            const kpisHtml = `
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="card kpi-card h-100">
+                        <div class="card-body text-center">
+                            <div class="kpi-icon mx-auto mb-3" style="background: linear-gradient(45deg, #28a745, #20c997);">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3 class="kpi-value">${data.kpis.total_production_kg}</h3>
+                            <p class="kpi-label">Total Production (kg)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="card kpi-card h-100">
+                        <div class="card-body text-center">
+                            <div class="kpi-icon mx-auto mb-3" style="background: linear-gradient(45deg, #007bff, #0056b3);">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <h3 class="kpi-value">R ${data.kpis.total_revenue}</h3>
+                            <p class="kpi-label">Total Revenue</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="card kpi-card h-100">
+                        <div class="card-body text-center">
+                            <div class="kpi-icon mx-auto mb-3" style="background: linear-gradient(45deg, #ffc107, #e0a800);">
+                                <i class="fas fa-map-marked-alt"></i>
+                            </div>
+                            <h3 class="kpi-value">${data.kpis.total_hectares}</h3>
+                            <p class="kpi-label">Hectares Worked</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="card kpi-card h-100">
+                        <div class="card-body text-center">
+                            <div class="kpi-icon mx-auto mb-3" style="background: linear-gradient(45deg, #17a2b8, #138496);">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <h3 class="kpi-value">${data.kpis.active_businesses}</h3>
+                            <p class="kpi-label">Active Businesses</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('overviewKPIs').innerHTML = kpisHtml;
+            
+            renderProductionTrends(data.production_trends);
+            renderActivityDistribution(data.activity_distribution);
+            renderRevenueByProvince(data.revenue_by_province);
+            renderBusinessComparison(data.business_performance);
+        }
+
+        function renderCropFarming(data) {
+            const kpisHtml = `
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="card kpi-card h-100">
+                        <div class="card-body text-center">
+                            <div class="kpi-icon mx-auto mb-3" style="background: linear-gradient(45deg, #28a745, #20c997);">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <h3 class="kpi-value">${data.kpis.total_hectares_worked}</h3>
+                            <p class="kpi-label">Hectares Farmed</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="card kpi-card h-100">
+                        <div class="card-body text-center">
+                            <div class="kpi-icon mx-auto mb-3" style="background: linear-gradient(45deg, #ffc107, #e0a800);">
+                                <i class="fas fa-apple-alt"></i>
+                            </div>
+                            <h3 class="kpi-value">${data.kpis.total_harvested_kg}</h3>
+                            <p class="kpi-label">Kg Harvested</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="card kpi-card h-100">
+                        <div class="card-body text-center">
+                            <div class="kpi-icon mx-auto mb-3" style="background: linear-gradient(45deg, #007bff, #0056b3);">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <h3 class="kpi-value">R ${data.kpis.total_revenue}</h3>
+                            <p class="kpi-label">Crop Revenue</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="card kpi-card h-100">
+                        <div class="card-body text-center">
+                            <div class="kpi-icon mx-auto mb-3" style="background: linear-gradient(45deg, #dc3545, #bd2130);">
+                                <i class="fas fa-bug"></i>
+                            </div>
+                            <h3 class="kpi-value">${data.kpis.farms_with_pest_issues}</h3>
+                            <p class="kpi-label">Pest Incidents</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('cropFarmingKPIs').innerHTML = kpisHtml;
+            
+            renderHarvestSalesChart(data.harvest_vs_sales);
+            renderInputUsageChart(data.input_usage);
+            renderPestDiseaseChart(data.pest_disease_incidents);
+            renderYieldTrendsChart(data.yield_trends);
+        }
+
+        function renderCharcoal(data) {
+            const kpisHtml = `
+                <div class="col-lg-4 col-md-6 mb-3">
+                    <div class="card kpi-card h-100">
+                        <div class="card-body text-center">
+                            <div class="kpi-icon mx-auto mb-3" style="background: linear-gradient(45deg, #28a745, #20c997);">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <h3 class="kpi-value">R ${data.kpis.total_revenue}</h3>
+                            <p class="kpi-label">Sales Revenue</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('charcoalKPIs').innerHTML = kpisHtml;
+            
+            renderCharcoalProductionChart(data.daily_production);
+            renderCharcoalProdSalesChart(data.production_vs_sales);
+            renderKilnEfficiencyChart(data.kiln_efficiency);
+        }
+
+        function renderFirewood(data) {
+            const kpisHtml = `
+                <div class="col-lg-4 col-md-6 mb-3">
+                    <div class="card kpi-card h-100">
+                        <div class="card-body text-center">
+                            <div class="kpi-icon mx-auto mb-3" style="background: linear-gradient(45deg, #8B4513, #654321);">
+                                <i class="fas fa-tree"></i>
+                            </div>
+                            <h3 class="kpi-value">${data.kpis.total_produced_kg}</h3>
+                            <p class="kpi-label">Kg Produced</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-3">
+                    <div class="card kpi-card h-100">
+                        <div class="card-body text-center">
+                            <div class="kpi-icon mx-auto mb-3" style="background: linear-gradient(45deg, #007bff, #0056b3);">
+                                <i class="fas fa-warehouse"></i>
+                            </div>
+                            <h3 class="kpi-value">${data.kpis.avg_stock_kg}</h3>
+                            <p class="kpi-label">Avg Stock (kg)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-3">
+                    <div class="card kpi-card h-100">
+                        <div class="card-body text-center">
+                            <div class="kpi-icon mx-auto mb-3" style="background: linear-gradient(45deg, #28a745, #20c997);">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <h3 class="kpi-value">R ${data.kpis.total_revenue}</h3>
+                            <p class="kpi-label">Sales Revenue</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('firewoodKPIs').innerHTML = kpisHtml;
+            
+            renderFirewoodTrendChart(data.production_sales_trend);
+        }
+
+        function renderLandRestoration(data) {
+            const kpisHtml = `
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="card kpi-card h-100">
+                        <div class="card-body text-center">
+                            <div class="kpi-icon mx-auto mb-3" style="background: linear-gradient(45deg, #28a745, #20c997);">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <h3 class="kpi-value">${data.kpis.total_hectares_restored}</h3>
+                            <p class="kpi-label">Hectares Restored</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="card kpi-card h-100">
+                        <div class="card-body text-center">
+                            <div class="kpi-icon mx-auto mb-3" style="background: linear-gradient(45deg, #17a2b8, #138496);">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3 class="kpi-value">${data.kpis.erosion_controls_implemented}</h3>
+                            <p class="kpi-label">Erosion Controls</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="card kpi-card h-100">
+                        <div class="card-body text-center">
+                            <div class="kpi-icon mx-auto mb-3" style="background: linear-gradient(45deg, #ffc107, #e0a800);">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <h3 class="kpi-value">${data.kpis.wildlife_sightings_count}</h3>
+                            <p class="kpi-label">Wildlife Sightings</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="card kpi-card h-100">
+                        <div class="card-body text-center">
+                            <div class="kpi-icon mx-auto mb-3" style="background: linear-gradient(45deg, #8B4513, #654321);">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <h3 class="kpi-value">${data.kpis.soil_improvement_percentage}%</h3>
+                            <p class="kpi-label">Soil Improvement</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('landRestorationKPIs').innerHTML = kpisHtml;
+            
+            renderRestorationProgressChart(data.monthly_progress);
+            renderErosionMethodsChart(data.erosion_methods);
+        }
+
+        function renderLivestock(data) {
+            const kpisHtml = `
+                <div class="col-lg-4 col-md-6 mb-3">
+                    <div class="card kpi-card h-100">
+                        <div class="card-body text-center">
+                            <div class="kpi-icon mx-auto mb-3" style="background: linear-gradient(45deg, #8B4513, #654321);">
+                                <i class="fas fa-horse"></i>
+                            </div>
+                            <h3 class="kpi-value">${data.kpis.total_produced_kg}</h3>
+                            <p class="kpi-label">Kg Produced</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-3">
+                    <div class="card kpi-card h-100">
+                        <div class="card-body text-center">
+                            <div class="kpi-icon mx-auto mb-3" style="background: linear-gradient(45deg, #007bff, #0056b3);">
+                                <i class="fas fa-warehouse"></i>
+                            </div>
+                            <h3 class="kpi-value">${data.kpis.avg_stock_kg}</h3>
+                            <p class="kpi-label">Avg Stock (kg)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-3">
+                    <div class="card kpi-card h-100">
+                        <div class="card-body text-center">
+                            <div class="kpi-icon mx-auto mb-3" style="background: linear-gradient(45deg, #28a745, #20c997);">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <h3 class="kpi-value">R ${data.kpis.total_revenue}</h3>
+                            <p class="kpi-label">Sales Revenue</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('livestockKPIs').innerHTML = kpisHtml;
+            
+            renderLivestockFeedChart(data.production_stock_levels);
+        }
+
+        function renderBushClearing(data) {
+            const kpisHtml = `
+                <div class="col-lg-4 col-md-6 mb-3">
+                    <div class="card kpi-card h-100">
+                        <div class="card-body text-center">
+                            <div class="kpi-icon mx-auto mb-3" style="background: linear-gradient(45deg, #dc3545, #bd2130);">
+                                <i class="fas fa-cut"></i>
+                            </div>
+                            <h3 class="kpi-value">${data.kpis.total_hectares_cleared}</h3>
+                            <p class="kpi-label">Hectares Cleared</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('bushClearingKPIs').innerHTML = kpisHtml;
+            
+            renderBushClearingProgressChart(data.monthly_progress);
+            renderClearingMethodsChart(data.clearing_methods);
+        }
+
+        function renderBriquette(data) {
+            const kpisHtml = `
+                <div class="col-lg-4 col-md-6 mb-3">
+                    <div class="card kpi-card h-100">
+                        <div class="card-body text-center">
+                            <div class="kpi-icon mx-auto mb-3" style="background: linear-gradient(45deg, #6c757d, #495057);">
+                                <i class="fas fa-cubes"></i>
+                            </div>
+                            <h3 class="kpi-value">${data.kpis.total_produced_kg}</h3>
+                            <p class="kpi-label">Kg Produced</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-3">
+                    <div class="card kpi-card h-100">
+                        <div class="card-body text-center">
+                            <div class="kpi-icon mx-auto mb-3" style="background: linear-gradient(45deg, #007bff, #0056b3);">
+                                <i class="fas fa-warehouse"></i>
+                            </div>
+                            <h3 class="kpi-value">${data.kpis.avg_stock_kg}</h3>
+                            <p class="kpi-label">Avg Stock (kg)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-3">
+                    <div class="card kpi-card h-100">
+                        <div class="card-body text-center">
+                            <div class="kpi-icon mx-auto mb-3" style="background: linear-gradient(45deg, #28a745, #20c997);">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <h3 class="kpi-value">R ${data.kpis.total_revenue}</h3>
+                            <p class="kpi-label">Sales Revenue</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('briquetteKPIs').innerHTML = kpisHtml;
+            
+            renderBriquetteProductionChart(data.production_trend);
+        }
+
+        function renderBiochar(data) {
+            const kpisHtml = `
+                <div class="col-lg-4 col-md-6 mb-3">
+                    <div class="card kpi-card h-100">
+                        <div class="card-body text-center">
+                            <div class="kpi-icon mx-auto mb-3" style="background: linear-gradient(45deg, #343a40, #23272b);">
+                                <i class="fas fa-flask"></i>
+                            </div>
+                            <h3 class="kpi-value">${data.kpis.total_produced_kg}</h3>
+                            <p class="kpi-label">Kg Produced</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-3">
+                    <div class="card kpi-card h-100">
+                        <div class="card-body text-center">
+                            <div class="kpi-icon mx-auto mb-3" style="background: linear-gradient(45deg, #007bff, #0056b3);">
+                                <i class="fas fa-boxes"></i>
+                            </div>
+                            <h3 class="kpi-value">${data.kpis.total_sold}</h3>
+                            <p class="kpi-label">Kg Sold</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-3">
+                    <div class="card kpi-card h-100">
+                        <div class="card-body text-center">
+                            <div class="kpi-icon mx-auto mb-3" style="background: linear-gradient(45deg, #28a745, #20c997);">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <h3 class="kpi-value">R ${data.kpis.total_revenue}</h3>
+                            <p class="kpi-label">Sales Revenue</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('biocharKPIs').innerHTML = kpisHtml;
+            
+            renderBiocharProductionChart(data.production_trend);
+        }
+
+        function renderHerbicide(data) {
+            const kpisHtml = `
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="card kpi-card h-100">
+                        <div class="card-body text-center">
+                            <div class="kpi-icon mx-auto mb-3" style="background: linear-gradient(45deg, #ffc107, #e0a800);">
+                                <i class="fas fa-spray-can"></i>
+                            </div>
+                            <h3 class="kpi-value">${data.total_applications}</h3>
+                            <p class="kpi-label">Total Applications</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="card kpi-card h-100">
+                        <div class="card-body text-center">
+                            <div class="kpi-icon mx-auto mb-3" style="background: linear-gradient(45deg, #28a745, #20c997);">
+                                <i class="fas fa-map-marked-alt"></i>
+                            </div>
+                            <h3 class="kpi-value">${data.total_area_covered_hectares}</h3>
+                            <p class="kpi-label">Hectares Covered</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="card kpi-card h-100">
+                        <div class="card-body text-center">
+                            <div class="kpi-icon mx-auto mb-3" style="background: linear-gradient(45deg, #17a2b8, #138496);">
+                                <i class="fas fa-tint"></i>
+                            </div>
+                            <h3 class="kpi-value">${data.total_herbicide_used_litres.toFixed(1)}</h3>
+                            <p class="kpi-label">Litres Used</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="card kpi-card h-100">
+                        <div class="card-body text-center">
+                            <div class="kpi-icon mx-auto mb-3" style="background: linear-gradient(45deg, #dc3545, #bd2130);">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <h3 class="kpi-value">${data.issues_reported}</h3>
+                            <p class="kpi-label">Issues Reported</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('herbicideKPIs').innerHTML = kpisHtml;
+            
+            renderHerbicideUsageChart(data.herbicide_usage_by_type);
+            renderSpeciesTargetedChart(data.species_targeted_breakdown);
+        }
+
+        // Chart rendering functions
+        function renderProductionTrends(data) {
+            const trace1 = {
+                x: data.dates,
+                y: data.charcoal,
+                type: 'scatter',
+                mode: 'lines+markers',
+                name: 'Charcoal',
+                line: { color: '#6c757d' }
+            };
+            
+            const trace2 = {
+                x: data.dates,
+                y: data.firewood,
+                type: 'scatter',
+                mode: 'lines+markers',
+                name: 'Firewood',
+                line: { color: '#8B4513' }
+            };
+            
+            const trace3 = {
+                x: data.dates,
+                y: data.crops,
+                type: 'scatter',
+                mode: 'lines+markers',
+                name: 'Crops',
+                line: { color: '#28a745' }
+            };
+            
+            const layout = {
+                title: '',
+                xaxis: { title: 'Date' },
+                yaxis: { title: 'Production (kg)' },
+                showlegend: true,
+                margin: { t: 0 }
+            };
+            
+            Plotly.newPlot('productionTrendChart', [trace1, trace2, trace3], layout, {responsive: true});
+        }
+
+        function renderActivityDistribution(data) {
+            if (!data.labels || data.labels.length === 0) return;
+            
+            const ctx = document.getElementById('activityDistributionChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: data.labels,
+                    datasets: [{
+                        data: data.counts,
+                        backgroundColor: [
+                            '#28a745', '#007bff', '#ffc107', '#dc3545', 
+                            '#6c757d', '#17a2b8', '#fd7e14'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderRevenueByProvince(data) {
+            if (!data.provinces || data.provinces.length === 0) return;
+            
+            const ctx = document.getElementById('revenueByProvinceChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.provinces,
+                    datasets: [{
+                        label: 'Revenue (R)',
+                        data: data.revenues,
+                        backgroundColor: '#28a745',
+                        borderColor: '#155724',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return 'R' + value.toLocaleString();
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderBusinessComparison(data) {
+            if (!data.businesses || data.businesses.length === 0) return;
+            
+            const trace = {
+                x: data.businesses,
+                y: data.revenues,
+                type: 'bar',
+                marker: { color: '#007bff' }
+            };
+            
+            const layout = {
+                title: '',
+                xaxis: { title: 'Business' },
+                yaxis: { title: 'Revenue (R)' },
+                margin: { t: 0 }
+            };
+            
+            Plotly.newPlot('businessComparisonChart', [trace], layout, {responsive: true});
+        }
+
+        function renderHarvestSalesChart(data) {
+            if (!data.crop_types || data.crop_types.length === 0) return;
+            
+            const ctx = document.getElementById('harvestSalesChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.crop_types,
+                    datasets: [{
+                        label: 'Harvested (kg)',
+                        data: data.harvested,
+                        backgroundColor: '#28a745'
+                    }, {
+                        label: 'Sold (kg)',
+                        data: data.sold,
+                        backgroundColor: '#007bff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderInputUsageChart(data) {
+            if (!data.input_types || data.input_types.length === 0) return;
+            
+            const ctx = document.getElementById('inputUsageChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: data.input_types,
+                    datasets: [{
+                        data: data.usage_counts,
+                        backgroundColor: [
+                            '#28a745', '#007bff', '#ffc107', '#dc3545', '#6c757d'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderPestDiseaseChart(data) {
+            if (!data.months || data.months.length === 0) return;
+            
+            const ctx = document.getElementById('pestDiseaseChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.months,
+                    datasets: [{
+                        label: 'Pest Incidents',
+                        data: data.pest_counts,
+                        backgroundColor: '#dc3545'
+                    }, {
+                        label: 'Disease Incidents',
+                        data: data.disease_counts,
+                        backgroundColor: '#fd7e14'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderYieldTrendsChart(data) {
+            if (!data.dates || data.dates.length === 0) return;
+            
+            const trace = {
+                x: data.dates,
+                y: data.yield_per_hectare,
+                type: 'scatter',
+                mode: 'lines+markers',
+                name: 'Yield per Hectare',
+                line: { color: '#28a745' }
+            };
+            
+            const layout = {
+                title: '',
+                xaxis: { title: 'Date' },
+                yaxis: { title: 'Yield (kg/ha)' },
+                margin: { t: 0 }
+            };
+            
+            Plotly.newPlot('yieldTrendsChart', [trace], layout, {responsive: true});
+        }
+
+        function renderCharcoalProductionChart(data) {
+            if (!data.dates || data.dates.length === 0) return;
+            
+            const trace = {
+                x: data.dates,
+                y: data.daily_production,
+                type: 'scatter',
+                mode: 'lines+markers',
+                name: 'Daily Production',
+                line: { color: '#6c757d' }
+            };
+            
+            const layout = {
+                title: '',
+                xaxis: { title: 'Date' },
+                yaxis: { title: 'Production (kg)' },
+                margin: { t: 0 }
+            };
+            
+            Plotly.newPlot('charcoalProductionChart', [trace], layout, {responsive: true});
+        }
+
+        function renderCharcoalProdSalesChart(data) {
+            if (!data.dates || data.dates.length === 0) return;
+            
+            const ctx = document.getElementById('charcoalProdSalesChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: data.dates,
+                    datasets: [{
+                        label: 'Production (kg)',
+                        data: data.production,
+                        borderColor: '#6c757d',
+                        backgroundColor: 'rgba(108, 117, 125, 0.1)'
+                    }, {
+                        label: 'Sales (kg)',
+                        data: data.sales,
+                        borderColor: '#007bff',
+                        backgroundColor: 'rgba(0, 123, 255, 0.1)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderKilnEfficiencyChart(data) {
+            if (!data.kiln_numbers || data.kiln_numbers.length === 0) return;
+            
+            const trace = {
+                x: data.kiln_numbers,
+                y: data.efficiency_rates,
+                type: 'bar',
+                marker: { color: '#ffc107' }
+            };
+            
+            const layout = {
+                title: '',
+                xaxis: { title: 'Kiln Number' },
+                yaxis: { title: 'Efficiency Rate (%)' },
+                margin: { t: 0 }
+            };
+            
+            Plotly.newPlot('kilnEfficiencyChart', [trace], layout, {responsive: true});
+        }
+
+        function renderFirewoodTrendChart(data) {
+            if (!data.dates || data.dates.length === 0) return;
+            
+            const trace1 = {
+                x: data.dates,
+                y: data.production,
+                type: 'scatter',
+                mode: 'lines+markers',
+                name: 'Production (kg)',
+                line: { color: '#8B4513' }
+            };
+            
+            const trace2 = {
+                x: data.dates,
+                y: data.sales,
+                type: 'scatter',
+                mode: 'lines+markers',
+                name: 'Sales (kg)',
+                line: { color: '#007bff' }
+            };
+            
+            const layout = {
+                title: '',
+                xaxis: { title: 'Date' },
+                yaxis: { title: 'Quantity (kg)' },
+                showlegend: true,
+                margin: { t: 0 }
+            };
+            
+            Plotly.newPlot('firewoodTrendChart', [trace1, trace2], layout, {responsive: true});
+        }
+
+        function renderRestorationProgressChart(data) {
+            if (!data.months || data.months.length === 0) return;
+            
+            const trace = {
+                x: data.months,
+                y: data.hectares_restored,
+                type: 'bar',
+                marker: { color: '#28a745' }
+            };
+            
+            const layout = {
+                title: '',
+                xaxis: { title: 'Month' },
+                yaxis: { title: 'Hectares Restored' },
+                margin: { t: 0 }
+            };
+            
+            Plotly.newPlot('restorationProgressChart', [trace], layout, {responsive: true});
+        }
+
+        function renderErosionMethodsChart(data) {
+            if (!data.methods || data.methods.length === 0) return;
+            
+            const ctx = document.getElementById('erosionMethodsChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: data.methods,
+                    datasets: [{
+                        data: data.counts,
+                        backgroundColor: [
+                            '#28a745', '#007bff', '#ffc107', '#dc3545', '#17a2b8'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderLivestockFeedChart(data) {
+            if (!data.dates || data.dates.length === 0) return;
+            
+            const trace1 = {
+                x: data.dates,
+                y: data.production,
+                type: 'scatter',
+                mode: 'lines+markers',
+                name: 'Production (kg)',
+                line: { color: '#8B4513' }
+            };
+            
+            const trace2 = {
+                x: data.dates,
+                y: data.stock_levels,
+                type: 'scatter',
+                mode: 'lines+markers',
+                name: 'Stock Levels (kg)',
+                line: { color: '#007bff' }
+            };
+            
+            const layout = {
+                title: '',
+                xaxis: { title: 'Date' },
+                yaxis: { title: 'Quantity (kg)' },
+                showlegend: true,
+                margin: { t: 0 }
+            };
+            
+            Plotly.newPlot('livestockFeedChart', [trace1, trace2], layout, {responsive: true});
+        }
+
+        function renderBushClearingProgressChart(data) {
+            if (!data.months || data.months.length === 0) return;
+            
+            const trace = {
+                x: data.months,
+                y: data.hectares_cleared,
+                type: 'bar',
+                marker: { color: '#dc3545' }
+            };
+            
+            const layout = {
+                title: '',
+                xaxis: { title: 'Month' },
+                yaxis: { title: 'Hectares Cleared' },
+                margin: { t: 0 }
+            };
+            d-body text-center">
+                            <div class="kpi-icon mx-auto mb-3" style="background: linear-gradient(45deg, #6c757d, #495057);">
+                                <i class="fas fa-fire"></i>
+                            </div>
+                            <h3 class="kpi-value">${data.kpis.total_produced_kg}</h3>
+                            <p class="kpi-label">Kg Produced</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-3">
+                    <div class="card kpi-card h-100">
+                        <div class="card-body text-center">
+                            <div class="kpi-icon mx-auto mb-3" style="background: linear-gradient(45deg, #007bff, #0056b3);">
+                                <i class="fas fa-boxes"></i>
+                            </div>
+                            <h3 class="kpi-value">${data.kpis.total_sold_kg}</h3>
+                            <p class="kpi-label">Kg Sold</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-3">
+                    <div class="card kpi-card h-100">
+                        <div class="car

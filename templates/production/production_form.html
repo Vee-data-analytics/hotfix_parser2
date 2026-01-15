@@ -1,0 +1,692 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <!-- Progress Bar -->
+            {% if current_step_number and total_steps %}
+            <div class="card mb-4">
+                <div class="card-body py-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h6 class="mb-0 text-muted">Progress</h6>
+                        <small class="text-muted">Step {{ current_step_number }} of {{ total_steps }}</small>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-success" role="progressbar" 
+                             style="width: {% widthratio current_step_number total_steps 100 %}%"></div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Main Form Card -->
+            <div class="card shadow-sm">
+                <div class="card-header d-flex justify-content-between align-items-center" style="background-color: #8bb82f;">
+                    <h4 class="mb-0">
+                        <i class="fas fa-leaf text-success me-2"></i>
+                        {{ title }}
+                    </h4>
+                    {% if show_back_button %}
+                    <button type="button" class="btn btn-outline-secondary btn-sm me-2" 
+                            onclick="confirmBack()" title="Go back to previous step">
+                        <i class="fas fa-arrow-left me-1"></i>Back
+                    </button>
+                    {% endif %}
+                    {% if show_restart_button %}
+                    <button type="button" class="btn btn-outline-warning btn-sm" 
+                            onclick="confirmRestart()" title="Start over">
+                        <i class="fas fa-redo me-1"></i>Restart
+                    </button>
+                    {% endif %}
+                </div>
+
+                <div class="card-body">
+                    <!-- Initial Form -->
+                    {% if step == 'initial' %}
+                    <form method="post" enctype="multipart/form-data" id="productionForm">
+                        {% csrf_token %}
+                        <input type="hidden" name="step" value="initial">
+                        
+                        {% if business %}
+                        <div class="alert alert-info mb-4">
+                            <h5 class="alert-heading">📊 Business Information</h5>
+                            <p class="mb-1"><strong>Name:</strong> {{ business.name }}</p>
+                            <p class="mb-1"><strong>Province:</strong> {{ business.get_province_display }}</p>
+                            <p class="mb-0"><strong>Email:</strong> {{ business.email }}</p>
+                        </div>
+                        {% endif %}
+
+                        <!-- Date field -->
+                        <div class="mb-4">
+                            <div class="form-group">
+                                <label for="{{ form.date.id_for_label }}" class="form-label fw-bold">📅 Report Date</label>
+                                <input type="date" name="{{ form.date.name }}" 
+                                       id="{{ form.date.id_for_label }}" 
+                                       class="form-control {% if form.date.errors %}is-invalid{% endif %}" 
+                                       value="{{ form.date.value|default:'' }}" required>
+                                {% if form.date.errors %}
+                                <div class="invalid-feedback">
+                                    {{ form.date.errors }}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">
+                                Activities Performed Today <span class="text-danger">*</span>
+                            </label>
+                            <div class="row">
+                                {% for choice in activities %}
+                                <div class="col-md-6 col-lg-4 mb-2">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" 
+                                               name="activities" value="{{ choice.0 }}" 
+                                               id="activity_{{ choice.0 }}">
+                                        <label class="form-check-label" for="activity_{{ choice.0 }}">
+                                            {{ choice.1 }}
+                                        </label>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            {% if form.activities.errors %}
+                                <div class="invalid-feedback d-block">{{ form.activities.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="{{ form.other_activity.id_for_label }}" class="form-label">
+                                Other Activity (if not listed above)
+                            </label>
+                            {{ form.other_activity }}
+                            {% if form.other_activity.errors %}
+                                <div class="invalid-feedback d-block">{{ form.other_activity.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-arrow-right me-2"></i>Continue to Activity Details
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Interlude Forms -->
+                    {% elif step|slice:":10" == 'interlude_' %}
+                    <div class="text-center mb-4">
+                        <div class="mb-3">
+                            <i class="fas fa-question-circle fa-3x text-primary"></i>
+                        </div>
+                        <h5>{{ title }}</h5>
+                        <p class="text-muted">Please let us know if you performed this activity today.</p>
+                    </div>
+
+                    <form method="post" id="interludeForm">
+                        {% csrf_token %}
+                        <input type="hidden" name="step" value="{{ step }}">
+                        <input type="hidden" name="production_data_id" value="{{ production_data_id }}">
+                        
+                        <div class="row justify-content-center">
+                            <div class="col-md-8">
+                                <div class="card border-0 bg-light">
+                                    <div class="card-body text-center">
+                                        <h6 class="mb-4"><strong>{{ task_name }}</strong> </h6>
+                                        
+                                        <div class="d-grid gap-3">
+                                            <button type="submit" name="performed_task" value="yes" 
+                                                    class="btn btn-success btn-lg">
+                                                <i class="fas fa-check me-2"></i>Yes, I did {{ task_name }}
+                                            </button>
+                                            <button type="submit" name="performed_task" value="no" 
+                                                    class="btn btn-outline-secondary btn-lg">
+                                                <i class="fas fa-times me-2"></i>No, I didn't do {{ task_name }}
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Activity-Specific Forms -->
+                    {% elif step == 'bush_clearing' %}
+                    
+
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <input type="hidden" name="step" value="{{ step }}">
+                        <input type="hidden" name="production_data_id" value="{{ production_data_id }}">
+                        
+                        {% include 'production/form_fields.html' with form=form %}
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-arrow-right me-2"></i>Continue
+                            </button>
+                        </div>
+                    </form>
+
+                    {% elif step == 'land_restoration' %}
+
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <input type="hidden" name="step" value="{{ step }}">
+                        <input type="hidden" name="production_data_id" value="{{ production_data_id }}">
+                        
+                        {% include 'production/form_fields.html' with form=form %}
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-arrow-right me-2"></i>Continue
+                            </button>
+                        </div>
+                    </form>
+                
+                    {% load crispy_forms_tags %}    
+                    {% elif step == 'crop_farming' %}
+                    {% include 'production/crop_farming_form.html' %}
+
+                    
+                    {% load crispy_forms_tags %}    
+                    {% elif step == 'herbicide_application' %}
+                    {% include 'production/herbicide_appliction_form.html' with form=herbicide_form %}
+
+
+                    
+                    {% elif step == 'charcoal_production' %}
+
+
+                    
+
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <input type="hidden" name="step" value="{{ step }}">
+                        <input type="hidden" name="production_data_id" value="{{ production_data_id }}">
+                        
+                        {% include 'production/form_fields.html' with form=form %}
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-arrow-right me-2"></i>Continue
+                            </button>
+                        </div>
+                    </form>
+
+                    {% elif step == 'briquette_production' %}
+
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <input type="hidden" name="step" value="{{ step }}">
+                        <input type="hidden" name="production_data_id" value="{{ production_data_id }}">
+                        
+                        {% include 'production/form_fields.html' with form=form %}
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-arrow-right me-2"></i>Continue
+                            </button>
+                        </div>
+                    </form>
+                    
+                    {% elif step == 'biochar_production' %}
+                    
+
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <input type="hidden" name="step" value="{{ step }}">
+                        <input type="hidden" name="production_data_id" value="{{ production_data_id }}">
+                        
+                        {% include 'production/form_fields.html' with form=form %}
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-arrow-right me-2"></i>Continue
+                            </button>
+                        </div>
+                    </form>
+
+                    {% elif step == 'animal_feed_production' %}
+                    
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <input type="hidden" name="step" value="{{ step }}">
+                        <input type="hidden" name="production_data_id" value="{{ production_data_id }}">
+                        
+                        {% include 'production/form_fields.html' with form=form %}
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-arrow-right me-2"></i>Continue
+                            </button>
+                        </div>
+                    </form>
+
+                    {% elif step == 'potato_production' %}
+                    <div class="mb-4">
+                        <h5><i class="fas fa-carrot text-warning me-2"></i> Potato Production Activity</h5>
+                        <p class="text-muted">Please provide details about your potato production.</p>
+                    </div>
+
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <input type="hidden" name="step" value="{{ step }}">
+                        <input type="hidden" name="production_data_id" value="{{ production_data_id }}">
+                        
+                        {% include 'production/form_fields.html' with form=form %}
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-arrow-right me-2"></i>Continue
+                            </button>
+                        </div>
+                    </form>
+
+                    {% elif step == 'firewood_production' %}
+                    <div class="mb-4">
+                        <h5><i class="fas fa-tree text-brown me-2"></i>🪵 Firewood Production Activity</h5>
+                        <p class="text-muted">Please provide details about your firewood production.</p>
+                    </div>
+
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <input type="hidden" name="step" value="{{ step }}">
+                        <input type="hidden" name="production_data_id" value="{{ production_data_id }}">
+                        
+                        {% include 'production/form_fields.html' with form=form %}
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-arrow-right me-2"></i>Continue
+                            </button>
+                        </div>
+                    </form>
+
+                    {# ==================== LIVESTOCK PRODUCTION FORM ==================== #}
+                    {% elif step == 'livestock_production' %}
+                    {% include 'production/livestock_production_form.html' %}
+                    {# ==================================================================== #}
+
+                    <!-- Final Comments Form -->
+                    {% elif step == 'final_comments' %}
+                    <div class="mb-4">
+                        <h5><i class="fas fa-comments text-primary me-2"></i>💬 Final Comments & Review</h5>
+                        <p class="text-muted">Please provide any final comments and safety equipment information.</p>
+                    </div>
+
+                    <form method="post" enctype="multipart/form-data" id="finalForm">
+                        {% csrf_token %}
+                        <input type="hidden" name="step" value="final_comments">
+                        <input type="hidden" name="production_data_id" value="{{ production_data_id }}">
+                        
+                        <div class="mb-4">
+                            <label for="impact_story" class="form-label">Impact Story</label>
+                            <textarea class="form-control" id="impact_story" name="impact_story" 
+                                      rows="4" placeholder="Share your story about today's activities...">{{ impact_story|default:'' }}</textarea>
+                            <div class="form-text">Tell us about the positive impact of your work today.</div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="other_comments" class="form-label">Other Comments</label>
+                            <textarea class="form-control" id="other_comments" name="other_comments" 
+                                      rows="3" placeholder="Any additional comments...">{{ other_comments|default:'' }}</textarea>
+                        </div>
+
+                        <div class="mb-4">
+                            <h6><i class="fas fa-hard-hat text-warning me-2"></i>Safety Equipment</h6>
+                            <div class="mb-3">
+                                <label for="safety_photo" class="form-label">
+                                    Photo of employees with PPE, First Aid kit, Water and Fire kit
+                                </label>
+                                <input type="file" class="form-control" id="safety_photo" name="safety_photo" 
+                                       accept="image/*" capture="environment">
+                                <div class="form-text">Please upload a photo showing safety equipment in use.</div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" id="submitBtn" class="btn btn-success btn-lg">
+                                <span id="buttonContent">
+                                    <i class="fas fa-check me-2"></i>Submit Report
+                                </span>
+                                <span id="spinnerContent" class="d-none">
+                                    <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                    Submitting...
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+
+                    {% else %}
+                    <!-- Generic Form for Other Steps -->
+                    {% if form %}
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <input type="hidden" name="step" value="{{ step }}">
+                        <input type="hidden" name="production_data_id" value="{{ production_data_id }}">
+                        
+                        {% include 'production/form_fields.html' with form=form %}
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-arrow-right me-2"></i>Continue
+                            </button>
+                        </div>
+                    </form>
+                    {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Help Card -->
+            <div class="card mt-4 border-info">
+                <div class="card-body">
+                    <h6 class="card-title text-info">
+                        <i class="fas fa-info-circle me-2"></i>Need Help?
+                    </h6>
+                    <p class="card-text mb-0">
+                        If you encounter any issues or need assistance, please contact support or 
+                        use the restart button to begin a new report.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Restart Confirmation Modal -->
+<div class="modal fade" id="restartModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm Restart</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to restart? This will clear all your current progress and you'll need to start over.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <a href="?action=reset" class="btn btn-warning">Yes, Restart</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Back Confirmation Modal -->
+<div class="modal fade" id="backConfirmModal" tabindex="-1" aria-labelledby="backConfirmModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header bg-light border-0 pb-2">
+                <div class="d-flex align-items-center">
+                    <div class="bg-secondary bg-opacity-10 rounded-circle p-2 me-3">
+                        <i class="fas fa-arrow-left text-secondary fs-5"></i>
+                    </div>
+                    <div>
+                        <h5 class="modal-title mb-0 fw-bold text-dark" id="backConfirmModalLabel">
+                            Go Back to Previous Step
+                        </h5>
+                        <small class="text-muted">Confirm navigation</small>
+                    </div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body px-4 py-3">
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <p class="mb-3 text-dark">
+                            <i class="fas fa-exclamation-triangle text-warning me-2"></i>
+                            Are you sure you want to go back to the previous step?
+                        </p>
+                        <div class="bg-light rounded p-3 mb-0">
+                            <small class="text-muted">
+                                <i class="fas fa-info-circle me-1"></i>
+                                <strong>Note:</strong> Any unsaved changes on this form will be lost. 
+                                Make sure you've saved any important information before proceeding.
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer bg-light border-0 pt-2">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-1"></i>Cancel
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="executeBack()">
+                    <i class="fas fa-arrow-left me-1"></i>Yes, Go Back
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+function confirmRestart() {
+    var modal = new bootstrap.Modal(document.getElementById('restartModal'));
+    modal.show();
+}
+
+// Auto-resize textareas
+document.addEventListener('DOMContentLoaded', function() {
+    const textareas = document.querySelectorAll('textarea');
+    textareas.forEach(function(textarea) {
+        textarea.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = this.scrollHeight + 'px';
+        });
+    });
+
+    // Add form validation styling
+    const forms = document.querySelectorAll('form');
+    forms.forEach(function(form) {
+        form.addEventListener('submit', function(e) {
+            if (!form.checkValidity()) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            form.classList.add('was-validated');
+        });
+    });
+
+    // Add Bootstrap classes to Django form fields
+    const formControls = document.querySelectorAll('input, select, textarea');
+    formControls.forEach(function(control) {
+        if (!control.classList.contains('form-check-input') && 
+            !control.classList.contains('btn')) {
+            control.classList.add('form-control');
+        }
+    });
+
+    // Handle date input for mobile
+    const dateInputs = document.querySelectorAll('input[type="date"]');
+    dateInputs.forEach(function(input) {
+        if (!input.value) {
+            input.value = new Date().toISOString().split('T')[0];
+        }
+    });
+});
+
+// Progressive Web App features
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function() {
+        navigator.serviceWorker.register('/sw.js').then(function(registration) {
+            console.log('ServiceWorker registration successful');
+        }, function(err) {
+            console.log('ServiceWorker registration failed');
+        });
+    });
+}
+
+function confirmBack() {
+    // Show the modal instead of browser confirm
+    const backModal = new bootstrap.Modal(document.getElementById('backConfirmModal'));
+    backModal.show();
+}
+
+function executeBack() {
+    // Hide the modal first
+    const backModal = bootstrap.Modal.getInstance(document.getElementById('backConfirmModal'));
+    backModal.hide();
+    
+    // Create a form and submit with back action
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = window.location.href;
+    
+    // Add CSRF token
+    const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+    const csrfInput = document.createElement('input');
+    csrfInput.type = 'hidden';
+    csrfInput.name = 'csrfmiddlewaretoken';
+    csrfInput.value = csrfToken;
+    form.appendChild(csrfInput);
+    
+    // Add action parameter
+    const actionInput = document.createElement('input');
+    actionInput.type = 'hidden';
+    actionInput.name = 'action';
+    actionInput.value = 'back';
+    form.appendChild(actionInput);
+    
+    document.body.appendChild(form);
+    form.submit();
+}
+
+// Final form submission handler
+document.addEventListener('DOMContentLoaded', function() {
+    const finalForm = document.getElementById('finalForm');
+    if (finalForm) {
+        finalForm.addEventListener('submit', function(e) {
+            const submitBtn = document.getElementById('submitBtn');
+            const buttonContent = document.getElementById('buttonContent');
+            const spinnerContent = document.getElementById('spinnerContent');
+            
+            if (submitBtn && buttonContent && spinnerContent) {
+                // Disable button and show spinner
+                submitBtn.disabled = true;
+                buttonContent.classList.add('d-none');
+                spinnerContent.classList.remove('d-none');
+            }
+        });
+    }
+});
+
+
+function toggleErosionFields() {
+    const erosionControlRadios = document.querySelectorAll('input[name="erosion_control_implemented"]');
+    const erosionMethodsField = document.getElementById('id_erosion_control_methods');
+    
+    if (!erosionMethodsField) return;
+    
+    const erosionMethodsContainer = erosionMethodsField.closest('.form-group') || erosionMethodsField.closest('.field-wrapper');
+    
+    let selectedValue = null;
+    
+    // Find which radio button is selected
+    erosionControlRadios.forEach(radio => {
+        if (radio.checked) {
+            selectedValue = radio.value;
+        }
+    });
+    
+    // Enable/disable and show/hide the erosion methods field based on selection
+    if (selectedValue === 'true') {
+        erosionMethodsField.disabled = false;
+        erosionMethodsField.required = true;
+        if (erosionMethodsContainer) {
+            erosionMethodsContainer.style.display = 'block';
+            erosionMethodsContainer.style.opacity = '1';
+        }
+    } else if (selectedValue === 'false') {
+        erosionMethodsField.disabled = true;
+        erosionMethodsField.required = false;
+        erosionMethodsField.value = ''; // Clear the selection
+        if (erosionMethodsContainer) {
+            erosionMethodsContainer.style.display = 'none';
+            erosionMethodsContainer.style.opacity = '0.5';
+        }
+    } else {
+        // No selection made yet
+        erosionMethodsField.disabled = true;
+        erosionMethodsField.required = false;
+        if (erosionMethodsContainer) {
+            erosionMethodsContainer.style.display = 'none';
+            erosionMethodsContainer.style.opacity = '0.5';
+        }
+    }
+}
+
+// Initialize the form state when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    toggleErosionFields();
+    
+    // Add event listeners to radio buttons
+    const erosionControlRadios = document.querySelectorAll('input[name="erosion_control_implemented"]');
+    erosionControlRadios.forEach(radio => {
+        radio.addEventListener('change', toggleErosionFields);
+    });
+});
+
+</script>
+
+<style>
+.text-brown {
+    color: #8B4513 !important;
+}
+
+.progress {
+    border-radius: 10px;
+}
+
+.progress-bar {
+    border-radius: 10px;
+}
+
+.card {
+    border-radius: 15px;
+}
+
+.btn {
+    border-radius: 10px;
+}
+
+.form-control, .form-select {
+    border-radius: 8px;
+}
+
+.form-check-input:checked {
+    background-color: #198754;
+    border-color: #198754;
+}
+
+/* Mobile responsive improvements */
+@media (max-width: 768px) {
+    .container-fluid {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+    
+    .card-body {
+        padding: 1rem;
+    }
+    
+    .btn-lg {
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+    }
+}
+
+/* PWA-friendly styling */
+@media (display-mode: standalone) {
+    .container-fluid {
+        padding-top: 2rem;
+    }
+}
+</style>
+{% endblock %}

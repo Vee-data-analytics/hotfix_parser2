@@ -1,0 +1,433 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Production Dashboard{% endblock %}
+
+{% block extra_css %}
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+    body {
+        background: linear-gradient(135deg, #2F6F7A 0%, #A2CC39 100%);
+        min-height: 100vh;
+        font-family: 'Quicksand', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    .dashboard-container {
+        padding: 2rem 0;
+        min-height: 100vh;
+    }
+    
+    .dashboard-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
+        margin-bottom: 2rem;
+    }
+    
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+    }
+    
+    .option-card {
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        border-radius: 15px;
+        padding: 2rem;
+        text-align: center;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        border: 2px solid transparent;
+        height: 250px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        text-decoration: none;
+        color: inherit;
+    }
+    
+    .option-card:hover {
+        transform: translateY(-10px);
+        border-color: #A2CC39;
+        box-shadow: 0 15px 35px rgba(162, 204, 57, 0.3);
+        text-decoration: none;
+        color: inherit;
+    }
+    
+    .option-icon {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        transition: all 0.3s ease;
+    }
+    
+    .option-card:hover .option-icon {
+        transform: scale(1.1);
+    }
+    
+    .create-report .option-icon {
+        color: #A2CC39;
+    }
+    
+    .previous-reports .option-icon {
+        color: #2F6F7A;
+    }
+    
+    .analytics .option-icon {
+        color: #EF8070;
+    }
+    
+    .welcome-section {
+        text-align: center;
+        margin-bottom: 3rem;
+        color: white;
+    }
+    
+    .welcome-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    
+    .welcome-subtitle {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        font-weight: 300;
+    }
+    
+    .business-info {
+        background: rgba(47, 111, 122, 0.2);
+        border: 1px solid rgba(162, 204, 57, 0.3);
+        border-radius: 15px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        text-align: center;
+        color: white;
+        backdrop-filter: blur(10px);
+    }
+    
+    .stats-bar {
+        display: flex;
+        justify-content: space-around;
+        margin-bottom: 2rem;
+    }
+    
+    .stat-item {
+        text-align: center;
+        color: white;
+    }
+    
+    .stat-number {
+        font-size: 2rem;
+        font-weight: bold;
+        display: block;
+    }
+    
+    .stat-label {
+        font-size: 0.9rem;
+        opacity: 0.8;
+    }
+    
+    .quick-actions {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 1000;
+    }
+    
+    .fab {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #A2CC39 0%, #2F6F7A 100%);
+        color: white;
+        border: none;
+        font-size: 1.5rem;
+        box-shadow: 0 4px 12px rgba(47, 111, 122, 0.4);
+        transition: all 0.3s ease;
+    }
+    
+    .fab:hover {
+        background: linear-gradient(135deg, #2F6F7A 0%, #A2CC39 100%);
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(162, 204, 57, 0.6);
+    }
+    
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+    }
+    
+    @media (max-width: 768px) {
+        .welcome-title {
+            font-size: 2rem;
+        }
+        
+        .option-card {
+            height: 200px;
+            padding: 1.5rem;
+        }
+        
+        .option-icon {
+            font-size: 3rem;
+        }
+        
+        .stats-bar {
+            flex-direction: column;
+            gap: 1rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="container">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <h1 class="welcome-title">
+                <i class="fas fa-tachometer-alt me-3"></i>Production Dashboard
+            </h1>
+            <p class="welcome-subtitle">Manage your daily production activities</p>
+        </div>
+        
+        <!-- Business Info -->
+        <div class="business-info">
+            <h5><i class="fas fa-building me-2"></i>{{ business.name }}</h5>
+            <p class="mb-0">
+                {% if business.get_province_display %}
+                    <i class="fas fa-map-marker-alt me-2"></i>{{ business.get_province_display }}
+                {% endif %}
+                <i class="fas fa-envelope me-2"></i>{{ business.email }}
+            </p>
+        </div>
+        
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-number" data-count="{{ stats.reports_this_month }}">0</span>
+                <span class="stat-label">Reports This Month</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" data-count="{{ stats.active_projects }}">0</span>
+                <span class="stat-label">Active Projects</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" data-count="{{ stats.completion_rate }}">0</span>
+                <span class="stat-label">Completion Rate (%)</span>
+            </div>
+        </div>
+        
+        <!-- Main Dashboard Card -->
+        <div class="dashboard-card">
+            <div class="card-body p-4">
+                <div class="row g-4">
+                    <!-- Create Report Option -->
+                    <div class="col-md-4">
+                        <a href="{% url 'GBVC_database:production_data_form' %}" class="option-card create-report">
+                            <div class="option-icon">
+                                <i class="fas fa-plus-circle"></i>
+                            </div>
+                            <h4 class="text-black mb-3">Create New Report</h4>
+                            <p class="text-black mb-0">Start a new daily production report with step-by-step guidance</p>
+                        </a>
+                    </div>
+                    
+                    <!-- Previous Reports Option -->
+                    <div class="col-md-4">
+                        <a href="{% url 'GBVC_database:previous_reports' %}" class="option-card previous-reports">
+                            <div class="option-icon">
+                                <i class="fas fa-history"></i>
+                            </div>
+                            <h4 class="text-black mb-3">Previous Reports</h4>
+                            <p class="text-black mb-0">View and manage your submitted production reports</p>
+                        </a>
+                    </div>
+                    
+                    <!-- Analytics Option -->
+                    <div class="col-md-4">
+                        <a href="{% url 'GBVC_database:analytics_dashboard' %}" class="option-card analytics">
+                            <div class="option-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h4 class="text-black mb-3">Analytics & Insights</h4>
+                            <p class="text-black mb-0">View production trends, statistics, and performance insights</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recent Activity -->
+        <div class="dashboard-card">
+            <div class="card-body">
+                <h5 class="card-title mb-4" style="color: black;">
+                    <i class="fas fa-clock me-2" style="color: black;"></i>Recent Activity
+                </h5>
+                
+                {% if recent_activities %}
+                    <div class="row">
+                        <div class="col-md-6">
+                            {% for activity in recent_activities|slice:":2" %}
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="rounded-circle p-2 me-3" style="background: {% if activity.status_color == 'secondary' %}#6c757d{% elif activity.status_color == 'info' %}#0dcaf0{% elif activity.status_color == 'warning' %}#ffc107{% elif activity.status_color == 'success' %}#198754{% elif activity.status_color == 'primary' %}#0d6efd{% elif activity.status_color == 'danger' %}#dc3545{% else %}#198754{% endif %};">
+                                    <i class="fas fa-{{ activity.icon }} text-white"></i>
+                                </div>
+                                <div class="text-black">
+                                    <strong>{{ activity.title }}</strong>
+                                    <br><small class="text-muted">{{ activity.created_at|timesince }} ago</small>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        
+                        {% if recent_activities|length > 2 %}
+                        <div class="col-md-6">
+                            {% for activity in recent_activities|slice:"2:4" %}
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="rounded-circle p-2 me-3" style="background: {% if activity.status_color == 'secondary' %}#6c757d{% elif activity.status_color == 'info' %}#0dcaf0{% elif activity.status_color == 'warning' %}#ffc107{% elif activity.status_color == 'success' %}#198754{% elif activity.status_color == 'primary' %}#0d6efd{% elif activity.status_color == 'danger' %}#dc3545{% else %}#198754{% endif %};">
+                                    <i class="fas fa-{{ activity.icon }} text-white"></i>
+                                </div>
+                                <div class="text-black">
+                                    <strong>{{ activity.title }}</strong>
+                                    <br><small class="text-muted">{{ activity.created_at|timesince }} ago</small>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                {% else %}
+                    <!-- Fallback when no recent activities -->
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="rounded-circle p-2 me-3" style="background: #A2CC39;">
+                                    <i class="fas fa-info text-white"></i>
+                                </div>
+                                <div class="text-black">
+                                    <strong>Welcome to your dashboard!</strong>
+                                    <br><small class="text-muted">Create your first report to see activity here</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="rounded-circle p-2 me-3" style="background: #2F6F7A;">
+                                    <i class="fas fa-plus text-white"></i>
+                                </div>
+                                <div class="text-black">
+                                    <strong>Get Started</strong>
+                                    <br><small class="text-muted">Click "Create New Report" to begin</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Floating Action Button -->
+<div class="quick-actions">
+    <a href="{% url 'GBVC_database:production_data_form' %}" class="fab" title="Quick Create Report">
+        <i class="fas fa-plus"></i>
+    </a>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Counter animation for stats
+    function animateCounter(element, target, duration = 2000) {
+        let start = 0;
+        let current = start;
+        let increment = target / (duration / 16);
+        
+        const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+                current = target;
+                clearInterval(timer);
+            }
+            element.textContent = Math.floor(current);
+        }, 16);
+    }
+    
+    // Add interactive feedback to option cards
+    document.querySelectorAll('.option-card').forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-10px) scale(1.02)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0) scale(1)';
+        });
+        
+        // Add loading state on click
+        card.addEventListener('click', function(e) {
+            this.style.opacity = '0.7';
+            this.style.pointerEvents = 'none';
+            
+            // Reset after navigation (in case navigation fails)
+            setTimeout(() => {
+                this.style.opacity = '1';
+                this.style.pointerEvents = 'auto';
+            }, 3000);
+        });
+    });
+    
+    // Animate counters on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.stat-number[data-count]').forEach((stat, index) => {
+            setTimeout(() => {
+                const target = parseInt(stat.getAttribute('data-count'));
+                animateCounter(stat, target);
+                stat.style.animation = 'pulse 0.5s ease-in-out';
+            }, index * 300);
+        });
+    });
+    
+    // Add ripple effect to FAB
+    document.querySelector('.fab').addEventListener('click', function(e) {
+        const ripple = document.createElement('span');
+        const rect = this.getBoundingClientRect();
+        const size = Math.max(rect.height, rect.width);
+        const x = e.clientX - rect.left - size / 2;
+        const y = e.clientY - rect.top - size / 2;
+        
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = x + 'px';
+        ripple.style.top = y + 'px';
+        ripple.classList.add('ripple');
+        
+        this.appendChild(ripple);
+        
+        setTimeout(() => {
+            ripple.remove();
+        }, 600);
+    });
+</script>
+
+<style>
+    .ripple {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.6);
+        transform: scale(0);
+        animation: ripple-animation 0.6s linear;
+        pointer-events: none;
+    }
+    
+    @keyframes ripple-animation {
+        to {
+            transform: scale(4);
+            opacity: 0;
+        }
+    }
+</style>
+{% endblock %}

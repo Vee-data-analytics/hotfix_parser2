@@ -1,0 +1,44 @@
+{% extends 'base_admin.html' %}
+{% load static %}
+
+{% block title %}Analytics  Dashboard - GBVC{% endblock %}
+
+
+{% block extra_css %}
+<style>
+    .dash-iframe {
+        width: 100%;
+        height: calc(100vh - 100px);
+        border: none;
+    }
+    .dashboard-container {
+        padding: 0;
+        margin: 0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <iframe 
+        src="{{ dash_url }}" 
+        class="dash-iframe"
+        id="dashFrame"
+    ></iframe>
+</div>
+
+<script>
+    // Pass user context to Dash
+    window.addEventListener('load', function() {
+        const userContext = {
+            is_admin: {{ is_admin|yesno:"true,false" }},
+            business_name: "{{ business_name|escapejs }}",
+            cohort: "{{ cohort|escapejs }}",
+            province: "{{ province|escapejs }}"
+        };
+        
+        // Store in localStorage for Dash to access
+        localStorage.setItem('userContext', JSON.stringify(userContext));
+    });
+</script>
+{% endblock %}

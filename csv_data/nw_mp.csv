@@ -1,0 +1,317 @@
+Datestart,Producer,ActivityMonday,ActivityTuesday,ActivityWednesday,ActivityThursday,ActivityFriday,Hectaresclearedha,Woodharvestedkgs,Totalwatersavedlitres,KilnType,Noofkilnsavailable,Kilnsburned,SilverWattle,BlackWattle,Sekelbos,Acacia,Terminalia,CharcoalproducedKgs,AnimalFeedProducedKgs,PotatosProducedKgs,BiocharProduedKgs,ApproxYield,Noofnonactivitedaysinweek,NonactivityreasonMonday,NonactivityreasonTuesday,NonactivityreasonWednesday,NonactivityreasonThursday,NonactivityreasonFriday,Comments,CharcoalSaleskg,CharcoalSalesR,CharcoalPricekg,WoodSaleskg,WoodSalesR,WoodPricekg,AnimalFeedSalesKg,AnimalFeedSalesR,AnimalFeedPriceKg,PotatosSaleskg,PotatosSalesR,PotatosPricekg,TotalSalesR,CharcoalClient,WoodClient,Readjustments,Reason,Province
+2023-11-28,Bushbuck Ridge,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2023-12-04,Bushbuck Ridge,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2023-12-05,Bushbuck Ridge,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-01-09,Bushbuck Ridge,,,,,,1.15,0.0,,,,,,,,,,0.0,,,,,,,,,,,,,0.0,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-01-10,Bushbuck Ridge,,,,,,1.7,0.0,,,,,,,,,,0.0,,,,,,,,,,,,,0.0,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-01-11,Bushbuck Ridge,,,,,,3.84,0.0,,,,,,,,,,0.0,,,,,,,,,,,,,0.0,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-01-11,Bushbuck Ridge,,,,,,3.846,0.0,,,,,,,,,,0.0,,,,,,,,,,,,,0.0,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-01-15,Bushbuck Ridge,,,,,,,0.0,,,,,,,,,,0.0,,,,,,,,,,,,,0.0,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-01-16,Bushbuck Ridge,,,,,,4.067,0.0,,,,,,,,,,0.0,,,,,,,,,,,,,0.0,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-01-22,Bushbuck Ridge,,,,,,,0.0,,,,,,,,,,0.0,,,,,,,,,,,,,0.0,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-01-23,Bushbuck Ridge,,,,,,,0.0,,,,,,,,,,0.0,,,,,,,,,,,,,0.0,,,,,,,,,,,0.0,,,,,Mpumalanga
+2023-11-30,Likhonalethu 2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Western Cape
+2023-12-04,Likhonalethu 2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Western Cape
+2023-12-05,Likhonalethu 2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Western Cape
+2023-12-06,Likhonalethu 2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Western Cape
+2024-01-18,Likhonalethu 2,,,,,,,0.0,,,,,,,,,,0.0,,,,,,,,,,,,,0.0,,,,,,,,,,,0.0,,,,,Western Cape
+2024-01-19,Likhonalethu 2,,,,,,,0.0,,,,,,,,,,0.0,,,,,,,,,,,,,0.0,,,,,,,,,,,0.0,,,,,Western Cape
+2024-01-20,Likhonalethu 2,,,,,,,0.0,,,,,,,,,,0.0,,,,,,,,,,,,,0.0,,,,,,,,,,,0.0,,,,,Western Cape
+2024-01-10,Likhonalethu 3,,,,,,1.7,0.0,,,,,,,,,,0.0,,,,,,,,,,,,,0.0,,,,,,,,,,,0.0,,,,,Western Cape
+2024-01-11,Likhonalethu 3,,,,,,,0.0,,,,,,,,,,0.0,,,,,,,,,,,,,0.0,,,,,,,,,,,0.0,,,,,Western Cape
+2024-01-12,Likhonalethu 3,,,,,,,0.0,,,,,,,,,,0.0,,,,,,,,,,,,,0.0,,,,,,,,,,,0.0,,,,,Western Cape
+2024-01-15,Likhonalethu 3,,,,,,3.84612,0.0,,,,,,,,,,0.0,,,,,,,,,,,,,0.0,,,,,,,,,,,0.0,,,,,Western Cape
+2024-01-16,Likhonalethu 3,,,,,,,0.0,,,,,,,,,,0.0,,,,,,,,,,,,,0.0,,,,,,,,,,,0.0,,,,,Western Cape
+2024-01-17,Likhonalethu 3,,,,,,,0.0,,,,,,,,,,0.0,,,,,,,,,,,,,0.0,,,,,,,,,,,0.0,,,,,Western Cape
+2024-01-18,Likhonalethu 3,,,,,,1.3,0.0,,,,,,,,,,0.0,,,,,,,,,,,,,0.0,,,,,,,,,,,0.0,,,,,Western Cape
+2024-01-19,Likhonalethu 3,,,,,,,0.0,,,,,,,,,,0.0,,,,,,,,,,,,,0.0,,,,,,,,,,,0.0,,,,,Western Cape
+2024-01-08,Sudwala,,,,,,4.605,0.0,,,,,,,,,,0.0,,,,,,,,,,,,,0.0,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-01-25,The Matuwane Trading,,,,,,,7500.0,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,,,,,,,0.0,,,,,North West
+2023-11-15,TNK Greenhouse Technology,,,,,,,,,,,,,,,,,26.0,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2023-11-16,TNK Greenhouse Technology,,,,,,,,,,,,,,,,,85.0,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2023-11-21,TNK Greenhouse Technology,,,,,,,2000.0,,,,,,,,,,1090.0,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2023-11-22,TNK Greenhouse Technology,,,,,,,2000.0,,,,,,,,,,870.0,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2023-11-23,TNK Greenhouse Technology,,,,,,,8000.0,,,,,,,,,,880.0,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2023-11-27,TNK Greenhouse Technology,,,,,,,,,,,,,,,,,589.0,,,,,,,,,,,,,2240.0,,,,,,,,,,,2240.0,,,,,Mpumalanga
+2023-11-28,TNK Greenhouse Technology,,,,,,,,,,,,,,,,,664.0,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2023-11-29,TNK Greenhouse Technology,,,,,,,,,,,,,,,,,685.0,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2023-11-30,TNK Greenhouse Technology,,,,,,,,,,,,,,,,,836.0,,,,,,,,,,,,,3200.0,,,,,,,,,,,3200.0,,,,,Mpumalanga
+2023-12-04,TNK Greenhouse Technology,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2023-12-05,TNK Greenhouse Technology,,,,,,,,,,,,,,,,,638.0,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2023-12-06,TNK Greenhouse Technology,,,,,,,,,,,,,,,,,635.0,,,,,,,,,,,,,7680.0,,,,,,,,,,,7680.0,,,,,Mpumalanga
+2024-01-08,TNK Greenhouse Technology,,,,,,,,,,,,,,,,,0.0,,,,,,,,,,,,,0.0,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-01-09,TNK Greenhouse Technology,,,,,,,0.0,,,,,,,,,,0.0,,,,,,,,,,,,,0.0,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-01-11,TNK Greenhouse Technology,,,,,,,0.0,,,,,,,,,,0.0,,,,,,,,,,,,,0.0,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-01-16,TNK Greenhouse Technology,,,,,,1.38,0.0,,,,,,,,,,0.0,,,,,,,,,,,,,0.0,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-01-22,TNK Greenhouse Technology,,,,,,,0.0,,,,,,,,,,13.0,,,,,,,,,,,,,0.0,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-01-23,TNK Greenhouse Technology,,,,,,,0.0,,,,,,,,,,14.0,,,,,,,,,,,,,0.0,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-01-24,TNK Greenhouse Technology,,,,,,,0.0,,,,,,,,,,25.0,,,,,,,,,,,,,0.0,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-02-05,Bushbuck Ridge,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-02-05,The Matuwane Trading,,,,,,,13750.0,,,,,,,,,,,1600.0,,,,,,,,,,,,,,,14575.0,,,,,,,,14575.0,,,,,North West
+2024-02-12,Bushbuck Ridge,,,,,,5.64,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-02-19,Sudwala,,,,,,,0.0,,,,,,,,,,0.0,,,,,,,,,,,,,0.0,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-02-19,Bushbuck Ridge,,,,,,2.31,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,,,,0.0,,,,,Mpumalanga
+2024-02-19,TNK Greenhouse Technology,,,,,,,80.0,,,,,,,,,,60.0,,,,,,,,,,,,,0.0,,,0.0,,,,,,,,0.0,,,,,Mpumalanga
+2024-02-09,Milnerton,,,,,,,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,310.0,,,,,,,,310.0,,,,,Western Cape
+2024-02-08,Likhonalethu 2,,,,,,1.38,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,,,,0.0,,,,,Western Cape
+2024-02-19,Likhonalethu 1,,,,,,,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,,,,0.0,,,,,Western Cape
+2024-02-26,TNK Greenhouse Technology,,,,,,,0.0,,,,,,,,,,5185.0,,,,,,,,,,,,,,,,0.0,,,,,,,,0.0,,,,,Mpumalanga
+2024-02-26,Bushbuck Ridge,,,,,,6.09,0.0,,,,,,,,,,98.0,,,,,,,,,,,,,,,,0.0,,,,,,,,0.0,,,,,Mpumalanga
+2024-02-26,Likhonalethu 1,,,,,,5.01,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,,,,0.0,,,,,Western Cape
+2024-03-04,Bushbuck Ridge,,,,,,0.774,0.0,,,,,,,,,,1315.0,,,,,,,,,,,,,,,,0.0,,,,,,,,0.0,,,,,Mpumalanga
+2024-03-05,TNK Greenhouse Technology,,,,,,,0.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-03-14,TNK Greenhouse Technology,,,,,,,,,,,,,,,,,136.0,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-03-11,Likhonalethu 1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Western Cape
+2024-03-12,Likhonalethu 1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Western Cape
+2024-03-11,Likhonalethu 2,,,,,,3.942,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Western Cape
+2024-03-12,Likhonalethu 2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Western Cape
+2024-03-13,Likhonalethu 3,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Western Cape
+2024-03-15,Bushbuck Ridge,,,,,,2.86,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-03-15,Sudwala,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-03-15,TNK Greenhouse Technology,,,,,,,,,,,,,,,,,240.0,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-03-15,Bushbuck Ridge,,,,,,5.7,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-03-18,Bushbuck Ridge,,,,,,2.5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-03-17,TNK Greenhouse Technology,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-03-19,Bushbuck Ridge,,,,,,1.7,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-03-18,TNK Greenhouse Technology,,,,,,,,,,,,,,,,,220.0,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-03-19,TNK Greenhouse Technology,,,,,,1.4,,,,,,,,,,,200.0,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-03-20,Bushbuck Ridge,,,,,,5.3,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-03-20,TNK Greenhouse Technology,,,,,,2.3,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-03-18,The Matuwane Trading,,,,,,5.3,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,North West
+2024-03-25,TNK Greenhouse Technology,,,,,,,,,,,,,,,,,130.0,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-03-25,Bushbuck Ridge,,,,,,0.6,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-03-26,Bushbuck Ridge,,,,,,2.5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-03-26,Sudwala,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-02-04,Bushbuck Ridge,,,,,,0.6,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-02-04,Bushbuck Ridge,,,,,,5.7,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-03-04,Bushbuck Ridge,,,,,,0.76,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-03-04,Bushbuck Ridge,,,,,,2.1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-08-04,Bushbuck Ridge,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-03-04,Sudwala,,,,,,1.24,,,,,,,,,,,,,,500.0,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-04-04,Sudwala,,,,,,3.2800000000000002,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-02-04,TNK Greenhouse Technology,,,,,,1.04,,,,,,,,,,,150.0,,,,,,,,,,,,,4830.0,,,,,,,,,,,4830.0,,,,,Mpumalanga
+2024-03-04,TNK Greenhouse Technology,,,,,,,,,,,,,,,,,165.0,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-04-04,TNK Greenhouse Technology,,,,,,5.92,,,,,,,,,,,2463.0,,,,,,,,,,,,1010.0,4830.0,,,,,,,,,,,4830.0,Maweto Ngwenya,,,,Mpumalanga
+2024-05-04,TNK Greenhouse Technology,,,,,,1.33,,,,,,,,,,,205.0,,,,,,,,,,,,500.0,3000.0,,,,,,,,,,,3000.0,Schalk Manager,,,,Mpumalanga
+2024-03-04,Likhonalethu 3,,,,,,1.16,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Western Cape
+2024-04-04,Likhonalethu 1,,,,,,2.08,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Western Cape
+2024-04-04,Likhonalethu 1,,,,,,0.69,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Western Cape
+2024-09-04,TNK Greenhouse Technology,,,,,,,,,,,,,,,,,390.0,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-09-04,Sudwala,,,,,,0.58,,,,,,,,,,,,,,800.0,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-09-04,Bushbuck Ridge,,,,,,1.57,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-04-15,Bushbuck Ridge,,,,,,6.2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-04-16,Bushbuck Ridge,,,,,,5.2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-04-16,Sudwala,,,,,,1.13,,,,,,,,,,,,,,137.0,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-04-15,TNK Greenhouse Technology,,,,,,3.9,,,,,,,,,,,520.0,,,,,,,,,,,,750.0,4800.0,,,,,,,,,,,4800.0,Corey & Marion Butchey,,,,Mpumalanga
+2024-04-15,Likhonalethu 1,,,,,,1.082,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Western Cape
+2024-04-13,Likhonalethu 1,,,,,,0.8,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Western Cape
+2024-04-14,Likhonalethu 1,,,,,,0.8,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Western Cape
+2024-04-15,Likhonalethu 2,,,,,,4.085000000000001,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Western Cape
+2024-04-15,Likhonalethu 3,,,,,,1.866,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Western Cape
+2024-04-15,The Matuwane Trading,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,North West
+2024-04-29,Bushbuck Ridge,,,,,,4.867999999999999,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-04-30,Bushbuck Ridge,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-04-30,Bushbuck Ridge,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-04-30,Sudwala,,,,,,3.1900000000000004,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-05-01,Likhonalethu 3,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Western Cape
+2024-04-30,The Matuwane Trading,,,,,,0.96,,,,,,,,,,,,1400.0,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,North West
+2024-04-30,Likhonalethu 2,,,,,,1.36,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Western Cape
+2024-04-30,Likhonalethu 3,,,,,,3.0049999999999994,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Western Cape
+,TNK Greenhouse Technology,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-05-13,Bushbuck Ridge,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-05-13,TNK Greenhouse Technology,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-05-13,Sudwala,,,,,,0.6000000000000001,,,,,,,,,,,,,,1000.0,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-05-13,Likhonalethu 3,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Western Cape
+2024-05-13,Likhonalethu 1,,,,,,1.5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Western Cape
+2024-05-09,The Matuwane Trading,,,,,,,,,,,,,,,,,,2500.0,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,North West
+2024-05-13,Likhonalethu 2,,,,,,0.9,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Western Cape
+2024-05-20,Sudwala,,,,,,1.153,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-05-20,Bushbuck Ridge,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-05-20,Likhonalethu 1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Western Cape
+2024-05-20,Likhonalethu 2,,,,,,0.742,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Western Cape
+2024-05-20,Likhonalethu 3,,,,,,3.252,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Western Cape
+2024-06-03,Bushbuck Ridge,,,,,,0.7989999999999999,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-06-03,Sudwala,,,,,,0.77,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-06-10,Bushbuck Ridge,,,,,,1.589,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-06-10,Sudwala,,,,,,0.81,,,,,,,,,,,,,,3000.0,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-06-10,TNK Greenhouse Technology,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-06-10,The Matuwane Trading,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,North West
+2024-06-10,Likhonalethu 1,,,,,,2.226,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Western Cape
+2024-06-10,Likhonalethu 2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Western Cape
+2024-06-10,Likhonalethu 3,,,,,,3.175,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Western Cape
+2024-06-17,Likhonalethu 2,,,,,,0.77,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Western Cape
+2024-08-05,TNK Greenhouse Technology,,,,,,,,,,,,,,,,,295.0,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-08-05,Bushbuck Ridge,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-08-05,Sudwala,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-08-05,The Matuwane Trading,,,,,,,,,,,,,,,,,,582.0,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,North West
+2024-08-12,The Matuwane Trading,,,,,,,,,,,,,,,,,,418.0,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,North West
+2024-08-12,Bushbuck Ridge,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-08-12,TNK Greenhouse Technology,,,,,,,,,,,,,,,,,1460.0,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-08-12,Sudwala,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-08-19,Bushbuck Ridge,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-08-19,TNK Greenhouse Technology,,,,,,,,,,,,,,,,,380.0,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-08-19,The Matuwane Trading,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,North West
+2024-08-26,Sudwala,,,,,,,800.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-08-26,TNK Greenhouse Technology,,,,,,,,,,,,,,,,,340.0,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-08-26,Bushbuck Ridge,,,,,,0.55,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-08-26,The Matuwane Trading,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,North West
+2024-09-02,Bushbuck Ridge,Clearing / thinning,"Burning, Clearing / thinning",Non-production,Non-production,Non-production,0.32999999999999996,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-09-02,Mashobotho,Non-production,Non-production,Non-production,Clearing / thinning,Non-production,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Mpumalanga
+2024-09-02,TNK Greenhouse Technology,"Burning, cross - cutting, Other (please elaborate in the comment section), Briquetting ","Burning, Packaging charcoal, cross - cutting","Burning, Clearing / thinning, Packaging charcoal, Other (please elaborate in the comment section), Briquetting ","Packaging charcoal, cross - cutting, Other (please elaborate in the comment section), Crushing ",Non-production,,,,,,,,,,,,259.0,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-09-02,Sudwala ,Non-production,"Burning, Clearing / thinning, Transporting","Burning, Transporting, Stacking, Transporting biomass to burning site, Cleaning was done in Mankele community area",,,0.075,,,,,,,,,,,100.0,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-09-02,The Matuwane Trading,"Transporting, Sorting, Stacking, Livestock Feed Production","Transporting, Sorting, Stacking, Livestock Feed Production",,Non-production,Non-production,,,,,,,,,,,,,1200.0,,,,,,,,,,,,,,,,,8431.0,61126.0,,,,,0.0,,,,,North West
+2024-09-09,Bushbuck Ridge,Clearing / thinning,Clearing / thinning,Non-production,Non-production,Non-production,0.75,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-09-09,TNK Greenhouse Technology,"Burning, cross - cutting, Other (please elaborate in the comment section), Briquetting and crushing ","Burning, cross - cutting, Other (please elaborate in the comment section), Crushing ","Burning, cross - cutting, Briquetting ",Non-production,Non-production,,,,,,,,,,,,216.0,,,,,,,,,,,,1140.0,6600.0,,,,,,,,,,,6600.0,,,,,Mpumalanga
+2024-09-09,Mashobotho,Non-production,Non-production,Non-production,Clearing / thinning,"Burning, Clearing / thinning",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-09-09,Schoemannskloof,Non-production,Non-production,"Clearing / thinning, Transporting biomass to burning site, Lantana and bug weed clearance removal of biomass to designated area",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-09-09,Sudwala,Non-production,"Transporting, Sorting, Biomass was collected. Workplace maintenance and the clearing of overgrown roads/pathways to use","Transporting, Transporting biomass to burning site, Pathway clearing continued for easier access to areas with invasive problems","Transporting, Sorting, Transporting biomass to burning site, General maintenance ",Non-production,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-09-09,The Matuwane Trading,Animal Feed ,Animal feed ,"Transporting, Stacking, Livestock Feed Production",Stacking,Non-production,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,North West
+2024-09-16,Bushbuck Ridge,Clearing / thinning,Non-production,Non-production,Non-production,Non-production,0.2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-09-16,Mashobotho,Non-production,Clearing / thinning,Clearing / thinning,Clearing / thinning,Non-production,1.2570000000000001,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-09-16,Schoemannskloof,Non-production,Clearing / thinning,Clearing / thinning,"Clearing / thinning, Biomass moved to an allocated area",Non-production,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-09-16,Sudwala,Non-production,"Clearing / thinning, Packaging charcoal, Sorting, Stacking","Transporting, Packaging charcoal, Sorting, Transporting biomass to burning site, Biochar refinement","Transporting, Packaging charcoal, Sorting, Transporting biomass to burning site, Biochar refinement",Non-production,0.036,,,,,,,,,,,126.0,,,1500.0,,,,,,,,,,,,,,,,,,,,,0.0,,,,,Mpumalanga
+2024-09-16,The Matuwane Trading,Animal feed ,"Sorting, Stacking, Livestock Feed Production",Non-production,Non-production,Non-production,,,,,,,,,,,,,418.0,,,,,,,,,,,,,,,,,,,,,,,0.0,,,,,North West
+2024-09-16,TNK Greenhouse Technology,"cross - cutting, Other (please elaborate in the comment section), Briquetting ","Sorting, cross - cutting, Briquetting ","Burning, Packaging charcoal, cross - cutting, Briquetting ","Burning, Packaging charcoal, Briquetting ",Non-production,,,,,,,,,,,,615.0,,,,,,,,,,,,250.0,1500.0,,,,,,,,,,,1500.0,Tonga Nkomazi Fuel Station,,,,Mpumalanga
+2024-09-23,Bushbuck Ridge,Non-production,Non-production,Clearing / thinning,"Clearing / thinning, Goat shelter/barn ",Non-production,0.8,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Mpumalanga
+2024-09-23,Mashobotho,Non-production,Non-production,Clearing / thinning,Clearing / thinning,Non-production,0.798,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Mpumalanga
+2024-09-23,Schoemannskloof,Non-production,Non-production,Clearing / thinning,Non-production,Non-production,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Mpumalanga
+2024-09-23,Sudwala,Non-production,Non-production,"Transporting, Packaging charcoal, Transporting biomass to burning site, Helped with cleaning on R539 road","Burning, Transporting, Packaging charcoal",Non-production,,,,,,,,,,,,,,,900.0,,,,,,,,,,,,,,,,,,,,,,,,,,Mpumalanga
+2024-09-23,The Matuwane Trading,Livestock Feed Production,Non-production,Livestock Feed Production,"Transporting, Sorting, Livestock Feed Production",Transporting,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,North West
+2024-09-30,Bushbuck Ridge,Clearing / thinning,Clearing / thinning,Non-production,Non-production,Non-production,0.55,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,Mpumalanga
+2024-09-30,Mashobotho,Non-production,Non-production,Clearing / thinning,Clearing / thinning,,0.258,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-09-30,Schoemannskloof,Non-production,Non-production,Clearing / thinning,Clearing / thinning,,0.22,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-09-30,Sudwala,Non-production,"Burning, Transporting, Sorting",Non-production,Non-production,Non-production,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-09-30,TNK Greenhouse Technology,"Burning, cross - cutting, Crushing and Briquetting ","Burning, Packaging charcoal, cross - cutting, Briquetting and crushing ",Non-production,"Burning, Packaging charcoal, cross - cutting, Briquetting and crushing ",Non-production,,,,,,,,,,,,,,,3000.0,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-09-30,The Matuwane Trading,Livestock Feed Production,Livestock Feed Production,,Non-production,Non-production,,,,,,,,,,,,,2500.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,North West
+2024-10-07,Bushbuck Ridge,Non-production,Clearing / thinning,Clearing / thinning,Non-production,Non-production,0.5800000000000001,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-10-07,Mashobotho,Non-production,Non-production,Clearing / thinning,Transporting biomass to burning site,Non-production,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-10-07,Schoemannskloof,Non-production,Non-production,Clearing / thinning,Non-production,Non-production,0.9299999999999999,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-10-07,Sudwala,Non-production,Non-production,"Clearing / thinning, Transporting, Transporting biomass to burning site",Non-production,Non-production,0.94,,,,,,,,,,,127.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-10-07,The Matuwane Trading,Clearing / thinning,Clearing / thinning,Clearing / thinning,Non-production,Non-production,0.57,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-10-14,Bushbuck Ridge,Clearing / thinning,,Non-production,Non-production,Non-production,0.15,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-10-14,Mashobotho,Non-production,Non-production,Non-production,"Transporting biomass to burning site, Digging of fire pit for Biomas burning ","Transporting, Sorting, Transporting biomass to burning site, ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-10-14,Schoemannskloof,Non-production,Non-production,Clearing / thinning,Clearing / thinning,Non-production,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-10-14,Sudwala,Non-production,"Clearing / thinning, Transporting, Sorting, Transporting biomass to burning site, Biochar refinement, Mankele community cleanup",Non-production,"Clearing / thinning, Transporting biomass to burning site",Non-production,0.19,,,,,,,,,,,,,,200.0,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-10-14,TNK Greenhouse Technology,Non-production,"Packaging charcoal, Other (please elaborate in the comment section), ",Briquetting and crushing ,Clearing / thinning,Briquetting ,,,,,,,,,,,,,,,2000.0,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-10-14,The Matuwane Trading,Clearing / thinning,Livestock Feed Production,Non-production,Non-production,Non-production,,,,,,,,,,,,,4000.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-10-21,Bushbuck Ridge,Non-production,Clearing / thinning,Clearing / thinning,Non-production,Non-production,0.79,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-10-21,Mashobotho,Non-production,Non-production,Clearing / thinning,Clearing / thinning,Non-production,0.57,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-10-21,Sudwala,Non-production,"Clearing / thinning, Transporting, Transporting biomass to burning site","Clearing / thinning, Transporting, Transporting biomass to burning site",Non-production,Non-production,0.25,,,,,,,,,,,,,,250.0,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-10-21,TNK Greenhouse Technology,"Packaging charcoal, Briquetting ","Packaging charcoal, Briquetting ",Briquetting ,Briquetting ,Non-production,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-10-21,The Matuwane Trading,Clearing / thinning,Clearing / thinning,"Transporting, Stacking, Livestock Feed Production","Transporting, Stacking, Livestock Feed Production",Non-production,0.08,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-10-28,Bushbuck Ridge,Clearing / thinning,Clearing / thinning,Non-production,Non-production,Non-production,0.45,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-10-28,Mashobotho,Non-production,Non-production,Clearing / thinning,Clearing / thinning,Non-production,0.98,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-10-28,Schoemannskloof,Non-production,Non-production,Clearing / thinning,Clearing / thinning,Non-production,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-10-28,Sudwala,Non-production,"Clearing / thinning, Transporting, Stacking","Clearing / thinning, Transporting, Stacking",Non-production,Non-production,0.67,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-10-28,TNK Greenhouse Technology,"Packaging charcoal, cross - cutting, Briquetting ","Packaging charcoal, cross - cutting, Other (please elaborate in the comment section), Briquetting ",Non-production,Non-production,Non-production,,,,,,,,,,,,,,,2437.0,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-10-28,The Matuwane Trading,Livestock Feed Production,Livestock Feed Production,"Transporting, Sorting, Livestock Feed Production",Transporting,Non-production,0.07,,,,,,,,,,,,3750.0,,,,,,,,,,,,,,,,,,3645.0,,,,,,,,,,
+2024-11-04,Bushbuck Ridge,Clearing / thinning,Clearing / thinning,Non-production,Non-production,Non-production,0.36,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-11-04,Schoemannskloof,Non-production,Clearing / thinning,Non-production,Non-production,Non-production,0.97,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-11-04,Sudwala,Non-production,"Clearing / thinning, Stacking",Non-production,Non-production,Non-production,0.83,,,,,,,,,,,,,,150.0,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-11-04,TNK Greenhouse Technology,"Burning, Packaging charcoal, cross - cutting, Briquetting ","Burning, Packaging charcoal, cross - cutting, Briquetting ",Non-production,Non-production,Non-production,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-11-04,The Matuwane Trading,Clearing / thinning,Clearing / thinning,Non-production,Non-production,Non-production,0.1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-11-11,Bushbuck Ridge,Clearing / thinning,Non-production,Non-production,Non-production,Non-production,0.13,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-11-11,Mashobotho,Non-production,Non-production,Non-production,Clearing / thinning,Clearing / thinning,0.48000000000000004,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-11-11,Schoemannskloof,Non-production,Non-production,Non-production,Clearing / thinning,Non-production,1.05,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-11-11,Sudwala,Non-production,"Clearing / thinning, Transporting biomass to burning site",Non-production,Non-production,Non-production,0.28,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-11-11,TNK Greenhouse Technology,"Packaging charcoal, cross - cutting, Briquetting ","cross - cutting, Other (please elaborate in the comment section), Briquetting and crushing ","cross - cutting, Briquetting and crushing ","cross - cutting, Briquetting and crushing ",Non-production,,,,,,,,,,,,,,,510.0,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-11-11,The Matuwane Trading,Dismantle the storeroom.,Sorting,Non-production,Non-production,Non-production,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-11-18,Bushbuck Ridge,Non-production,Non-production,Non-production,"Burning, Clearing / thinning, Transporting","Burning, Clearing / thinning, Transporting",0.27,,,,,,,,,,,,,,1760.0,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-11-18,Mashobotho,Non-production,Non-production,Non-production,"Burning, Clearing / thinning",Clearing / thinning,1.39,,,,,,,,,,,500.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-11-18,Schoemannskloof,Clearing / thinning,Clearing / thinning,Non-production,Non-production,Clearing / thinning,0.11,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-11-18,TNK Greenhouse Technology,"Burning, cross - cutting, Briquetting and crushing ","Burning, cross - cutting, Briquetting and crushing ","Burning, Packaging charcoal, cross - cutting, Other (please elaborate in the comment section), Briquetting and crushing ",Non-production,Non-production,,,,,,,,,,,,,,,1500.0,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-11-18,The Matuwane Trading,Clearing / thinning,Livestock Feed Production,"Transporting, Sorting, Stacking","Transporting, Sorting, Stacking, Livestock Feed Production",,,,,,,,,,,,,,22500.0,,,,,,,,,,,,,,,,,51.0,2900.0,,,,,,,,,,
+2024-11-25,Bushbuck Ridge,"Burning, Clearing / thinning","Burning, Clearing / thinning","Burning, Clearing / thinning",Non-production,Non-production,0.76,,,,,,,,,,,,,,1840.0,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-11-25,Mashobotho,Non-production,Non-production,Clearing / thinning,Non-production,Clearing / thinning,1.04,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-11-25,Schoemannskloof,Non-production,Clearing / thinning,Clearing / thinning,Non-production,Non-production,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-11-25,Sudwala,Non-production,"Clearing / thinning, Transporting","Clearing / thinning, Transporting",Non-production,Non-production,0.8400000000000001,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-11-25,TNK Greenhouse Technology,"Burning, cross - cutting, Briquetting and crushing ","Burning, Packaging charcoal, Briquetting ",Non-production,Non-production,"Burning, sweeping ",,800.0,,,,,,,,,,,,,2400.0,,,,,,,,,1000.0,3530.0,,,,,,,,,,,,,,,,
+2024-11-25,The Matuwane Trading,Sorting,Sorting,"Clearing / thinning, Sorting, Stacking","Clearing / thinning, Transporting",Non-production,,,,,,,,,,,,,8759.0,,,,,,,,,,,,,,,,,50.0,2450.0,,,,,,,,,,
+2024-12-02,Bushbuck Ridge,"Burning, Clearing / thinning",Clearing / thinning,Non-production,Non-production,Non-production,0.51,,,,,1.0,,,,,,480.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-12-02,Mashobotho,Clearing / thinning,Clearing / thinning,Clearing / thinning,Clearing / thinning,Non-production,1.6,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-12-02,TNK Greenhouse Technology,"Burning, Packaging charcoal, cross - cutting, Briquetting and crushing ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-12-02,Schoemannskloof,Non-production,Clearing / thinning,"cross - cutting, Other (please elaborate in the comment section), Briquetting and crushing ",Non-production,Non-production,,,,,,,,,,,,,,,750.0,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-12-02,Sudwala,"Burning, Transporting biomass to burning site","Clearing / thinning, Sorting, Transporting biomass to burning site","Clearing / thinning, Transporting biomass to burning site, A few team members aided in community work at Mankele community centre.",Non-production,Non-production,0.4,,,,,,,,,,,,,,1240.0,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-12-02,TNK Greenhouse Technology,"Burning, Packaging charcoal, cross - cutting, Briquetting and crushing ","cross - cutting, Other (please elaborate in the comment section), Briquetting and crushing ","cross - cutting, Other (please elaborate in the comment section), Briquetting and crushing ",Non-production,Non-production,,,,,,,,,,,,,,,1490.0,,,,,,,,,,,,,,,,,,,,,,,,,,
+2024-12-02,The Matuwane Trading,"Transporting, Sorting, Stacking",Non-production,Non-production,Non-production,Non-production,,,,,,,,,,,,,6300.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-01-06,Bushbuck Ridge,Clearing / thinning,Clearing / thinning,Clearing / thinning,Clearing / thinning,Clearing / thinning,1.21,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-01-06,Mashobotho,Non-production,Clearing / thinning,Clearing / thinning,Non-production,Non-production,0.99,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-01-06,Schoemannskloof,Non-production,Clearing / thinning,Clearing / thinning,Clearing / thinning,Clearing / thinning,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-01-06,Sudwala,Non-production,"Clearing / thinning, Path clearing, Mankele community trash clearing",Clearing / thinning,Non-production,Non-production,0.6400000000000001,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-01-06,TNK Greenhouse Technology,Briquetting and crushing ,Briquetting and crushing ,Briquetting ,Briquetting and crushing ,,,,,,,,,,,,,,,,587.0,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-01-06,The Matuwane Trading,"Transporting, Sorting",Transporting,Stacking,Livestock Feed Production,Non-production,,,,,,,,,,,,,4000.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-01-13,Bushbuck Ridge,Clearing / thinning,Non-production,Clearing / thinning,Non-production,Non-production,0.6599999999999999,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-01-13,Mashobotho,Non-production,Clearing / thinning,Clearing / thinning,Clearing / thinning,Clearing / thinning,1.7599999999999998,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-01-13,Schoemannskloof,Non-production,Pulling out the regrowing lantana with a treepopper .,Clearing / thinning,,,0.11000000000000001,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-01-13,Sudwala,Non-production,"Clearing / thinning, Fixing our transportation road with use of sand-mix and tractor. Part of the team cleaning the culverts on R539","Clearing / thinning, Road fixing, R539 culvert cleaning","Clearing / thinning, Pathway clearing to rainforest, culvert cleaning on R539",,0.2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-01-13,TNK Greenhouse Technology,Non-production,Briquetting ,Briquetting ,Briquetting ,Non-production,,,,,,,,,,,,,,,1500.0,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-01-13,The Matuwane Trading,Non-production,Stacking,Non-production,Clearing / thinning,Storeroom building.,0.08,,,,,,,,,,,,4500.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-01-20,Bushbuck Ridge,Non-production,Clearing / thinning,Clearing / thinning,Non-production,Non-production,0.78,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-01-20,Mashobotho,Clearing / thinning,Non-production,Non-production,Non-production,Non-production,0.26,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-01-20,Sudwala,"Clearing / thinning, Culvert cleaning on R539.",Non-production,Non-production,Non-production,Non-production,0.07,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-01-20,TNK Greenhouse Technology,Briquetting ,Non-production,Briquetting and crushing ,Briquetting and crushing ,Carbonizing ,,,,,,,,,,,,,,,640.0,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-01-27,Bushbuck Ridge,Clearing / thinning,Clearing / thinning,,Non-production,Non-production,0.9299999999999999,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-01-27,Mashobotho,Non-production,Clearing / thinning,Clearing / thinning,Clearing / thinning,Non-production,1.89,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-01-27,Schoemannskloof,Non-production,Pulling out lantana and clearing.,Clearing / thinning,"Clearing / thinning, Pulling out lantana with a treepopper.",Non-production,0.13,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-01-27,Sudwala,Non-production,"Clearing / thinning, Cleaning culverts","Clearing / thinning, Transporting biomass to burning site, Culvert cleaning on R539",Non-production,Non-production,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-01-27,TNK Greenhouse Technology,Non-production,"Packaging charcoal, Briquetting ",Briquetting and crushing ,"Packaging charcoal, Sorting, Briquetting ",Non-production,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-01-27,The Matuwane Trading,Plowing ,Non-production,cross - cutting,cross - cutting,cross - cutting,,,,,,,,,,,,,2000.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-02-03,Bushbuck Ridge,Clearing / thinning,Clearing / thinning,Clearing / thinning,Non-production,Non-production,0.89,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-02-03,Mashobotho,Non-production,Clearing / thinning,Clearing / thinning,Clearing / thinning,Non-production,1.78,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-02-03,Schoemannskloof,Non-production,Clearing / thinning,Clearing / thinning,Clearing / thinning,Non-production,0.24,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-02-03,TNK Greenhouse Technology,"Burning, Packaging charcoal, Sorting","Burning, Packaging charcoal, Sorting","Burning, Packaging charcoal, Sorting, We Carbonizing the raw materials and cutting the woods ","Burning, Packaging charcoal, Sorting, Carbonizing ",Non-production,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-02-03,The Matuwane Trading,Sorting,Non-production,Non-production,Clearing / thinning,Clearing / thinning,0.07,,,,,,,,,,,,1200.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-02-10,Bushbuck Ridge,Clearing / thinning,Clearing / thinning,Non-production,Non-production,Non-production,2.2199999999999998,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-02-10,Mashobotho,Non-production,Clearing / thinning,Clearing / thinning,Clearing / thinning,Clearing / thinning,2.7,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-02-10,Schoemannskloof,Non-production,Clearing / thinning,Clearing / thinning,Clearing / thinning,Non-production,0.07,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-02-10,Sudwala,Non-production,"Clearing / thinning, Transporting biomass to burning site, Working with SAPPI to clear the sides of the Weltevreden road.","Clearing / thinning, Clearing on Weltevreden road. 7.5km cleared.",Non-production,Clearing / thinning,1.24,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-02-10,TNK Greenhouse Technology,"Burning, cross - cutting, Carbonizing and crushing ","Burning, cross - cutting, Other (please elaborate in the comment section), Crushing and Carbonizing ","Burning, cross - cutting, Briquetting and crushing ",Non-production,Non-production,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-02-10,The Matuwane Trading,Non-production,Non-production,Non-production,Non-production,cross - cutting,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-02-17,Mashobotho,Clearing / thinning,Non-production,Non-production,Non-production,Non-production,0.9,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-02-17,Schoemannskloof,Non-production,Clearing / thinning,Clearing / thinning,Non-production,Non-production,0.04,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-02-17,Sudwala,Clearing / thinning,"Clearing / thinning, Transporting biomass to burning site","Clearing / thinning, Transporting biomass to burning site","Clearing / thinning, Transporting biomass to burning site, Pathway clearing",Non-production,1.52,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-02-17,TNK Greenhouse Technology,Non-production,"Burning, cross - cutting, Briquetting and crushing ","cross - cutting, Briquetting and crushing ","Sorting, cross - cutting, Briquetting ",Non-production,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-02-17,The Matuwane Trading,Non-production,cross - cutting,Sorting,Non-production,Non-production,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-02-17,Schoemannskloof,Clearing / thinning,,,,,0.02,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-02-24,Bushbuck Ridge,Clearing / thinning,Clearing / thinning,Clearing / thinning,Clearing / thinning,Clearing / thinning,3.38,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-02-24,Mashobotho,Non-production,Clearing / thinning,Clearing / thinning,,Clearing / thinning,3.44,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-02-24,Schoemannskloof,Clearing / thinning,Clearing / thinning,Clearing / thinning,Clearing / thinning,Clearing / thinning,0.1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-02-24,Sudwala,Non-production,Clearing / thinning,Clearing / thinning,Non-production,Non-production,0.75,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-02-24,TNK Greenhouse Technology,"Sorting, Other (please elaborate in the comment section), Collection of raw materials ",Non-production,Non-production,Non-production,"Sorting, Other (please elaborate in the comment section), Carbonizing",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-02-24,The Matuwane Trading,Non-production,Non-production,Non-production,Helping with storeroom construction.,Helping with storeroom construction.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-03-03,Bushbuck Ridge,Clearing / thinning,Clearing / thinning,Clearing / thinning,Clearing / thinning,Non-production,2.71,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-03-03,Sudwala,Non-production,Clearing / thinning,Clearing / thinning,Clearing / thinning,Non-production,2.24,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-03-03,TNK Greenhouse Technology,Non-production,Crushing ,Non-production,Non-production, Briquetting and crushing ,,,,,,,,,,,,,,,750.0,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-03-03,The Matuwane Trading,Clearing / thinning,Non-production,cross - cutting,cross - cutting,Clearing / thinning,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-03-10,Bushbuck Ridge,Non-production,Clearing / thinning,Clearing / thinning,Non-production,Non-production,1.18,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-03-10,Mashobotho,Non-production,Clearing / thinning,Clearing / thinning,Clearing / thinning,"Burning, Clearing / thinning, Transporting biomass to burning site",1.83,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-03-10,Schoemannskloof,Non-production,Clearing / thinning,Clearing / thinning,Clearing / thinning,Non-production,0.06,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-03-10,Sudwala,Non-production,Clearing / thinning,Clearing / thinning,Clearing / thinning,Non-production,2.51,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-03-10,The Matuwane Trading,Non-production,Non-production,Non-production,"Making ovens grains,",Clearing around the construction building.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-03-10,TNK Greenhouse Technology,Non-production,Non-production,Non-production,Crushing and Carbonizing briquetting ,Collection and Briquetting ,,,,,,,,,,,,,,,1750.0,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-03-17,Bushbuck Ridge,Clearing / thinning,Clearing / thinning,Non-production,Non-production,Non-production,1.16,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-03-17,Mashobotho,Clearing / thinning,Clearing / thinning,"Burning, Clearing / thinning",Non-production,Non-production,1.5499999999999998,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-03-17,Schoemannskloof,Non-production,Clearing / thinning,Clearing / thinning,Clearing / thinning,Non-production,0.06,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-03-17,Sudwala,Non-production,Clearing / thinning,Clearing / thinning,"Clearing / thinning, Sorting, Transporting biomass to burning site, Trash cleanup at Mankele community area",Non-production,2.03,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-03-17,TNK Greenhouse Technology,Crushing and Carbonizing , Crushing and Briquetting ,Non-production,Non-production,Non-production,,,,,,,,,,,,,,,1750.0,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-03-24,Bushbuck Ridge,Clearing / thinning,Clearing / thinning,Clearing / thinning,Clearing / thinning,Non-production,2.1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-03-24,Sudwala,Clearing / thinning,Clearing / thinning,Clearing / thinning,Clearing / thinning,Non-production,3.07,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-03-24,TNK Greenhouse Technology,"Packaging charcoal, Other (please elaborate in the comment section), Collection of raw materials ","Sorting, Other (please elaborate in the comment section), Collection of raw materials ","Sorting, Other (please elaborate in the comment section), Collection of raw materials ","Sorting, Other (please elaborate in the comment section), Collection of raw materials ",Non-production,,,,,,,,,,,,,,,1750.0,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-03-24,The Matuwane Trading,Clearing / thinning,Non-production,Non-production,"Other (please elaborate in the comment section), Digging oven beds ",,0.02,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-03-31,Bushbuck Ridge,Clearing / thinning,Clearing / thinning,Non-production,Non-production,Non-production,0.97,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-03-31,Mashobotho,Clearing / thinning,Clearing / thinning,Clearing / thinning,Clearing / thinning,Clearing / thinning,3.01,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-03-31,Schoemannskloof,Non-production,Non-production,Clearing / thinning,Clearing / thinning,Clearing / thinning,1.07,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-03-31,Sudwala,Non-production,Non-production,Non-production,Clearing / thinning,,0.27,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-03-31,TNK Greenhouse Technology,"Burning, Other (please elaborate in the comment section), Carbonizing ","Burning, Sorting",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-03-31,The Matuwane Trading,Non-production,Non-production,Digging oven beds.,Non-production,House keeping.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-04-07,Bushbuck Ridge,Clearing / thinning,Clearing / thinning,Clearing / thinning,Non-production,Non-production,2.11,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-04-07,Mashobotho,Clearing / thinning,Clearing / thinning,"Burning, Transporting biomass to burning site, Community work: picking up of rubbish from the community",Clearing / thinning,"Burning, Transporting biomass to burning site",1.9,,,,,,,,,,,,,,1450.0,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-04-07,Schoemannskloof,Clearing / thinning,Clearing / thinning,Clearing / thinning,Clearing / thinning,Clearing / thinning,3.14,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-04-07,TNK Greenhouse Technology,Non-production,"Burning, Transporting biomass to burning site, Briquetting ",,,,,,,,,,,,,,,,,,1000.0,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-04-14,Bushbuck Ridge,Clearing / thinning,Clearing / thinning,Non-production,Non-production,Non-production,1.95,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-04-14,Sudwala,"Clearing / thinning, Sorting",Clearing / thinning,Clearing / thinning,Clearing / thinning,Non-production,3.03,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-04-14,TNK Greenhouse Technology,"Burning, Transporting biomass to burning site, Crushing ","Burning, Sorting, Transporting biomass to burning site, Crushing ","Burning, Sorting, Crushing ","Burning, Sorting, Briquetting ",Non-production,,,,,,,,,,,,,,,3750.0,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-05-12,TNK Greenhouse Technology,"Burning, Packaging charcoal, Transporting biomass to burning site, Briquetteting","Burning, Packaging charcoal, Transporting biomass to burning site, Briquetteting ","Burning, Transporting biomass to burning site, Briquetteting ","Burning, Transporting biomass to burning site, Briquetteting ","Burning, Transporting biomass to burning site, Briquetteting ",,,,,,,,,,,,,,,3250.0,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-05-19,TNK Greenhouse Technology,"Burning, Transporting biomass to burning site, Briquetteting ","Burning, Transporting biomass to burning site, Briquetteting ","Burning, Packaging charcoal, Transporting biomass to burning site, Briquetteting ","Burning, Transporting biomass to burning site, Briquetteting ","Burning, Briquetteting ",,,,,,,,,,,,,,,4750.0,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-05-26,TNK Greenhouse Technology,"Burning, Packaging charcoal, Transporting biomass to burning site, Briquetteting ","Burning, Packaging charcoal, Transporting biomass to burning site","Burning, Packaging charcoal, Transporting biomass to burning site, Briquetteting ",Non-production,Non-production,,,,,,,,,,,,,,,1000.0,,,,,,,,,,,,,,,,,,,,,,,,,,
+2025-06-02,TNK Greenhouse Technology,"Burning, Sorting, Transporting biomass to burning site, briquetting",,,,,,,,,,,,,,,,,,,1000.0,,,,,,,,,,,,,,,,,,,,,,,,,,

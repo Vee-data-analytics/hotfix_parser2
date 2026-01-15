@@ -1,0 +1,214 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="my-2">{{ title }}</h3>
+                </div>
+                <div class="card-body">
+                    <!-- Display business information -->
+                    {% if business %}
+                    <div class="alert alert-info mb-4">
+                        <h5 class="alert-heading">Business Information</h5>
+                        <p class="mb-1"><strong>Name:</strong> {{ business.name }}</p>
+                        <p class="mb-1"><strong>Province:</strong> {{ business.get_province_display }}</p>
+                        <p class="mb-0"><strong>Email:</strong> {{ business.email }}</p>
+                    </div>
+                    {% endif %}
+                    
+                    <form method="post" enctype="multipart/form-data" novalidate>
+                        {% csrf_token %}
+                        
+                        <!-- Hidden field to track form step -->
+                        <input type="hidden" name="step" value="{{ step }}">
+                        
+                        {% if production_data_id %}
+                        <input type="hidden" name="production_data_id" value="{{ production_data_id }}">
+                        {% endif %}
+                        
+                        <!-- Initial form (basic information) -->
+                        {% if step == 'initial' %}
+                            <!-- Activities selection -->
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label class="form-label">Activities</label>
+                                    <div class="row">
+                                        {% for activity_id, activity_name in activities %}
+                                            <div class="col-md-6 mb-2">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" name="{{ form.activities.name }}" value="{{ activity_id }}" id="activity_{{ activity_id }}">
+                                                    <label class="form-check-label" for="activity_{{ activity_id }}">
+                                                        {{ activity_name }}
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        {% endfor %}
+                                    </div>
+                                    {% if form.activities.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ form.activities.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- Date field -->
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.date.id_for_label }}" class="form-label">Date</label>
+                                    <input type="date" name="{{ form.date.name }}" id="{{ form.date.id_for_label }}" class="form-control" required>
+                                    {% if form.date.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ form.date.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- Photo upload -->
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.photo.id_for_label }}" class="form-label">Upload Photo (optional)</label>
+                                    <input type="file" name="{{ form.photo.name }}" id="{{ form.photo.id_for_label }}" class="form-control" accept="image/*">
+                                    {% if form.photo.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ form.photo.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- Notes field -->
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.impact_story.id_for_label }}" class="form-label">Impact Story (optional)</label>
+                                    <textarea name="{{ form.impact_story.name }}" id="{{ form.impact_story.id_for_label }}" class="form-control" rows="3"></textarea>
+                                    {% if form.impact_story.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ form.impact_story.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <!-- Other Comments field -->
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.other_comments.id_for_label }}" class="form-label">Other Comments (optional)</label>
+                                    <textarea name="{{ form.other_comments.name }}" id="{{ form.other_comments.id_for_label }}" class="form-control" rows="3"></textarea>
+                                    {% if form.other_comments.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ form.other_comments.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                        <!-- Bush Clearing form -->
+                        {% elif step == 'bush_clearing' %}
+                            <h4 class="mb-3">Bush Clearing Information</h4>
+                            
+                            <!-- Area cleared field -->
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.area_cleared.id_for_label }}" class="form-label">Area Cleared (hectares)</label>
+                                    <input type="number" name="{{ form.area_cleared.name }}" id="{{ form.area_cleared.id_for_label }}" class="form-control" step="0.01" required>
+                                    {% if form.area_cleared.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ form.area_cleared.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- Bush density field -->
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.bush_density.id_for_label }}" class="form-label">Bush Density</label>
+                                    <select name="{{ form.bush_density.name }}" id="{{ form.bush_density.id_for_label }}" class="form-select" required>
+                                        <option value="">Select Density</option>
+                                        <option value="low">Low</option>
+                                        <option value="medium">Medium</option>
+                                        <option value="high">High</option>
+                                    </select>
+                                    {% if form.bush_density.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ form.bush_density.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- Method used field -->
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.method_used.id_for_label }}" class="form-label">Clearing Method</label>
+                                    <select name="{{ form.method_used.name }}" id="{{ form.method_used.id_for_label }}" class="form-select" required>
+                                        <option value="">Select Method</option>
+                                        <option value="manual">Manual (Hand tools)</option>
+                                        <option value="mechanical">Mechanical (Machinery)</option>
+                                        <option value="combined">Combined</option>
+                                    </select>
+                                    {% if form.method_used.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ form.method_used.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- Labor days field -->
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.labor_days.id_for_label }}" class="form-label">Labor Days</label>
+                                    <input type="number" name="{{ form.labor_days.name }}" id="{{ form.labor_days.id_for_label }}" class="form-control" required>
+                                    {% if form.labor_days.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ form.labor_days.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                        <!-- Other activity forms would go here, following the same pattern -->
+                        {% endif %}
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                {% if step == 'initial' %}Submit{% else %}Continue{% endif %}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add any JavaScript functionality needed for the form
+        // For example, show/hide "other activity" field based on selection
+        const activityCheckboxes = document.querySelectorAll('input[name="{{ form.activities.name }}"]');
+        const otherActivityField = document.getElementById('other_activity_container');
+        
+        if (activityCheckboxes.length > 0 && otherActivityField) {
+            activityCheckboxes.forEach(function(checkbox) {
+                checkbox.addEventListener('change', function() {
+                    if (checkbox.value === 'other' && checkbox.checked) {
+                        otherActivityField.style.display = 'block';
+                    } else if (checkbox.value === 'other' && !checkbox.checked) {
+                        otherActivityField.style.display = 'none';
+                    }
+                });
+            });
+        }
+    });
+</script>
+{% endblock %}

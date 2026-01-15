@@ -1,0 +1,535 @@
+<!-- templates/agreements/agreement_modal.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Agreements</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .agreement-modal {
+            z-index: 1060;
+        }
+        .modal-backdrop {
+            z-index: 1055;
+        }
+        .agreement-content {
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .agreement-content h3 {
+            color: #2f6f7a;
+            border-bottom: 2px solid #a2cc39;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .agreement-checkbox {
+            margin: 20px 0;
+            padding: 15px;
+            background: #fff;
+            border-radius: 5px;
+            border: 1px solid #dee2e6;
+        }
+        .agreement-checkbox input[type="checkbox"] {
+            transform: scale(1.2);
+            margin-right: 10px;
+        }
+        .btn-accept {
+            background: #a2cc39;
+            border: none;
+            color: white;
+            padding: 10px 30px;
+        }
+        .btn-accept:hover {
+            background: #8fb32f;
+            color: white;
+        }
+        .btn-decline {
+            background: #ef8070;
+            border: none;
+            color: white;
+            padding: 10px 30px;
+        }
+        .btn-decline:hover {
+            background: #e66550;
+            color: white;
+        }
+        .modal-header {
+            background: #2f6f7a;
+            color: white;
+        }
+        .modal-header .btn-close {
+            filter: brightness(0) invert(1);
+        }
+        .tab-content {
+            padding-top: 20px;
+        }
+        .nav-pills .nav-link.active {
+            background-color: #2f6f7a;
+        }
+        .nav-pills .nav-link {
+            color: #2f6f7a;
+            margin-right: 10px;
+        }
+        .signature-field {
+            border: 2px dashed #ccc;
+            padding: 20px;
+            text-align: center;
+            background: #f9f9f9;
+            margin: 20px 0;
+        }
+        .agreement-accepted {
+            background: #d4edda;
+            border-color: #c3e6cb;
+            color: #155724;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Main Agreement Modal -->
+<!-- templates/agreements/agreement_modal.html -->
+
+<!-- CSRF Token -->
+{% csrf_token %}
+
+<!-- Main Agreement Modal -->
+<div class="modal fade agreement-modal" id="agreementModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header" style="background: #2f6f7a; color: white;">
+                <h5 class="modal-title">Service Agreements Required</h5>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-info mb-4">
+                    <strong>Important:</strong> You must review and accept all agreements to continue using our service.
+                </div>
+
+                <!-- Tabs for different agreements -->
+                <ul class="nav nav-pills mb-3" id="agreementTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="user-agreement-tab" data-bs-toggle="pill" 
+                                data-bs-target="#user-agreement" type="button" style="color: #2f6f7a; margin-right: 10px;">
+                            User Agreement <span id="ua-check" class="badge bg-success" style="display:none;">✓</span>
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="privacy-policy-tab" data-bs-toggle="pill" 
+                                data-bs-target="#privacy-policy" type="button" style="color: #2f6f7a; margin-right: 10px;">
+                            Privacy Policy <span id="pp-check" class="badge bg-success" style="display:none;">✓</span>
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="terms-service-tab" data-bs-toggle="pill" 
+                                data-bs-target="#terms-service" type="button" style="color: #2f6f7a;">
+                            Terms of Service <span id="tos-check" class="badge bg-success" style="display:none;">✓</span>
+                        </button>
+                    </li>
+                </ul>
+
+                <!-- Tab content -->
+                <div class="tab-content" id="agreementTabContent">
+                    <!-- User Agreement Tab -->
+                    <div class="tab-pane fade show active" id="user-agreement" role="tabpanel">
+                        <div class="agreement-content" style="max-height: 400px; overflow-y: auto; padding: 20px; background: #f8f9fa; border-radius: 5px; margin-bottom: 20px;">
+                            <h3 style="color: #2f6f7a; border-bottom: 2px solid #a2cc39; padding-bottom: 10px; margin-bottom: 15px;">User Agreement (PoPIA-Aligned)</h3>
+                            
+                            <h5>1. Introduction</h5>
+                            <p>By using this application ("App"), you agree to the terms in this User Agreement. The App collects and processes personal information to provide services, improve functionality, and meet legal obligations. We comply with the Protection of Personal Information Act (PoPIA).</p>
+                            
+                            <h5>2. Information We Collect</h5>
+                            <p>We may collect:</p>
+                            <ul>
+                                <li>Identity and contact details (name, email, phone)</li>
+                                <li>Demographic and usage information</li>
+                                <li>Device information, IP address, and location (if enabled)</li>
+                                <li>Files, forms, submissions, assessments, feedback, and activity logs</li>
+                            </ul>
+                            
+                            <h5>3. How Your Information Is Used</h5>
+                            <p>Your information is processed for service delivery, support, improvements, compliance, and security.</p>
+                            
+                            <h5>4. Legal Basis for Processing</h5>
+                            <p>We process based on consent, legitimate interest, contract, and legal compliance.</p>
+                            
+                            <h5>5. Data Security & Retention</h5>
+                            <p>Default retention is 3 years with appropriate security measures.</p>
+                            
+                            <h5>6. Your Rights (PoPIA)</h5>
+                            <p>You have rights to access, correct, delete, object, and withdraw consent.</p>
+                        </div>
+                        
+                        <div style="margin: 20px 0; padding: 15px; background: #fff; border-radius: 5px; border: 1px solid #dee2e6;">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="acceptUserAgreement" style="transform: scale(1.2); margin-right: 10px;">
+                                <label class="form-check-label" for="acceptUserAgreement">
+                                    I have read and accept the User Agreement
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Privacy Policy Tab -->
+                    <div class="tab-pane fade" id="privacy-policy" role="tabpanel">
+                        <div class="agreement-content" style="max-height: 400px; overflow-y: auto; padding: 20px; background: #f8f9fa; border-radius: 5px; margin-bottom: 20px;">
+                            <h3 style="color: #2f6f7a; border-bottom: 2px solid #a2cc39; padding-bottom: 10px; margin-bottom: 15px;">PoPIA-Compliant Privacy Policy</h3>
+                            
+                            <h5>1. Introduction</h5>
+                            <p>This Privacy Policy explains how we collect, use, store, share, and protect personal information when you use our application.</p>
+                            
+                            <h5>2. Information Collection</h5>
+                            <p>We collect information you provide directly, automatically from your device, and with explicit consent for special categories.</p>
+                            
+                            <h5>3. Usage</h5>
+                            <p>For account management, service delivery, analytics, support, and legal compliance.</p>
+                            
+                            <h5>4. Data Sharing & Security</h5>
+                            <p>Limited sharing with service providers and authorities as required. We implement security safeguards.</p>
+                            
+                            <h5>5. Your Rights</h5>
+                            <p>Access, correction, deletion, restriction, objection, withdrawal, and portability rights.</p>
+                        </div>
+                        
+                        <div style="margin: 20px 0; padding: 15px; background: #fff; border-radius: 5px; border: 1px solid #dee2e6;">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="acceptPrivacyPolicy" style="transform: scale(1.2); margin-right: 10px;">
+                                <label class="form-check-label" for="acceptPrivacyPolicy">
+                                    I have read and accept the Privacy Policy
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Terms of Service Tab -->
+                    <div class="tab-pane fade" id="terms-service" role="tabpanel">
+                        <div class="agreement-content" style="max-height: 400px; overflow-y: auto; padding: 20px; background: #f8f9fa; border-radius: 5px; margin-bottom: 20px;">
+                            <h3 style="color: #2f6f7a; border-bottom: 2px solid #a2cc39; padding-bottom: 10px; margin-bottom: 15px;">Terms of Service</h3>
+                            
+                            <h5>1. Acceptance of Terms</h5>
+                            <p>These Terms govern your use of the App. By accessing or using the App, you agree to follow these Terms.</p>
+                            
+                            <h5>2. User Responsibilities</h5>
+                            <p>You agree to provide accurate information, keep credentials secure, and use the App lawfully.</p>
+                            
+                            <h5>3. Service Availability</h5>
+                            <p>We strive for uptime but may suspend for maintenance or security.</p>
+                            
+                            <h5>4. Intellectual Property</h5>
+                            <p>All content belongs to the Company or licensed parties.</p>
+                            
+                            <h5>5. Limitation of Liability</h5>
+                            <p>The App is provided "as is." We are not liable for indirect damages.</p>
+                            
+                            <h5>6. Governing Law</h5>
+                            <p>These Terms are governed by the laws of South Africa.</p>
+                        </div>
+                        
+                        <div style="margin: 20px 0; padding: 15px; background: #fff; border-radius: 5px; border: 1px solid #dee2e6;">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="acceptTermsService" style="transform: scale(1.2); margin-right: 10px;">
+                                <label class="form-check-label" for="acceptTermsService">
+                                    I have read and accept the Terms of Service
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Digital Signature Section -->
+                <div class="signature-field" style="border: 2px dashed #ccc; padding: 20px; text-align: center; background: #f9f9f9; margin: 20px 0;">
+                    <p class="mb-2">By clicking "Accept All Agreements" below, you digitally sign and agree to all terms.</p>
+                    <small class="text-muted">Date: <span id="signatureDate"></span> | IP: <span id="userIP"></span></small>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn" id="declineBtn" style="background: #ef8070; border: none; color: white; padding: 10px 30px;">
+                    Decline & Logout
+                </button>
+                <button type="button" class="btn" id="acceptAllBtn" disabled style="background: #ccc; border: none; color: white; padding: 10px 30px;">
+                    Accept All Agreements
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.nav-pills .nav-link.active {
+    background-color: #2f6f7a !important;
+}
+.agreement-accepted {
+    background: #d4edda !important;
+    border-color: #c3e6cb !important;
+    color: #155724 !important;
+}
+.btn-accept:not(:disabled):hover {
+    background: #8fb32f !important;
+}
+</style>
+
+<script>
+(function() {
+    console.log('Agreement modal script loading...');
+    
+    // Get CSRF token
+    function getCSRFToken() {
+        const token = document.querySelector('[name=csrfmiddlewaretoken]');
+        return token ? token.value : '';
+    }
+
+    // Agreement status tracking
+    const agreementStatus = {
+        user_agreement: false,
+        privacy_policy: false,
+        terms_of_service: false
+    };
+
+    // Initialize when DOM is ready
+    function initializeAgreementModal() {
+        console.log('Initializing agreement modal...');
+        
+        // Set current date
+        const dateElement = document.getElementById('signatureDate');
+        if (dateElement) {
+            dateElement.textContent = new Date().toLocaleString();
+        }
+        
+        // Get user IP
+        fetch('{% url "GBVC_database:get_user_ip" %}')
+            .then(response => response.json())
+            .then(data => {
+                const ipElement = document.getElementById('userIP');
+                if (ipElement) {
+                    ipElement.textContent = data.ip || 'Unknown';
+                }
+            })
+            .catch(() => {
+                const ipElement = document.getElementById('userIP');
+                if (ipElement) {
+                    ipElement.textContent = 'Unknown';
+                }
+            });
+        
+        // Setup checkbox listeners
+        setupCheckboxListeners();
+        
+        // Setup button listeners
+        setupButtonListeners();
+        
+        // Check if modal should be shown
+        checkAndShowModal();
+    }
+
+    function setupCheckboxListeners() {
+        const checkboxes = {
+            'acceptUserAgreement': 'user_agreement',
+            'acceptPrivacyPolicy': 'privacy_policy',
+            'acceptTermsService': 'terms_of_service'
+        };
+        
+        const checkmarks = {
+            'user_agreement': 'ua-check',
+            'privacy_policy': 'pp-check',
+            'terms_of_service': 'tos-check'
+        };
+        
+        Object.keys(checkboxes).forEach(checkboxId => {
+            const checkbox = document.getElementById(checkboxId);
+            const agreementKey = checkboxes[checkboxId];
+            
+            if (checkbox) {
+                checkbox.addEventListener('change', function() {
+                    agreementStatus[agreementKey] = this.checked;
+                    console.log(`${agreementKey} changed:`, this.checked);
+                    updateCheckmark(checkmarks[agreementKey], this.checked);
+                    checkAllAgreements();
+                });
+            }
+        });
+    }
+
+    function setupButtonListeners() {
+        const acceptBtn = document.getElementById('acceptAllBtn');
+        const declineBtn = document.getElementById('declineBtn');
+        
+        if (acceptBtn) {
+            acceptBtn.addEventListener('click', acceptAllAgreements);
+        }
+        
+        if (declineBtn) {
+            declineBtn.addEventListener('click', function() {
+                if (confirm('If you decline the agreements, you will be logged out and cannot use the service. Are you sure?')) {
+                    window.location.href = '{% url "GBVC_database:logout" %}';
+                }
+            });
+        }
+    }
+
+    function updateCheckmark(elementId, show) {
+        const element = document.getElementById(elementId);
+        if (element) {
+            element.style.display = show ? 'inline-block' : 'none';
+        }
+    }
+
+    function checkAllAgreements() {
+        const allAccepted = agreementStatus.user_agreement && 
+                           agreementStatus.privacy_policy && 
+                           agreementStatus.terms_of_service;
+        
+        console.log('Agreement status:', agreementStatus, 'All accepted:', allAccepted);
+        
+        const acceptBtn = document.getElementById('acceptAllBtn');
+        if (acceptBtn) {
+            acceptBtn.disabled = !allAccepted;
+            acceptBtn.style.background = allAccepted ? '#a2cc39' : '#ccc';
+            acceptBtn.style.cursor = allAccepted ? 'pointer' : 'not-allowed';
+        }
+        
+        const signatureField = document.querySelector('.signature-field');
+        if (signatureField) {
+            if (allAccepted) {
+                signatureField.classList.add('agreement-accepted');
+            } else {
+                signatureField.classList.remove('agreement-accepted');
+            }
+        }
+        
+        return allAccepted;
+    }
+
+    function checkAndShowModal() {
+        fetch('{% url "GBVC_database:check_agreements" %}', {
+            method: 'GET',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+            }
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(data => {
+            console.log('Agreement check response:', data);
+            
+            // Handle both data.pending array or checking all_signed status
+            const hasPendingAgreements = !data.all_signed || (data.pending && data.pending.length > 0);
+            
+            if (hasPendingAgreements) {
+                // Update existing agreements
+                if (data.details) {
+                    ['user_agreement', 'privacy_policy', 'terms_of_service'].forEach(key => {
+                        if (data.details[key]) {
+                            const checkboxId = key === 'user_agreement' ? 'acceptUserAgreement' :
+                                             key === 'privacy_policy' ? 'acceptPrivacyPolicy' :
+                                             'acceptTermsService';
+                            const checkbox = document.getElementById(checkboxId);
+                            if (checkbox) {
+                                checkbox.checked = true;
+                                agreementStatus[key] = true;
+                                const checkmarkMap = {
+                                    'user_agreement': 'ua-check',
+                                    'privacy_policy': 'pp-check',
+                                    'terms_of_service': 'tos-check'
+                                };
+                                updateCheckmark(checkmarkMap[key], true);
+                            }
+                        }
+                    });
+                }
+                
+                checkAllAgreements();
+                
+                // Show modal
+                const modalElement = document.getElementById('agreementModal');
+                if (modalElement) {
+                    const modal = new bootstrap.Modal(modalElement);
+                    modal.show();
+                } else {
+                    console.error('Modal element not found!');
+                }
+            } else {
+                console.log('All agreements already signed');
+            }
+        })
+        .catch(error => {
+            console.error('Error checking agreements:', error);
+        });
+    }
+
+    function acceptAllAgreements() {
+        if (!checkAllAgreements()) {
+            alert('Please accept all agreements before proceeding.');
+            return;
+        }
+        
+        console.log('Submitting agreements...');
+        const acceptBtn = document.getElementById('acceptAllBtn');
+        acceptBtn.disabled = true;
+        acceptBtn.textContent = 'Processing...';
+        
+        const csrfToken = getCSRFToken();
+        console.log('CSRF Token:', csrfToken ? 'Found' : 'Missing');
+        
+        fetch('{% url "GBVC_database:accept_all_agreements" %}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': csrfToken,
+                'X-Requested-With': 'XMLHttpRequest',
+            },
+            body: JSON.stringify({
+                user_agreement: true,
+                privacy_policy: true,
+                terms_of_service: true
+            })
+        })
+        .then(response => {
+            console.log('Response status:', response.status);
+            if (!response.ok) {
+                return response.text().then(text => {
+                    console.error('Error response:', text);
+                    throw new Error(`HTTP ${response.status}: ${text}`);
+                });
+            }
+            return response.json();
+        })
+        .then(data => {
+            console.log('Success response:', data);
+            
+            if (data.success) {
+                const modal = bootstrap.Modal.getInstance(document.getElementById('agreementModal'));
+                if (modal) {
+                    modal.hide();
+                }
+                
+                alert('All agreements accepted successfully!');
+                setTimeout(() => window.location.reload(), 500);
+            } else {
+                throw new Error(data.error || data.message || 'Unknown error');
+            }
+        })
+        .catch(error => {
+            console.error('Error accepting agreements:', error);
+            alert('An error occurred: ' + error.message);
+            acceptBtn.disabled = false;
+            acceptBtn.textContent = 'Accept All Agreements';
+            acceptBtn.style.background = '#a2cc39';
+        });
+    }
+
+    // Initialize when script loads
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initializeAgreementModal);
+    } else {
+        initializeAgreementModal();
+    }
+})();
+</script>

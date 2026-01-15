@@ -1,0 +1,627 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{% block title %}Dashboard{% endblock %} - Avovison OIS</title>
+
+        <!-- Bootstrap 5 CSS -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+        />
+        <link
+            rel="apple-touch-icon"
+            sizes="76x76"
+            href="{% static 'images\icons\06_Stacked_Centered.png' %}"
+        />
+        <link
+            rel="icon"
+            type="image/png"
+            href="{% static 'images\icons\06_Stacked_Centered.png' %}"
+        />
+        <link
+            rel="apple-touch-startup-image"
+            href="{% static 'images\icons\06_Stacked_Centered.png' %}"
+        />
+        <link
+            href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"
+            rel="stylesheet"
+        />
+        <link
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+            rel="stylesheet"
+        />
+
+        <!-- Bootstrap Icons -->
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"
+        />
+
+        <!-- Custom CSS -->
+        <style>
+
+             /* Quicksand Font Declarations */
+            @font-face {
+                font-family: "Quicksand";
+                src: url('{% static "assets/fonts/Quicksand/Quicksand/Quicksand-Regular.eot" %}');
+                src:
+                    url('{% static "assets/fonts/Quicksand/Quicksand/Quicksand-Regular.eot?#iefix" %}')
+                        format("embedded-opentype"),
+                    url('{% static "assets/fonts/Quicksand/Quicksand/Quicksand-Regular.woff2" %}')
+                        format("woff2"),
+                    url('{% static "assets/fonts/Quicksand/Quicksand/Quicksand-Regular.woff" %}')
+                        format("woff"),
+                    url('{% static "assets/fonts/Quicksand/Quicksand/Quicksand-Regular.ttf" %}')
+                        format("truetype");
+                font-weight: 400;
+                font-style: normal;
+                font-display: swap;
+            }
+
+            @font-face {
+                font-family: "Quicksand";
+                src: url('{% static "assets/fonts/Quicksand/Quicksand/Quicksand-Medium.eot" %}');
+                src:
+                    url('{% static "assets/fonts/Quicksand/Quicksand/Quicksand-Medium.eot?#iefix" %}')
+                        format("embedded-opentype"),
+                    url('{% static "assets/fonts/Quicksand/Quicksand/Quicksand-Medium.woff2" %}')
+                        format("woff2"),
+                    url('{% static "assets/fonts/Quicksand/Quicksand/Quicksand-Medium.woff" %}')
+                        format("woff"),
+                    url('{% static "assets/fonts/Quicksand/Quicksand/Quicksand-Medium.ttf" %}')
+                        format("truetype");
+                font-weight: 500;
+                font-style: normal;
+                font-display: swap;
+            }
+
+            @font-face {
+                font-family: "Quicksand";
+                src: url('{% static "/assets/fonts/Quicksand/Quicksand/Quicksand-Bold.eot" %}');
+                src:
+                    url('{% static "assets/fonts/Quicksand/Quicksand/Quicksand-Bold.eot?#iefix" %}')
+                        format("embedded-opentype"),
+                    url('{% static "assets/fonts/Quicksand/Quicksand/Quicksand-Bold.woff2" %}')
+                        format("woff2"),
+                    url('{% static "assets/fonts/Quicksand/Quicksand/Quicksand-Bold.woff" %}')
+                        format("woff"),
+                    url('{% static "assets/fonts/Quicksand/Quicksand/Quicksand-Bold.ttf" %}')
+                        format("truetype");
+                font-weight: 700;
+                font-style: normal;
+                font-display: swap;
+            }
+
+            :root {
+                --caribbean-current: #2f6f7a;
+                --lime-green: #a2cc39;
+                --salmon: #ef8070;
+            }
+
+            [data-bs-theme="dark"] {
+                --bs-body-bg: #212529;
+                --bs-body-color: #e9ecef;
+                --bs-tertiary-bg: #343a40;
+                --bs-tertiary-color: #e9ecef;
+                --bs-border-color: #495057;
+            }
+
+            [data-bs-theme="dark"] .navbar-brand {
+                color: #fff;
+            }
+
+            [data-bs-theme="dark"] .form-container {
+                background-color: #343a40;
+                box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+            }
+
+            [data-bs-theme="dark"] .form-header {
+                background-color: var(--caribbean-current);
+            }
+
+            [data-bs-theme="dark"] .form-label {
+                color: #e9ecef;
+            }
+
+            [data-bs-theme="dark"] .section-title {
+                color: var(--lime-green);
+            }
+
+            [data-bs-theme="light"] .navbar {
+                background-color: var(--caribbean-current);
+            }
+
+            [data-bs-theme="dark"] .navbar {
+                background-color: #1a1d20;
+            }
+
+            body {
+                background-color: var(--bs-body-bg);
+                color: var(--bs-body-color);
+                font-family:
+                    "Quicksand", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            }
+            :root {
+                --sidebar-width: 260px;
+                --primary-color: #2f6f7a;
+                --secondary-color: #a2cc39;
+                --success-color: #a2cc39;
+                --danger-color: #ef8070;
+                --warning-color: #ffc107;
+                --info-color: #2f6f7a;
+                --dark-color: #343a40;
+                --light-color: #f8f9fa;
+
+                /* Avovison Official Colors */
+                --avo-caribbean: #2f6f7a;
+                --avo-lime: #a2cc39;
+                --avo-salmon: #ef8070;
+            }
+
+            body {
+                font-family:
+                    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                    "Helvetica Neue", Arial, sans-serif;
+                background-color: #f4f6f9;
+            }
+
+            /* Sidebar Styles */
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                height: 100vh;
+                width: var(--sidebar-width);
+                background: linear-gradient(
+                    180deg,
+                    var(--avo-caribbean) 0%,
+                    #265861 100%
+                );
+                color: white;
+                overflow-y: auto;
+                transition: all 0.3s;
+                z-index: 1000;
+                box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+            }
+
+            .sidebar-header {
+                padding: 20px;
+                text-align: center;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .sidebar-header h4 {
+                margin: 0;
+                font-weight: 600;
+                font-size: 1.3rem;
+            }
+
+            .sidebar-header small {
+                opacity: 0.8;
+                font-size: 0.85rem;
+            }
+
+            .sidebar-menu {
+                padding: 20px 0;
+            }
+
+            .sidebar-menu a {
+                display: block;
+                padding: 12px 20px;
+                color: rgba(255, 255, 255, 0.9);
+                text-decoration: none;
+                transition: all 0.2s;
+                border-left: 3px solid transparent;
+            }
+
+            .sidebar-menu a:hover {
+                background-color: rgba(255, 255, 255, 0.1);
+                border-left-color: var(--avo-lime);
+                padding-left: 25px;
+            }
+
+            .sidebar-menu a.active {
+                background-color: rgba(255, 255, 255, 0.15);
+                border-left-color: white;
+                font-weight: 600;
+            }
+
+            .sidebar-menu a i {
+                margin-right: 10px;
+                width: 20px;
+                text-align: center;
+            }
+
+            .sidebar-menu .menu-section {
+                padding: 15px 20px 5px;
+                font-size: 0.75rem;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                opacity: 0.6;
+                font-weight: 600;
+            }
+
+            /* Main Content */
+            .main-content {
+                margin-left: var(--sidebar-width);
+                min-height: 100vh;
+                background-color: #f4f6f9;
+            }
+
+            /* Top Header */
+            .top-header {
+                background: white;
+                padding: 15px 30px;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                position: sticky;
+                top: 0;
+                z-index: 999;
+            }
+
+            .page-title {
+                margin: 0;
+                font-size: 1.5rem;
+                font-weight: 600;
+                color: var(--dark-color);
+            }
+
+            .user-info {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .user-avatar {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                background: var(--primary-color);
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: 600;
+                font-size: 1.1rem;
+            }
+
+            .user-details {
+                text-align: right;
+            }
+
+            .user-name {
+                font-weight: 600;
+                font-size: 0.95rem;
+                color: var(--dark-color);
+            }
+
+            .user-role {
+                font-size: 0.8rem;
+                color: #6c757d;
+            }
+
+            /* Content Container */
+            .content-container {
+                padding: 30px;
+            }
+
+            /* Dashboard Cards */
+            .dashboard-card {
+                background: white;
+                border-radius: 8px;
+                padding: 20px;
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+                margin-bottom: 20px;
+                transition:
+                    transform 0.2s,
+                    box-shadow 0.2s;
+            }
+
+            .dashboard-card:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            }
+
+            .stat-card {
+                text-align: center;
+                padding: 25px;
+            }
+
+            .stat-card i {
+                font-size: 2.5rem;
+                margin-bottom: 15px;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+                font-weight: 700;
+                margin: 10px 0;
+            }
+
+            .stat-label {
+                color: #6c757d;
+                font-size: 0.9rem;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+
+            /* Quick Actions */
+            .quick-action {
+                display: block;
+                padding: 15px;
+                background: white;
+                border: 1px solid #e0e0e0;
+                border-radius: 6px;
+                text-decoration: none;
+                color: var(--dark-color);
+                transition: all 0.2s;
+                margin-bottom: 10px;
+            }
+
+            .quick-action:hover {
+                border-color: var(--primary-color);
+                background: #f8f9fa;
+                transform: translateX(5px);
+            }
+
+            .quick-action i {
+                margin-right: 10px;
+                color: var(--primary-color);
+            }
+
+            /* Alerts */
+            .alert {
+                border-radius: 6px;
+                border-left: 4px solid;
+            }
+
+            .alert-info {
+                border-left-color: var(--info-color);
+            }
+
+            .alert-success {
+                border-left-color: var(--success-color);
+            }
+
+            .alert-warning {
+                border-left-color: var(--warning-color);
+            }
+
+            .alert-danger {
+                border-left-color: var(--danger-color);
+            }
+
+            /* Tables */
+            .data-table {
+                background: white;
+                border-radius: 8px;
+                overflow: hidden;
+            }
+
+            .data-table table {
+                margin: 0;
+            }
+
+            .data-table thead {
+                background: var(--light-color);
+            }
+
+            .data-table th {
+                font-weight: 600;
+                text-transform: uppercase;
+                font-size: 0.85rem;
+                letter-spacing: 0.5px;
+                color: var(--dark-color);
+            }
+
+            /* Badges */
+            .badge {
+                padding: 6px 12px;
+                font-weight: 500;
+                border-radius: 4px;
+            }
+
+            /* Footer */
+            .dashboard-footer {
+                background: white;
+                padding: 20px 30px;
+                text-align: center;
+                color: #6c757d;
+                font-size: 0.85rem;
+                border-top: 1px solid #e0e0e0;
+            }
+
+            /* Responsive */
+            @media (max-width: 768px) {
+                .sidebar {
+                    transform: translateX(-100%);
+                }
+
+                .sidebar.show {
+                    transform: translateX(0);
+                }
+
+                .main-content {
+                    margin-left: 0;
+                }
+
+                .top-header {
+                    padding: 15px;
+                }
+
+                .content-container {
+                    padding: 15px;
+                }
+            }
+
+            /* Loading Spinner */
+            .spinner-border-sm {
+                width: 1rem;
+                height: 1rem;
+                border-width: 0.2em;
+            }
+
+            /* Chart Container */
+            .chart-container {
+                position: relative;
+                height: 300px;
+                margin: 20px 0;
+            }
+        </style>
+
+        {% block extra_css %}{% endblock %}
+    </head>
+    <body>
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h4>Avovison OIS</h4>
+                <small>{{ request.user.namae|default:"System" }}</small>
+            </div>
+
+            <div class="sidebar-menu">
+                <!-- Main Navigation -->
+                <div class="menu-section">Main</div>
+                <a
+                    href="{% url 'GBVC_database:superuser_dashboard' %}"
+                    class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"
+                >
+                    <i class="bi bi-speedometer2"></i> Dashboard
+                </a>
+
+                <!-- Superuser Section -->
+                {% if request.user.is_superuser %}
+                <div class="menu-section">GBVC Management</div>
+                <a href="{% url 'GBVC_database:superuser_dashboard' %}"
+                   class="{% if 'superuser_dashboard' in request.resolver_match.url_name %}active{% endif %}">
+                    <i class="bi bi-speedometer2"></i> System Overview
+                </a>
+                <a href="{% url 'GBVC_database:business_management' %}"
+                   class="{% if 'business' in request.resolver_match.url_name %}active{% endif %}">
+                    <i class="bi bi-building"></i> Manage Businesses
+                </a>
+                <a href="{% url 'GBVC_database:production_management' %}"
+                   class="{% if 'production_management' in request.resolver_match.url_name %}active{% endif %}">
+                    <i class="bi bi-file-earmark-text"></i> All Production Data
+                </a>
+                <a href="{% url 'GBVC_database:analytics_dashboard' %}"
+                   class="{% if 'analytics' in request.resolver_match.url_name %}active{% endif %}">
+                    <i class="bi bi-graph-up-arrow"></i> Overall GBVC analytics
+                </a>
+                <a href="{% url 'GBVC_database:dash_analytics' %}"
+                   class="{% if 'analytics' in request.resolver_match.url_name %}active{% endif %}">
+                    <i class="bi bi-graph-up-arrow"></i> Analytics Playground
+                </a>
+
+
+                <a href="{% url 'GBVC_database:export_all_data' %}">
+                    <i class="bi bi-download"></i> Export All Data
+                </a>
+
+                <a href="{% url 'GBVC_database:backup_dashboard' %}"
+                   class="{% if 'backup_dashboard' in request.resolver_match.url_name %}active{% endif %}">
+                    <i class="bi bi-hdd-network"></i> Database Backup
+                {% endif %}
+
+                
+                {% if request.user.BUSINESS == request.user.associated_business %}
+                <div class="menu-section">GBVC Department</div>
+                <a href="/green-business/">
+                    <i class="bi bi-building"></i> Business Portal
+                </a>
+                <a href="/admin/GBVC_database/productiondata/">
+                    <i class="bi bi-file-earmark-text"></i> Production Reports
+                </a>
+                {% endif %}
+                <a href="{% url 'GBVC_database:logout' %}">
+                    <i class="bi bi-box-arrow-right"></i> Logout
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Header -->
+            <div class="top-header">
+                <div>
+                    <button class="btn btn-link d-md-none" id="sidebarToggle">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <h1 class="page-title d-inline">
+                        {% block page_title %}Dashboard{% endblock %}
+                    </h1>
+                </div>
+                <div class="user-info">
+                    <div class="user-details">
+                        <div class="user-name">{{ request.user.name }}</div>
+                        <div class="user-role">
+                            {{ request.user.get_role_display }}
+                        </div>
+                    </div>
+                    <div class="user-avatar">
+                        {{ request.user.name|slice:":1"|upper }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages -->
+            {% if messages %}
+            <div class="content-container">
+                {% for message in messages %}
+                <div
+                    class="alert alert-{{ message.tags }} alert-dismissible fade show"
+                    role="alert"
+                >
+                    {{ message }}
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert"
+                    ></button>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Content -->
+            <div class="content-container">
+                {% block content %} {% endblock %}
+            </div>
+
+            <!-- Footer -->
+            <div class="dashboard-footer">
+                <p>&copy; 2025 Avovison OIS. All rights reserved.</p>
+            </div>
+        </div>
+
+        <!-- Bootstrap 5 JS -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+        <!-- Custom JS -->
+        <script>
+            // Sidebar toggle for mobile
+            document
+                .getElementById("sidebarToggle")
+                ?.addEventListener("click", function () {
+                    document.getElementById("sidebar").classList.toggle("show");
+                });
+
+            // Auto-hide alerts after 5 seconds
+            setTimeout(function () {
+                const alerts = document.querySelectorAll(".alert");
+                alerts.forEach(function (alert) {
+                    const bsAlert = new bootstrap.Alert(alert);
+                    bsAlert.close();
+                });
+            }, 5000);
+        </script>
+
+        {% block extra_js %}{% endblock %}
+    </body>
+</html>

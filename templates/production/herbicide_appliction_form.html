@@ -1,0 +1,424 @@
+{% load crispy_forms_tags %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Herbicide Application Form</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-12">
+      <h2>Herbicide Application</h2>
+      
+      <!-- Progress indicator -->
+      {% if current_step_number and total_steps %}
+      <div class="progress mb-4">
+        <div class="progress-bar" role="progressbar" 
+             style="width: {{ current_step_number }}0%;" 
+             aria-valuenow="{{ current_step_number }}" 
+             aria-valuemin="0" 
+             aria-valuemax="{{ total_steps }}">
+          Step {{ current_step_number }} of {{ total_steps }}
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- Display any messages -->
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+      
+      <form method="post" enctype="multipart/form-data" novalidate id="herbicide-form">
+        {% csrf_token %}
+        <input type="hidden" name="step" value="{{ step }}">
+        <input type="hidden" name="production_data_id" value="{{ production_data_id }}">
+
+        <!-- Applied Today Question -->
+        <div class="mb-4">
+          <label class="form-label fw-bold">Did you apply herbicide today? <span class="text-danger">*</span></label>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="applied_today" id="applied_today_yes" value="true"
+                   {% if initial_states.applied_today %}checked{% endif %} required>
+            <label class="form-check-label" for="applied_today_yes">Yes</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="applied_today" id="applied_today_no" value="false"
+                   {% if initial_states.applied_today == False %}checked{% endif %} required>
+            <label class="form-check-label" for="applied_today_no">No</label>
+          </div>
+        </div>
+
+        <!-- Herbicide Details Section (hidden by default, shown when "Yes" is selected) -->
+        <div id="herbicide-details" style="display: none;">
+          
+          <!-- Crispy form fields -->
+          {% with hf=herbicide_form|default:form %}
+            {{ hf|crispy }}
+          {% endwith %}
+
+          <!-- Total herbicide display -->
+          <div id="total_herbicide_display" class="alert alert-info d-none mt-3">
+            <i class="fas fa-info-circle me-2"></i>
+            <span id="total_text">Total herbicide used: 0.00 litres</span>
+          </div>
+
+          <!-- Custom Issues Experienced Field (to override the hidden field) -->
+          <div class="mb-3">
+            <label class="form-label fw-bold">Did you experience any issues during application?</label>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="issues_experienced" id="issues_yes" value="true">
+              <label class="form-check-label" for="issues_yes">Yes</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="issues_experienced" id="issues_no" value="false">
+              <label class="form-check-label" for="issues_no">No</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="row mt-4">
+          {% if show_back_button %}
+          <div class="col-6">
+            <button type="submit" name="action" value="back" class="btn btn-secondary btn-lg w-100">
+              <i class="fas fa-arrow-left me-2"></i>Back
+            </button>
+          </div>
+          <div class="col-6">
+            <button type="submit" class="btn btn-primary btn-lg w-100" id="submit-btn">
+              <i class="fas fa-arrow-right me-2"></i>Continue
+            </button>
+          </div>
+          {% else %}
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary btn-lg w-100" id="submit-btn">
+              <i class="fas fa-arrow-right me-2"></i>Continue
+            </button>
+          </div>
+          {% endif %}
+        </div>
+
+        {% if show_restart_button %}
+        <div class="row mt-2">
+          <div class="col-12 text-center">
+            <button type="submit" name="action" value="reset" class="btn btn-outline-warning">
+              <i class="fas fa-refresh me-2"></i>Start Over
+            </button>
+          </div>
+        </div>
+        {% endif %}
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://kit.fontawesome.com/your-fontawesome-kit.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // ------- Helper Functions -------
+  function fieldEl(id) { 
+    return document.getElementById(id); 
+  }
+
+  function containerOfInput(id) {
+    const el = fieldEl(id);
+    if (!el) return null;
+    let n = el;
+    // Climb DOM tree to find form group container
+    for (let i = 0; i < 6 && n; i++) {
+      if (n.classList &&
+          (n.classList.contains('mb-3') ||
+           n.classList.contains('form-group') ||
+           n.classList.contains('form-floating'))) {
+        return n;
+      }
+      n = n.parentElement;
+    }
+    return el.parentElement;
+  }
+
+  function groupContainerByName(name) {
+    const input = document.querySelector(`input[name="${name}"]`);
+    if (!input) return null;
+    let n = input;
+    for (let i = 0; i < 6 && n; i++) {
+      if (n.classList &&
+          (n.classList.contains('mb-3') ||
+           n.classList.contains('form-group') ||
+           n.classList.contains('form-floating'))) {
+        return n;
+      }
+      n = n.parentElement;
+    }
+    return input.parentElement;
+  }
+
+  function setDisplay(el, show) {
+    if (!el) return;
+    el.style.display = show ? '' : 'none';
+  }
+
+  // Map herbicide type -> amount input id
+  const TYPE_TO_AMOUNT = {
+    kaput: 'id_kaput_amount',
+    astra: 'id_astra_amount',
+    lumberjack: 'id_lumberjack_amount',
+    kilomax: 'id_kilomax_amount',
+    blue_dye: 'id_blue_dye_amount'
+  };
+
+  // ------- Main Toggle Functions -------
+  function toggleHerbicideSection() {
+    const yesRadio = fieldEl('applied_today_yes');
+    const detailsSection = document.getElementById('herbicide-details');
+    const show = !!(yesRadio && yesRadio.checked);
+    
+    if (detailsSection) {
+      setDisplay(detailsSection, show);
+    }
+
+    // When hiding, clear all form data
+    if (!show) {
+      clearHerbicideData();
+    } else {
+      // When showing, initialize field visibility
+      toggleHerbicideAmountFields();
+      toggleOtherInvasiveSpecies();
+      toggleIssueFields();
+    }
+  }
+
+  function clearHerbicideData() {
+    // Clear herbicide type selections
+    document.querySelectorAll('input[name="herbicide_types"]').forEach(cb => {
+      cb.checked = false;
+    });
+    
+    // Clear amount fields
+    Object.values(TYPE_TO_AMOUNT).forEach(id => {
+      const el = fieldEl(id);
+      if (el) el.value = '';
+    });
+    
+    // Clear invasive species
+    document.querySelectorAll('input[name="invasive_species_targeted"]').forEach(cb => {
+      cb.checked = false;
+    });
+    
+    // Clear other fields
+    const otherSpecies = fieldEl('id_other_invasive_species');
+    if (otherSpecies) otherSpecies.value = '';
+    
+    const issueDetails = fieldEl('id_issue_details');
+    if (issueDetails) issueDetails.value = '';
+    
+    // Clear issues radio
+    document.querySelectorAll('input[name="issues_experienced"]').forEach(r => {
+      r.checked = false;
+    });
+    
+    // Hide total display
+    const totalBox = document.getElementById('total_herbicide_display');
+    if (totalBox) totalBox.classList.add('d-none');
+  }
+
+  function toggleHerbicideAmountFields() {
+    const checkboxes = document.querySelectorAll('input[name="herbicide_types"]');
+    let anySelected = false;
+
+    checkboxes.forEach(cb => {
+      const amountId = TYPE_TO_AMOUNT[cb.value];
+      const amountInput = fieldEl(amountId);
+      const cont = containerOfInput(amountId);
+      
+      if (!amountInput || !cont) return;
+
+      if (cb.checked) {
+        setDisplay(cont, true);
+        amountInput.required = true;
+        anySelected = true;
+      } else {
+        setDisplay(cont, false);
+        amountInput.required = false;
+        amountInput.value = '';
+      }
+    });
+
+    const totalBox = document.getElementById('total_herbicide_display');
+    if (totalBox) {
+      totalBox.classList.toggle('d-none', !anySelected);
+    }
+    
+    calculateTotalHerbicideAmount();
+  }
+
+  function toggleOtherInvasiveSpecies() {
+    const otherChecked = !!document.querySelector('input[name="invasive_species_targeted"][value="other"]:checked');
+    const cont = containerOfInput('id_other_invasive_species');
+    const input = fieldEl('id_other_invasive_species');
+    
+    if (cont && input) {
+      setDisplay(cont, otherChecked);
+      input.required = otherChecked;
+      if (!otherChecked) input.value = '';
+    }
+  }
+
+  function toggleIssueFields() {
+    const yesRadio = document.querySelector('input[name="issues_experienced"][value="true"]:checked');
+    const noRadio = document.querySelector('input[name="issues_experienced"][value="false"]:checked');
+    
+    // Update hidden field if it exists
+    const hiddenField = fieldEl('id_issues_experienced');
+    if (hiddenField) {
+      if (yesRadio) hiddenField.value = 'true';
+      else if (noRadio) hiddenField.value = 'false';
+      else hiddenField.value = '';
+    }
+
+    const cont = containerOfInput('id_issue_details');
+    const input = fieldEl('id_issue_details');
+    const show = !!yesRadio;
+    
+    if (cont && input) {
+      setDisplay(cont, show);
+      input.required = show;
+      if (!show) input.value = '';
+    }
+  }
+
+  function calculateTotalHerbicideAmount() {
+    let total = 0;
+    Object.values(TYPE_TO_AMOUNT).forEach(id => {
+      const input = fieldEl(id);
+      const cont = containerOfInput(id);
+      if (!input || !cont || cont.style.display === 'none') return;
+      
+      const value = parseFloat(input.value);
+      if (!isNaN(value)) total += value;
+    });
+
+    const totalText = document.getElementById('total_text');
+    if (totalText) {
+      totalText.textContent = `Total herbicide used: ${total.toFixed(2)} litres`;
+    }
+  }
+
+  // ------- Form Validation -------
+  function validateForm(event) {
+    const appliedRadio = document.querySelector('input[name="applied_today"]:checked');
+    if (!appliedRadio) {
+      alert('Please indicate whether you applied herbicide today.');
+      event.preventDefault();
+      return false;
+    }
+
+    // If they said "no", form is valid
+    if (appliedRadio.value === 'false') {
+      return true;
+    }
+
+    // If they said "yes", validate additional fields
+    let errors = [];
+
+    // Check herbicide types
+    const selectedTypes = document.querySelectorAll('input[name="herbicide_types"]:checked');
+    if (selectedTypes.length === 0) {
+      errors.push('Please select at least one herbicide type.');
+    }
+
+    // Check amounts for selected types
+    selectedTypes.forEach(cb => {
+      const amountId = TYPE_TO_AMOUNT[cb.value];
+      const amountField = fieldEl(amountId);
+      if (!amountField || !amountField.value || parseFloat(amountField.value) <= 0) {
+        errors.push(`Please enter a valid amount for ${cb.value.replace('_', ' ')}.`);
+      }
+    });
+
+    // Check invasive species
+    const selectedSpecies = document.querySelectorAll('input[name="invasive_species_targeted"]:checked');
+    if (selectedSpecies.length === 0) {
+      errors.push('Please select at least one invasive species targeted.');
+    }
+
+    // Check "other" species if selected
+    const otherSelected = document.querySelector('input[name="invasive_species_targeted"][value="other"]:checked');
+    if (otherSelected) {
+      const otherField = fieldEl('id_other_invasive_species');
+      if (!otherField || !otherField.value.trim()) {
+        errors.push('Please specify the other invasive species.');
+      }
+    }
+
+    // Check issues
+    const issuesRadio = document.querySelector('input[name="issues_experienced"]:checked');
+    if (!issuesRadio) {
+      errors.push('Please indicate whether you experienced any issues.');
+    } else if (issuesRadio.value === 'true') {
+      const detailsField = fieldEl('id_issue_details');
+      if (!detailsField || !detailsField.value.trim()) {
+        errors.push('Please describe the issues experienced.');
+      }
+    }
+
+    if (errors.length > 0) {
+      alert('Please fix the following errors:\n\n• ' + errors.join('\n• '));
+      event.preventDefault();
+      return false;
+    }
+
+    return true;
+  }
+
+  // ------- Event Listeners -------
+  
+  // Applied today radio buttons
+  document.querySelectorAll('input[name="applied_today"]').forEach(radio => {
+    radio.addEventListener('change', toggleHerbicideSection);
+  });
+
+  // Herbicide types checkboxes
+  document.querySelectorAll('input[name="herbicide_types"]').forEach(cb => {
+    cb.addEventListener('change', toggleHerbicideAmountFields);
+  });
+
+  // Amount input fields
+  Object.values(TYPE_TO_AMOUNT).forEach(id => {
+    const el = fieldEl(id);
+    if (el) {
+      el.addEventListener('input', calculateTotalHerbicideAmount);
+    }
+  });
+
+  // Invasive species checkboxes
+  document.querySelectorAll('input[name="invasive_species_targeted"]').forEach(cb => {
+    cb.addEventListener('change', toggleOtherInvasiveSpecies);
+  });
+
+  // Issues radio buttons
+  document.querySelectorAll('input[name="issues_experienced"]').forEach(radio => {
+    radio.addEventListener('change', toggleIssueFields);
+  });
+
+  // Form submission
+  const form = document.getElementById('herbicide-form');
+  if (form) {
+    form.addEventListener('submit', validateForm);
+  }
+
+  // ------- Initialize -------
+  toggleHerbicideSection();
+});
+</script>
+</body>
+</html>

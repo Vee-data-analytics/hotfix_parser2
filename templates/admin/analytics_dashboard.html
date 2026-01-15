@@ -1,0 +1,1021 @@
+{% extends "base_admin.html" %}
+{% load static %}
+
+{% block title %}System Analytics{% endblock %}
+{% block page_title %}Analytics Dashboard{% endblock %}
+
+{% block extra_css %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.18.1/plotly.min.js"></script>
+<style>
+    :root {
+        --avo-caribbean: #2f6f7a;
+        --avo-lime: #a2cc39;
+        --avo-salmon: #ef8070;
+        --avo-gray-600: #6c757d;
+        --avo-caribbean-light: #4a8a96;
+        --avo-lime-dark: #7fa329;
+        --avo-salmon-light: #f5a697;
+    }
+
+    .dashboard-header {
+        background: linear-gradient(135deg, var(--avo-caribbean) 0%, var(--avo-lime) 100%);
+        color: white;
+        padding: 2rem;
+        margin: -30px -30px 2rem -30px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .kpi-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: none;
+        overflow: hidden;
+        height: 100%;
+        margin-bottom: 20px;
+    }
+
+    .kpi-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .kpi-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        color: white;
+        margin: 0 auto 1rem;
+    }
+
+    .kpi-value {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--avo-caribbean);
+        margin: 0.5rem 0;
+    }
+
+    .kpi-label {
+        color: #6c757d;
+        font-weight: 500;
+        margin: 0;
+        font-size: 0.9rem;
+    }
+
+    .nav-pills .nav-link {
+        margin: 0.2rem;
+        border-radius: 25px;
+        transition: all 0.3s ease;
+        color: #6c757d;
+        font-weight: 500;
+    }
+
+    .nav-pills .nav-link:hover {
+        background-color: rgba(162, 204, 57, 0.1);
+        color: var(--avo-caribbean);
+    }
+
+    .nav-pills .nav-link.active {
+        background: var(--avo-caribbean);
+        color: white;
+    }
+
+    .chart-container {
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        margin-bottom: 2rem;
+    }
+
+    .chart-title {
+        color: var(--avo-caribbean);
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid var(--avo-lime);
+    }
+
+    .activity-section {
+        display: none;
+    }
+
+    .activity-section.active {
+        display: block;
+    }
+
+    .loading-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        display: none;
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .loading-content {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        text-align: center;
+    }
+
+    .filter-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 3rem 1rem;
+        color: #6c757d;
+    }
+
+    .empty-state i {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        opacity: 0.5;
+    }
+
+    @media (max-width: 768px) {
+        .kpi-value {
+            font-size: 1.8rem;
+        }
+        .dashboard-header h1 {
+            font-size: 1.5rem;
+        }
+        .nav-pills .nav-link {
+            font-size: 0.8rem;
+            padding: 0.5rem 0.75rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-content">
+        <div class="spinner-border text-success mb-3" role="status" style="width: 3rem; height: 3rem;">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <h5>Loading Analytics Data...</h5>
+        <p class="text-muted">Please wait while we fetch your business insights</p>
+    </div>
+</div>
+
+<!-- Dashboard Header -->
+<div class="dashboard-header">
+    <div class="row align-items-center">
+        <div class="col-md-8">
+            <h1 class="mb-2">
+                <i class="bi bi-graph-up-arrow me-2"></i>System Analytics Dashboard
+            </h1>
+            <p class="mb-0">Monitor performance across all business partners</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <div class="bg-white bg-opacity-10 rounded p-3">
+                <div class="d-flex align-items-center justify-content-end">
+                    <i class="bi bi-calendar-alt me-2"></i>
+                    <span id="currentDate"></span>
+                </div>
+                <div class="small mt-1" id="dateRange"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Filter Controls -->
+<div class="filter-card">
+    <form id="dateFilterForm" method="GET" class="row g-3 align-items-end">
+        <div class="col-md-3">
+            <label for="start_date" class="form-label fw-semibold">Start Date</label>
+            <input type="date" class="form-control" id="start_date" name="start_date" required>
+        </div>
+        <div class="col-md-3">
+            <label for="end_date" class="form-label fw-semibold">End Date</label>
+            <input type="date" class="form-control" id="end_date" name="end_date" required>
+        </div>
+        <div class="col-md-6">
+            <div class="btn-group">
+                <button type="button" class="btn btn-sm btn-outline-primary" onclick="setQuickFilter('week')">
+                    This Week
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-primary" onclick="setQuickFilter('month')">
+                    This Month
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-primary" onclick="setQuickFilter('quarter')">
+                    Quarter
+                </button>
+                <button type="submit" class="btn btn-sm btn-success">
+                    <i class="bi bi-filter me-1"></i>Apply
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="resetFilter()">
+                    <i class="bi bi-arrow-clockwise me-1"></i>Reset
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- Error Alert -->
+<div class="alert alert-danger d-none" id="errorAlert">
+    <i class="bi bi-exclamation-triangle me-2"></i>
+    <span id="errorMessage"></span>
+    <button type="button" class="btn-close" onclick="hideError()"></button>
+</div>
+
+<!-- Section Navigation -->
+<div class="card mb-4">
+    <div class="card-body">
+        <ul class="nav nav-pills justify-content-center flex-wrap">
+            <li class="nav-item">
+                <a class="nav-link active" href="#" data-section="overview">
+                    <i class="bi bi-speedometer2 me-2"></i>Overview
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#" data-section="crop-farming">
+                    <i class="bi bi-flower1 me-2"></i>Crop Farming
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#" data-section="charcoal">
+                    <i class="bi bi-fire me-2"></i>Charcoal
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#" data-section="firewood">
+                    <i class="bi bi-tree me-2"></i>Firewood
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#" data-section="land-restoration">
+                    <i class="bi bi-globe me-2"></i>Land Restoration
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#" data-section="herbicide">
+                    <i class="bi bi-droplet me-2"></i>Herbicide
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<!-- Overview Section -->
+<div id="overview-section" class="activity-section active">
+    <div class="row" id="overviewKPIs"></div>
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="chart-container">
+                <h5 class="chart-title"><i class="bi bi-graph-up me-2"></i>Production Trends</h5>
+                <div id="productionTrendChart" style="height: 400px;"></div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="chart-container">
+                <h5 class="chart-title"><i class="bi bi-pie-chart me-2"></i>Activity Distribution</h5>
+                <div id="activityDistributionChart" style="height: 400px;"></div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="chart-container">
+                <h5 class="chart-title"><i class="bi bi-map me-2"></i>Revenue by Province</h5>
+                <div id="revenueByProvinceChart" style="height: 300px;"></div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="chart-container">
+                <h5 class="chart-title"><i class="bi bi-building me-2"></i>Business Performance</h5>
+                <div id="businessComparisonChart" style="height: 300px;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Crop Farming Section -->
+<div id="crop-farming-section" class="activity-section">
+    <div class="row" id="crop-farmingKPIs"></div>
+    <div id="crop-farmingCharts"></div>
+</div>
+
+<!-- Charcoal Section -->
+<div id="charcoal-section" class="activity-section">
+    <div class="row" id="charcoalKPIs"></div>
+    <div id="charcoalCharts"></div>
+</div>
+
+<!-- Firewood Section -->
+<div id="firewood-section" class="activity-section">
+    <div class="row" id="firewoodKPIs"></div>
+    <div id="firewoodCharts"></div>
+</div>
+
+<!-- Land Restoration Section -->
+<div id="land-restoration-section" class="activity-section">
+    <div class="row" id="land-restorationKPIs"></div>
+    <div id="land-restorationCharts"></div>
+</div>
+
+<!-- Herbicide Section -->
+<div id="herbicide-section" class="activity-section">
+    <div class="row" id="herbicideKPIs"></div>
+    <div id="herbicideCharts"></div>
+</div>
+
+<!-- Empty State Template -->
+<div class="d-none" id="emptyStateTemplate">
+    <div class="empty-state">
+        <i class="bi bi-graph-up"></i>
+        <h4>No Data Available</h4>
+        <p>No data found for the selected date range.</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // ============================================
+    // CONFIGURATION & GLOBAL STATE
+    // ============================================
+    const CONFIG = {
+        isHQ: true,
+        urls: {
+            overview: "{% url 'GBVC_database:analytics_api_overview' %}",
+            'crop-farming': "{% url 'GBVC_database:analytics_api_crop_farming' %}",
+            charcoal: "{% url 'GBVC_database:analytics_api_charcoal' %}",
+            firewood: "{% url 'GBVC_database:analytics_api_firewood' %}",
+            'land-restoration': "{% url 'GBVC_database:analytics_api_land_restoration' %}",
+            herbicide: "{% url 'GBVC_database:analytics_api_herbicide' %}"
+        }
+    };
+
+    // Global state
+    let currentSection = 'overview';
+    let currentDateRange = { start: '', end: '' };
+    let loadingTimeout = null;
+    let currentRequest = null;
+
+    // Store chart div IDs to track what's been created
+    const chartRegistry = new Set();
+
+    // ============================================
+    // INITIALIZATION
+    // ============================================
+    document.addEventListener('DOMContentLoaded', function() {
+        initializeDates();
+        setupEventListeners();
+        loadSectionData('overview');
+    });
+
+    function initializeDates() {
+        const today = new Date();
+        const thirtyDaysAgo = new Date(today);
+        thirtyDaysAgo.setDate(today.getDate() - 30);
+        
+        document.getElementById('start_date').valueAsDate = thirtyDaysAgo;
+        document.getElementById('end_date').valueAsDate = today;
+        
+        currentDateRange.start = formatDate(thirtyDaysAgo);
+        currentDateRange.end = formatDate(today);
+        
+        updateCurrentDate();
+    }
+
+    function setupEventListeners() {
+        // Section navigation
+        document.querySelectorAll('[data-section]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const section = this.dataset.section;
+                showSection(section);
+            });
+        });
+
+        // Form submission
+        document.getElementById('dateFilterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (updateDateRange()) {
+                loadSectionData(currentSection);
+            }
+        });
+    }
+
+    // ============================================
+    // UTILITY FUNCTIONS
+    // ============================================
+    function formatDate(date) {
+        return date.toISOString().split('T')[0];
+    }
+
+    function updateCurrentDate() {
+        const now = new Date();
+        document.getElementById('currentDate').textContent = now.toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric'
+        });
+        
+        const start = new Date(currentDateRange.start);
+        const end = new Date(currentDateRange.end);
+        document.getElementById('dateRange').textContent = 
+            `${start.toLocaleDateString()} - ${end.toLocaleDateString()}`;
+    }
+
+    function showLoading(show) {
+        const overlay = document.getElementById('loadingOverlay');
+        if (show) {
+            overlay.style.display = 'flex';
+            // Auto-hide after 30 seconds to prevent infinite loading
+            if (loadingTimeout) clearTimeout(loadingTimeout);
+            loadingTimeout = setTimeout(() => {
+                hideLoading();
+                showError('Request timeout. Please try again.');
+            }, 30000);
+        } else {
+            overlay.style.display = 'none';
+            if (loadingTimeout) {
+                clearTimeout(loadingTimeout);
+                loadingTimeout = null;
+            }
+        }
+    }
+
+    function hideLoading() {
+        document.getElementById('loadingOverlay').style.display = 'none';
+    }
+
+    function showError(message) {
+        document.getElementById('errorMessage').textContent = message;
+        document.getElementById('errorAlert').classList.remove('d-none');
+    }
+
+    function hideError() {
+        document.getElementById('errorAlert').classList.add('d-none');
+    }
+
+    // ============================================
+    // SECTION MANAGEMENT
+    // ============================================
+    function showSection(sectionName) {
+        // Cancel any pending requests
+        if (currentRequest) {
+            currentRequest.abort();
+            currentRequest = null;
+        }
+
+        // Hide all sections
+        document.querySelectorAll('.activity-section').forEach(section => {
+            section.classList.remove('active');
+        });
+
+        // Show selected section
+        const sectionEl = document.getElementById(sectionName + '-section');
+        if (sectionEl) {
+            sectionEl.classList.add('active');
+        }
+
+        // Update navigation
+        document.querySelectorAll('[data-section]').forEach(link => {
+            link.classList.remove('active');
+            if (link.dataset.section === sectionName) {
+                link.classList.add('active');
+            }
+        });
+
+        currentSection = sectionName;
+        
+        // Clear existing charts for this section before loading new data
+        clearSectionCharts(sectionName);
+        
+        loadSectionData(sectionName);
+    }
+
+    function clearSectionCharts(sectionName) {
+        // Clear Plotly charts for this section
+        const sectionChartIds = getChartIdsForSection(sectionName);
+        sectionChartIds.forEach(chartId => {
+            const chartDiv = document.getElementById(chartId);
+            if (chartDiv && chartRegistry.has(chartId)) {
+                try {
+                    Plotly.purge(chartDiv);
+                    chartRegistry.delete(chartId);
+                } catch (e) {
+                    console.warn('Error purging chart:', chartId, e);
+                }
+            }
+        });
+    }
+
+    function getChartIdsForSection(sectionName) {
+        const chartMappings = {
+            'overview': ['productionTrendChart', 'activityDistributionChart', 'revenueByProvinceChart', 'businessComparisonChart'],
+            'crop-farming': ['harvestSalesChart', 'yieldTrendsChart'],
+            'charcoal': ['charcoalDailyChart', 'charcoalComparisonChart'],
+            'firewood': ['firewoodTrendChart'],
+            'land-restoration': ['restorationProgressChart'],
+            'herbicide': ['herbicideUsageChart', 'herbicideSpeciesChart']
+        };
+        return chartMappings[sectionName] || [];
+    }
+
+    // ============================================
+    // DATA LOADING
+    // ============================================
+    function loadSectionData(sectionName) {
+        showLoading(true);
+        hideError();
+
+        const url = CONFIG.urls[sectionName];
+        if (!url) {
+            showError(`Section "${sectionName}" not configured`);
+            hideLoading();
+            return;
+        }
+
+        const params = new URLSearchParams({
+            start_date: currentDateRange.start,
+            end_date: currentDateRange.end
+        });
+
+        // Cancel previous request if exists
+        if (currentRequest) {
+            currentRequest.abort();
+        }
+
+        const controller = new AbortController();
+        currentRequest = controller;
+
+        fetch(`${url}?${params}`, {
+            method: 'GET',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            signal: controller.signal
+        })
+        .then(response => {
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            return response.json();
+        })
+        .then(data => {
+            currentRequest = null;
+            renderSectionData(sectionName, data);
+            hideLoading();
+        })
+        .catch(error => {
+            currentRequest = null;
+            if (error.name === 'AbortError') {
+                console.log('Request aborted');
+                return;
+            }
+            console.error('Error loading data:', error);
+            hideLoading();
+            showError(`Failed to load data: ${error.message}`);
+        });
+    }
+
+    function renderSectionData(sectionName, data) {
+        try {
+            switch(sectionName) {
+                case 'overview':
+                    renderOverview(data);
+                    break;
+                case 'crop-farming':
+                    renderCropFarming(data);
+                    break;
+                case 'charcoal':
+                    renderCharcoal(data);
+                    break;
+                case 'firewood':
+                    renderFirewood(data);
+                    break;
+                case 'land-restoration':
+                    renderLandRestoration(data);
+                    break;
+                case 'herbicide':
+                    renderHerbicide(data);
+                    break;
+                default:
+                    showError(`Unknown section: ${sectionName}`);
+            }
+        } catch (error) {
+            console.error('Error rendering data:', error);
+            showError('Error displaying data. Please try again.');
+        }
+    }
+
+    // ============================================
+    // RENDERING FUNCTIONS
+    // ============================================
+    function renderOverview(data) {
+        if (!data || !data.kpis) {
+            showEmptyState('overviewKPIs');
+            return;
+        }
+
+        // Render KPIs
+        const kpisHtml = `
+            <div class="col-lg-3 col-md-6">
+                <div class="card kpi-card">
+                    <div class="card-body text-center">
+                        <div class="kpi-icon" style="background: linear-gradient(45deg, var(--avo-lime), var(--avo-lime-dark));">
+                            <i class="bi bi-graph-up"></i>
+                        </div>
+                        <h3 class="kpi-value">${data.kpis.total_production_kg || '0'}</h3>
+                        <p class="kpi-label">Total Production (kg)</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="card kpi-card">
+                    <div class="card-body text-center">
+                        <div class="kpi-icon" style="background: linear-gradient(45deg, var(--avo-caribbean), var(--avo-caribbean-light));">
+                            <i class="bi bi-currency-dollar"></i>
+                        </div>
+                        <h3 class="kpi-value">R${data.kpis.total_revenue || '0'}</h3>
+                        <p class="kpi-label">Total Revenue</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="card kpi-card">
+                    <div class="card-body text-center">
+                        <div class="kpi-icon" style="background: linear-gradient(45deg, var(--avo-salmon), var(--avo-salmon-light));">
+                            <i class="bi bi-map"></i>
+                        </div>
+                        <h3 class="kpi-value">${data.kpis.total_hectares || '0'}</h3>
+                        <p class="kpi-label">Hectares Worked</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="card kpi-card">
+                    <div class="card-body text-center">
+                        <div class="kpi-icon" style="background: linear-gradient(45deg, #007bff, #0056b3);">
+                            <i class="bi bi-building"></i>
+                        </div>
+                        <h3 class="kpi-value">${data.kpis.active_businesses || '0'}</h3>
+                        <p class="kpi-label">Active Businesses</p>
+                    </div>
+                </div>
+            </div>
+        `;
+        document.getElementById('overviewKPIs').innerHTML = kpisHtml;
+
+        // Render charts
+        if (data.production_trends) renderProductionTrends(data.production_trends);
+        if (data.activity_distribution) renderActivityDistribution(data.activity_distribution);
+        if (data.revenue_by_province) renderRevenueByProvince(data.revenue_by_province);
+        if (data.business_performance) renderBusinessComparison(data.business_performance);
+    }
+
+    function renderProductionTrends(data) {
+        const chartId = 'productionTrendChart';
+        const chartDiv = document.getElementById(chartId);
+        if (!chartDiv || !data.dates || data.dates.length === 0) return;
+
+        // Clear existing chart
+        if (chartRegistry.has(chartId)) {
+            Plotly.purge(chartDiv);
+            chartRegistry.delete(chartId);
+        }
+
+        const traces = [
+            {
+                x: data.dates,
+                y: data.charcoal,
+                type: 'scatter',
+                mode: 'lines+markers',
+                name: 'Charcoal',
+                line: { color: 'var(--avo-gray-600)', width: 3 }
+            },
+            {
+                x: data.dates,
+                y: data.firewood,
+                type: 'scatter',
+                mode: 'lines+markers',
+                name: 'Firewood',
+                line: { color: 'var(--avo-salmon)', width: 3 }
+            },
+            {
+                x: data.dates,
+                y: data.crops,
+                type: 'scatter',
+                mode: 'lines+markers',
+                name: 'Crops',
+                line: { color: 'var(--avo-lime)', width: 3 }
+            }
+        ];
+
+        const layout = {
+            xaxis: { title: 'Date' },
+            yaxis: { title: 'Production (kg)' },
+            showlegend: true,
+            margin: { t: 20, r: 20, b: 50, l: 70 },
+            plot_bgcolor: 'white',
+            paper_bgcolor: 'white'
+        };
+
+        Plotly.newPlot(chartDiv, traces, layout, { responsive: true, displayModeBar: false });
+        chartRegistry.add(chartId);
+    }
+
+    function renderActivityDistribution(data) {
+        const chartId = 'activityDistributionChart';
+        const chartDiv = document.getElementById(chartId);
+        if (!chartDiv || !data.labels || data.labels.length === 0) return;
+
+        if (chartRegistry.has(chartId)) {
+            Plotly.purge(chartDiv);
+            chartRegistry.delete(chartId);
+        }
+
+        const trace = {
+            labels: data.labels,
+            values: data.counts,
+            type: 'pie',
+            hole: 0.4,
+            marker: { colors: ['#a2cc39', '#2f6f7a', '#ef8070', '#6c757d', '#007bff'] }
+        };
+
+        const layout = {
+            showlegend: true,
+            margin: { t: 20, r: 20, b: 20, l: 20 },
+            paper_bgcolor: 'white'
+        };
+
+        Plotly.newPlot(chartDiv, [trace], layout, { responsive: true, displayModeBar: false });
+        chartRegistry.add(chartId);
+    }
+
+    function renderRevenueByProvince(data) {
+        const chartId = 'revenueByProvinceChart';
+        const chartDiv = document.getElementById(chartId);
+        if (!chartDiv || !data.provinces || data.provinces.length === 0) return;
+
+        if (chartRegistry.has(chartId)) {
+            Plotly.purge(chartDiv);
+            chartRegistry.delete(chartId);
+        }
+
+        const trace = {
+            x: data.provinces,
+            y: data.revenues,
+            type: 'bar',
+            marker: { color: '#a2cc39' }
+        };
+
+        const layout = {
+            xaxis: { title: 'Province' },
+            yaxis: { title: 'Revenue (R)' },
+            margin: { t: 20, r: 20, b: 80, l: 70 },
+            plot_bgcolor: 'white',
+            paper_bgcolor: 'white'
+        };
+
+        Plotly.newPlot(chartDiv, [trace], layout, { responsive: true, displayModeBar: false });
+        chartRegistry.add(chartId);
+    }
+
+    function renderBusinessComparison(data) {
+        const chartId = 'businessComparisonChart';
+        const chartDiv = document.getElementById(chartId);
+        if (!chartDiv || !data.businesses || data.businesses.length === 0) return;
+
+        if (chartRegistry.has(chartId)) {
+            Plotly.purge(chartDiv);
+            chartRegistry.delete(chartId);
+        }
+
+        const trace = {
+            x: data.businesses,
+            y: data.revenues,
+            type: 'bar',
+            marker: { color: '#2f6f7a' }
+        };
+
+        const layout = {
+            xaxis: { title: 'Business' },
+            yaxis: { title: 'Revenue (R)' },
+            margin: { t: 20, r: 20, b: 100, l: 70 },
+            plot_bgcolor: 'white',
+            paper_bgcolor: 'white'
+        };
+
+        Plotly.newPlot(chartDiv, [trace], layout, { responsive: true, displayModeBar: false });
+        chartRegistry.add(chartId);
+    }
+
+    // Similar render functions for other sections...
+    function renderCropFarming(data) {
+        if (!data || !data.kpis) return showEmptyState('crop-farmingKPIs');
+        
+        const kpisHtml = generateKPIsHTML([
+            { icon: 'flower1', value: data.kpis.total_hectares_worked || '0', label: 'Hectares Farmed', color: '#28a745' },
+            { icon: 'basket', value: data.kpis.total_harvested_kg || '0', label: 'Kg Harvested', color: '#ffc107' },
+            { icon: 'currency-dollar', value: `R${data.kpis.total_revenue || '0'}`, label: 'Crop Revenue', color: '#007bff' }
+        ]);
+        
+        document.getElementById('crop-farmingKPIs').innerHTML = kpisHtml;
+        
+        // Create charts container if needed
+        let chartsContainer = document.getElementById('crop-farmingCharts');
+        if (!chartsContainer) {
+            chartsContainer = document.createElement('div');
+            chartsContainer.id = 'crop-farmingCharts';
+            document.getElementById('crop-farming-section').appendChild(chartsContainer);
+        }
+        
+        chartsContainer.innerHTML = `
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="chart-container">
+                        <h5 class="chart-title">Harvest vs Sales</h5>
+                        <div id="harvestSalesChart" style="height: 350px;"></div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="chart-container">
+                        <h5 class="chart-title">Yield Trends</h5>
+                        <div id="yieldTrendsChart" style="height: 350px;"></div>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        if (data.harvest_vs_sales) renderHarvestVsSalesChart(data.harvest_vs_sales);
+        if (data.yield_trends) renderYieldTrendsChart(data.yield_trends);
+    }
+
+    function renderHarvestVsSalesChart(data) {
+        const chartId = 'harvestSalesChart';
+        const chartDiv = document.getElementById(chartId);
+        if (!chartDiv || !data.crop_types) return;
+
+        if (chartRegistry.has(chartId)) {
+            Plotly.purge(chartDiv);
+            chartRegistry.delete(chartId);
+        }
+
+        const traces = [
+            { x: data.crop_types, y: data.harvested, type: 'bar', name: 'Harvested', marker: { color: '#28a745' } },
+            { x: data.crop_types, y: data.sold, type: 'bar', name: 'Sold', marker: { color: '#007bff' } }
+        ];
+
+        const layout = {
+            barmode: 'group',
+            xaxis: { title: 'Crop Type' },
+            yaxis: { title: 'Quantity (kg)' },
+            margin: { t: 20, r: 20, b: 50, l: 70 },
+            plot_bgcolor: 'white'
+        };
+
+        Plotly.newPlot(chartDiv, traces, layout, { responsive: true, displayModeBar: false });
+        chartRegistry.add(chartId);
+    }
+
+    function renderYieldTrendsChart(data) {
+        const chartId = 'yieldTrendsChart';
+        const chartDiv = document.getElementById(chartId);
+        if (!chartDiv || !data.dates) return;
+
+        if (chartRegistry.has(chartId)) {
+            Plotly.purge(chartDiv);
+            chartRegistry.delete(chartId);
+        }
+
+        const trace = {
+            x: data.dates,
+            y: data.yield_per_hectare,
+            type: 'scatter',
+            mode: 'lines+markers',
+            line: { color: '#28a745', width: 3 }
+        };
+
+        const layout = {
+            xaxis: { title: 'Date' },
+            yaxis: { title: 'Yield (kg/ha)' },
+            margin: { t: 20, r: 20, b: 50, l: 70 },
+            plot_bgcolor: 'white'
+        };
+
+        Plotly.newPlot(chartDiv, [trace], layout, { responsive: true, displayModeBar: false });
+        chartRegistry.add(chartId);
+    }
+
+    // Add similar render functions for other sections as needed...
+
+    function generateKPIsHTML(kpis) {
+        const colClass = kpis.length <= 3 ? `col-lg-${Math.floor(12/kpis.length)}` : 'col-lg-3';
+        return kpis.map(kpi => `
+            <div class="${colClass} col-md-6">
+                <div class="card kpi-card">
+                    <div class="card-body text-center">
+                        <div class="kpi-icon" style="background: ${kpi.color};">
+                            <i class="bi bi-${kpi.icon}"></i>
+                        </div>
+                        <h3 class="kpi-value">${kpi.value}</h3>
+                        <p class="kpi-label">${kpi.label}</p>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function showEmptyState(containerId) {
+        const container = document.getElementById(containerId);
+        if (container) {
+            container.innerHTML = document.getElementById('emptyStateTemplate').innerHTML;
+        }
+    }
+
+    // ============================================
+    // FILTER FUNCTIONS
+    // ============================================
+    function updateDateRange() {
+        const startDate = document.getElementById('start_date').value;
+        const endDate = document.getElementById('end_date').value;
+
+        if (!startDate || !endDate) {
+            showError('Please select both start and end dates');
+            return false;
+        }
+
+        if (new Date(startDate) > new Date(endDate)) {
+            showError('Start date must be before end date');
+            return false;
+        }
+
+        currentDateRange.start = startDate;
+        currentDateRange.end = endDate;
+        updateCurrentDate();
+        return true;
+    }
+
+    function setQuickFilter(period) {
+        const endDate = new Date();
+        let startDate = new Date();
+
+        switch(period) {
+            case 'week':
+                startDate.setDate(startDate.getDate() - 7);
+                break;
+            case 'month':
+                startDate.setMonth(startDate.getMonth() - 1);
+                break;
+            case 'quarter':
+                startDate.setMonth(startDate.getMonth() - 3);
+                break;
+        }
+
+        currentDateRange.start = formatDate(startDate);
+        currentDateRange.end = formatDate(endDate);
+
+        document.getElementById('start_date').value = currentDateRange.start;
+        document.getElementById('end_date').value = currentDateRange.end;
+
+        updateCurrentDate();
+        loadSectionData(currentSection);
+    }
+
+    function resetFilter() {
+        location.reload();
+    }
+
+    // Cleanup on page unload
+    window.addEventListener('beforeunload', function() {
+        // Cancel any pending requests
+        if (currentRequest) {
+            currentRequest.abort();
+        }
+        
+        // Clear all charts
+        chartRegistry.forEach(chartId => {
+            const chartDiv = document.getElementById(chartId);
+            if (chartDiv) {
+                try {
+                    Plotly.purge(chartDiv);
+                } catch (e) {
+                    console.warn('Error purging chart on unload:', chartId);
+                }
+            }
+        });
+        chartRegistry.clear();
+    });
+</script>
+{% endblock %}

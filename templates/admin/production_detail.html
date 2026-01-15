@@ -1,0 +1,197 @@
+{% extends "base_admin.html" %}
+{% load static %}
+
+{% block title %}Report Details{% endblock %}
+{% block page_title %}Production Report Details{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="dashboard-card">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h4>{{ report.business.name }}</h4>
+                    <p class="text-muted mb-0">
+                        <i class="bi bi-calendar"></i> {{ report.activity_date|date:"F d, Y" }}
+                        <span class="ms-3">
+                            <i class="bi bi-geo-alt"></i> {{ report.get_province_display }}
+                        </span>
+                    </p>
+                </div>
+                <div>
+                    <a href="{% url 'GBVC_database:production_management' %}" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Back to List
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Activities -->
+            <div class="mb-4">
+                <h5>Activities Performed</h5>
+                <div class="d-flex flex-wrap gap-2">
+                    {% for activity in report.activities %}
+                    <span class="badge bg-primary">{{ activity }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <!-- Land Restoration -->
+            {% if has_land_restoration %}
+            <div class="mb-4">
+                <h5><i class="bi bi-tree text-success me-2"></i>Land Restoration</h5>
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <tr>
+                            <th>Hectares Restored</th>
+                            <td>{{ report.land_restoration.hectares_restored }} ha</td>
+                        </tr>
+                        <tr>
+                            <th>Methods Used</th>
+                            <td>{{ report.land_restoration.get_methods_used_display }}</td>
+                        </tr>
+                        <tr>
+                            <th>Erosion Control</th>
+                            <td>
+                                {% if report.land_restoration.erosion_control_implemented %}
+                                    <span class="badge bg-success">Yes</span>
+                                    <br>{{ report.land_restoration.get_erosion_control_methods_display }}
+                                {% else %}
+                                    <span class="badge bg-secondary">No</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% if report.land_restoration.wildlife_sightings %}
+                        <tr>
+                            <th>Wildlife Sightings</th>
+                            <td>{{ report.land_restoration.wildlife_sightings }}</td>
+                        </tr>
+                        {% endif %}
+                    </table>
+                </div>
+            </div>
+            {% endif %}
+            
+            <!-- Crop Farming -->
+            {% if has_crop_farming %}
+            <div class="mb-4">
+                <h5><i class="bi bi-seedling text-success me-2"></i>Crop Farming</h5>
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <tr>
+                            <th>Area Worked</th>
+                            <td>{{ report.crop_farming.area_worked_hectares }} ha</td>
+                        </tr>
+                        <tr>
+                            <th>Crops</th>
+                            <td>
+                                {% for crop in report.crop_farming.which_crop.all %}
+                                    <span class="badge bg-success">{{ crop.crop_type }}</span>
+                                {% endfor %}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Total Harvested</th>
+                            <td>{{ report.crop_farming.total_harvested_kg }} kg</td>
+                        </tr>
+                        <tr>
+                            <th>Total Sold</th>
+                            <td>{{ report.crop_farming.total_sold_kg }} kg</td>
+                        </tr>
+                        <tr>
+                            <th>Revenue</th>
+                            <td>R {{ report.crop_farming.total_revenue|floatformat:2 }}</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            {% endif %}
+            
+            <!-- Charcoal Production -->
+            {% if has_charcoal %}
+            <div class="mb-4">
+                <h5><i class="bi bi-fire text-warning me-2"></i>Charcoal Production</h5>
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <tr>
+                            <th>Produced</th>
+                            <td>{{ report.charcoal_production.produced_kg|floatformat:0 }} kg</td>
+                        </tr>
+                        <tr>
+                            <th>Stock</th>
+                            <td>{{ report.charcoal_production.stock_kg|floatformat:0 }} kg</td>
+                        </tr>
+                        <tr>
+                            <th>Kilns Burned</th>
+                            <td>{{ report.charcoal_production.kilns_burned }}</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            {% endif %}
+            
+            <!-- Herbicide Application -->
+            {% if has_herbicide %}
+            <div class="mb-4">
+                <h5><i class="bi bi-droplet text-info me-2"></i>Herbicide Application</h5>
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <tr>
+                            <th>Area Covered</th>
+                            <td>{{ report.herbicide_application.total_area_covered }} ha</td>
+                        </tr>
+                        <tr>
+                            <th>Herbicides Used</th>
+                            <td>{{ report.herbicide_application.get_herbicide_types_display }}</td>
+                        </tr>
+                        <tr>
+                            <th>Species Targeted</th>
+                            <td>{{ report.herbicide_application.get_invasive_species_display }}</td>
+                        </tr>
+                        <tr>
+                            <th>Issues Experienced</th>
+                            <td>
+                                {% if report.herbicide_application.issues_experienced %}
+                                    <span class="badge bg-warning">Yes</span>
+                                    <br><small>{{ report.herbicide_application.issue_details }}</small>
+                                {% else %}
+                                    <span class="badge bg-success">No</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            {% endif %}
+            
+            <!-- Comments -->
+            {% if report.impact_story or report.other_comments %}
+            <div class="mb-4">
+                <h5>Additional Information</h5>
+                {% if report.impact_story %}
+                <div class="mb-3">
+                    <strong>Impact Story:</strong>
+                    <p>{{ report.impact_story }}</p>
+                </div>
+                {% endif %}
+                {% if report.other_comments %}
+                <div class="mb-3">
+                    <strong>Other Comments:</strong>
+                    <p>{{ report.other_comments }}</p>
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
+            
+            <!-- Metadata -->
+            <div class="border-top pt-3 mt-4">
+                <small class="text-muted">
+                    <i class="bi bi-clock"></i> Created: {{ report.created_at|date:"F d, Y H:i" }}
+                    <span class="ms-3">
+                        <i class="bi bi-pencil"></i> Updated: {{ report.updated_at|date:"F d, Y H:i" }}
+                    </span>
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

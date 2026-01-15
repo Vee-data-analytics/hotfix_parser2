@@ -1,0 +1,278 @@
+<!-- production/form_fields.html -->
+<!-- This template renders form fields in a consistent way across all activity forms -->
+
+{% for field in form %}
+    <div class="mb-3" 
+         {% if 'sales_' in field.name and field.name != 'sales_today' %}
+         data-conditional-field="sales_today" 
+         data-show-when="true"
+         {% endif %}>
+        
+        <!-- Field Label -->
+        <label for="{{ field.id_for_label }}" class="form-label">
+            {{ field.label }}
+            {% if field.field.required %}
+                <span class="text-danger">*</span>
+            {% endif %}
+        </label>
+        
+        <!-- Field Input -->
+        {% if field.field.widget.input_type == 'checkbox' %}
+            <!-- Checkbox fields -->
+            <div class="form-check">
+                {{ field }}
+                <label class="form-check-label" for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+            </div>
+        {% elif field.field.widget.input_type == 'radio' %}
+            <!-- Radio button fields -->
+            <div class="form-check-group">
+                {% for choice in field %}
+                    <div class="form-check">
+                        {{ choice.tag }}
+                        <label class="form-check-label" for="{{ choice.id_for_label }}">
+                            {{ choice.choice_label }}
+                        </label>
+                    </div>
+                {% endfor %}
+            </div>
+        {% elif field.field.widget.input_type == 'select' %}
+            <!-- Select/Dropdown fields -->
+            <select name="{{ field.name }}" id="{{ field.id_for_label }}" 
+                    class="form-select {% if field.errors %}is-invalid{% endif %}"
+                    {% if field.field.required %}required{% endif %}
+                    {% if 'sales_' in field.name and field.name != 'sales_today' %}disabled{% endif %}>
+                <option value="">Choose...</option>
+                {% for choice_value, choice_label in field.field.choices %}
+                    <option value="{{ choice_value }}" 
+                            {% if field.value == choice_value %}selected{% endif %}>
+                        {{ choice_label }}
+                    </option>
+                {% endfor %}
+            </select>
+        {% elif field.field.widget.input_type == 'textarea' %}
+            <!-- Textarea fields -->
+            <textarea name="{{ field.name }}" id="{{ field.id_for_label }}" 
+                      class="form-control {% if field.errors %}is-invalid{% endif %}" 
+                      rows="4" placeholder="{{ field.field.widget.attrs.placeholder|default:'' }}"
+                      {% if field.field.required %}required{% endif %}
+                      {% if 'sales_' in field.name and field.name != 'sales_today' %}disabled{% endif %}>{{ field.value|default:'' }}</textarea>
+        {% elif field.field.widget.input_type == 'file' %}
+            <!-- File upload fields -->
+            <input type="file" name="{{ field.name }}" id="{{ field.id_for_label }}" 
+                   class="form-control {% if field.errors %}is-invalid{% endif %}"
+                   {% if field.field.required or 'invoice' in field.name %}required data-conditional-required="true"{% endif %}
+                   {% if 'sales_' in field.name and field.name != 'sales_today' or 'invoice' in field.name %}disabled{% endif %}
+                   accept="{{ field.field.widget.attrs.accept|default:'' }}">
+        {% elif field.field.widget.input_type == 'number' %}
+            <!-- Number fields -->
+            <input type="number" name="{{ field.name }}" id="{{ field.id_for_label }}" 
+                   class="form-control {% if field.errors %}is-invalid{% endif %}" 
+                   value="{{ field.value|default:'' }}"
+                   {% if field.field.required %}required{% endif %}
+                   {% if field.field.widget.attrs.min %}min="{{ field.field.widget.attrs.min }}"{% endif %}
+                   {% if field.field.widget.attrs.max %}max="{{ field.field.widget.attrs.max }}"{% endif %}
+                   {% if field.field.widget.attrs.step %}step="{{ field.field.widget.attrs.step }}"{% endif %}
+                   {% if 'sales_' in field.name and field.name != 'sales_today' %}disabled{% endif %}
+                   placeholder="{{ field.field.widget.attrs.placeholder|default:'' }}">
+        {% elif field.field.widget.input_type == 'date' %}
+            <!-- Date fields -->
+            <input type="date" name="{{ field.name }}" id="{{ field.id_for_label }}" 
+                   class="form-control {% if field.errors %}is-invalid{% endif %}" 
+                   value="{{ field.value|default:'' }}"
+                   {% if field.field.required %}required{% endif %}
+                   {% if 'sales_' in field.name and field.name != 'sales_today' %}disabled{% endif %}>
+        {% elif field.field.widget.input_type == 'time' %}
+            <!-- Time fields -->
+            <input type="time" name="{{ field.name }}" id="{{ field.id_for_label }}" 
+                   class="form-control {% if field.errors %}is-invalid{% endif %}" 
+                   value="{{ field.value|default:'' }}"
+                   {% if field.field.required %}required{% endif %}
+                   {% if 'sales_' in field.name and field.name != 'sales_today' %}disabled{% endif %}>
+        {% elif field.field.widget.input_type == 'email' %}
+            <!-- Email fields -->
+            <input type="email" name="{{ field.name }}" id="{{ field.id_for_label }}" 
+                   class="form-control {% if field.errors %}is-invalid{% endif %}" 
+                   value="{{ field.value|default:'' }}"
+                   {% if field.field.required %}required{% endif %}
+                   {% if 'sales_' in field.name and field.name != 'sales_today' %}disabled{% endif %}
+                   placeholder="{{ field.field.widget.attrs.placeholder|default:'' }}">
+        {% else %}
+            <!-- Default text input fields -->
+            <input type="text" name="{{ field.name }}" id="{{ field.id_for_label }}" 
+                   class="form-control {% if field.errors %}is-invalid{% endif %}" 
+                   value="{{ field.value|default:'' }}"
+                   {% if field.field.required %}required{% endif %}
+                   {% if 'sales_' in field.name and field.name != 'sales_today' %}disabled{% endif %}
+                   placeholder="{{ field.field.widget.attrs.placeholder|default:'' }}">
+        {% endif %}
+        
+        <!-- Field Help Text -->
+        {% if field.help_text %}
+            <div class="form-text">{{ field.help_text }}</div>
+        {% endif %}
+        
+        <!-- Field Errors -->
+        {% if field.errors %}
+            <div class="invalid-feedback">
+                {% for error in field.errors %}
+                    {{ error }}
+                    {% if not forloop.last %}<br>{% endif %}
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+{% endfor %}
+
+<!-- Form-wide errors -->
+{% if form.non_field_errors %}
+    <div class="alert alert-danger">
+        {% for error in form.non_field_errors %}
+            {{ error }}
+            {% if not forloop.last %}<br>{% endif %}
+        {% endfor %}
+    </div>
+{% endif %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Function to handle conditional field visibility and requirements
+    function handleConditionalFields() {
+        // Find all sales_today fields (radio buttons)
+        const salesTodayFields = document.querySelectorAll('input[name$="sales_today"]');
+        
+        salesTodayFields.forEach(function(field) {
+            field.addEventListener('change', function() {
+                toggleSalesFields(this);
+            });
+        });
+        
+        // Initialize on page load
+        salesTodayFields.forEach(function(field) {
+            if (field.checked) {
+                toggleSalesFields(field);
+            }
+        });
+    }
+    
+    function toggleSalesFields(salesTodayField) {
+        const formPrefix = salesTodayField.name.replace('sales_today', '');
+        const isYes = salesTodayField.value === 'true';
+        
+        // Find all related sales fields and invoice field
+        const salesFields = document.querySelectorAll(`
+            input[name^="${formPrefix}sales_"][name$="_kg"],
+            input[name^="${formPrefix}sales_"][name$="_rands"],
+            input[name$="invoice"]
+        `);
+        
+        salesFields.forEach(function(field) {
+            const fieldContainer = field.closest('.mb-3');
+            const label = fieldContainer.querySelector('label');
+            const requiredSpan = label.querySelector('.text-danger');
+            
+            if (isYes) {
+                // Enable field
+                field.disabled = false;
+                field.removeAttribute('disabled');
+                fieldContainer.style.opacity = '1';
+                
+                // Make invoice field required if sales = yes
+                if (field.name.includes('invoice')) {
+                    field.required = true;
+                    if (!requiredSpan) {
+                        const span = document.createElement('span');
+                        span.className = 'text-danger';
+                        span.textContent = '*';
+                        label.appendChild(span);
+                    }
+                }
+            } else {
+                // Disable field
+                field.disabled = true;
+                field.value = '';
+                fieldContainer.style.opacity = '0.5';
+                
+                // Remove required attribute
+                field.required = false;
+                if (requiredSpan) {
+                    requiredSpan.remove();
+                }
+            }
+        });
+    }
+    
+    // Additional function to handle form validation
+    function validateConditionalRequiredFields(event) {
+        const form = event.target;
+        let isValid = true;
+        
+        // Check all sales_today fields
+        const salesTodayFields = form.querySelectorAll('input[name$="sales_today"]:checked');
+        
+        salesTodayFields.forEach(function(field) {
+            if (field.value === 'true') {
+                const formPrefix = field.name.replace('sales_today', '');
+                const invoiceField = form.querySelector(`input[name$="invoice"]`);
+                
+                if (invoiceField && !invoiceField.files.length && !invoiceField.disabled) {
+                    // Show error for missing invoice
+                    let errorDiv = invoiceField.parentNode.querySelector('.invalid-feedback');
+                    if (!errorDiv) {
+                        errorDiv = document.createElement('div');
+                        errorDiv.className = 'invalid-feedback';
+                        invoiceField.parentNode.appendChild(errorDiv);
+                    }
+                    errorDiv.textContent = 'Invoice is required when sales occurred.';
+                    errorDiv.style.display = 'block';
+                    invoiceField.classList.add('is-invalid');
+                    isValid = false;
+                } else if (invoiceField) {
+                    // Remove error if field is valid
+                    const errorDiv = invoiceField.parentNode.querySelector('.invalid-feedback');
+                    if (errorDiv) {
+                        errorDiv.style.display = 'none';
+                    }
+                    invoiceField.classList.remove('is-invalid');
+                }
+            }
+        });
+        
+        if (!isValid) {
+            event.preventDefault();
+            return false;
+        }
+        
+        return true;
+    }
+    
+    // Initialize conditional fields
+    handleConditionalFields();
+    
+    // Add form validation
+    const forms = document.querySelectorAll('form');
+    forms.forEach(function(form) {
+        form.addEventListener('submit', validateConditionalRequiredFields);
+    });
+});
+
+// CSS for visual feedback
+const style = document.createElement('style');
+style.textContent = `
+    .mb-3[data-conditional-field] {
+        transition: opacity 0.3s ease;
+    }
+    
+    .form-control:disabled,
+    .form-select:disabled {
+        background-color: #f8f9fa;
+        opacity: 0.6;
+    }
+    
+    .conditional-required {
+        border-color: #dc3545 !important;
+    }
+`;
+document.head.appendChild(style);
+</script>

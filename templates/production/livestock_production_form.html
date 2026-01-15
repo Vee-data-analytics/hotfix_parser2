@@ -1,0 +1,473 @@
+
+
+<div class="mb-4">
+    <h5><i class="fas fa-cow text-warning me-2"></i>🐄 Livestock Production Reporting</h5>
+    <p class="text-muted">Please provide details about your livestock production activities this month.</p>
+</div>
+
+<form method="post" enctype="multipart/form-data" id="livestockForm">
+    {% csrf_token %}
+    <input type="hidden" name="step" value="livestock_production">
+    <input type="hidden" name="production_data_id" value="{{ production_data_id }}">
+    
+    <!-- Initial Question -->
+    <div class="card mb-4 border-primary">
+        <div class="card-header bg-primary text-white">
+            <h6 class="mb-0"><i class="fas fa-question-circle me-2"></i>Activity Check</h6>
+        </div>
+        <div class="card-body">
+            <p class="mb-3"><strong>Did you have any livestock production activities this month?</strong></p>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="did_livestock_activity" 
+                       id="activity_yes" value="true" 
+                       {% if initial_states.did_livestock_activity %}checked{% endif %}
+                       onchange="toggleLivestockForm(true)">
+                <label class="form-check-label" for="activity_yes">Yes</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="did_livestock_activity" 
+                       id="activity_no" value="false"
+                       {% if initial_states.did_livestock_activity == False %}checked{% endif %}
+                       onchange="toggleLivestockForm(false)">
+                <label class="form-check-label" for="activity_no">No</label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Form Content (conditionally displayed) -->
+    <div id="livestockFormContent" style="display: none;">
+        
+        <!-- Association Information -->
+        <div class="card mb-4">
+            <div class="card-header" style="background-color: #2f6f7a; color: white;">
+                <h6 class="mb-0"><i class="fas fa-users me-2"></i>Association Information</h6>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ livestock_form.livestock_association.id_for_label }}" class="form-label fw-bold">
+                            Which livestock association are you part of? <span class="text-danger">*</span>
+                        </label>
+                        {{ livestock_form.livestock_association }}
+                        {% if livestock_form.livestock_association.errors %}
+                            <div class="invalid-feedback d-block">{{ livestock_form.livestock_association.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6 mb-3" id="otherAssociationField" style="display: none;">
+                        <label for="{{ livestock_form.livestock_association_other.id_for_label }}" class="form-label">
+                            Please specify association name
+                        </label>
+                        {{ livestock_form.livestock_association_other }}
+                        {% if livestock_form.livestock_association_other.errors %}
+                            <div class="invalid-feedback d-block">{{ livestock_form.livestock_association_other.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ livestock_form.meeting_frequency.id_for_label }}" class="form-label">
+                            How often do you attend association meetings?
+                        </label>
+                        {{ livestock_form.meeting_frequency }}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Did your association hold a meeting this month?</label>
+                        <div>
+                            {% for radio in livestock_form.association_meeting_held %}
+                                <div class="form-check form-check-inline">
+                                    {{ radio.tag }}
+                                    <label class="form-check-label" for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Auction Information -->
+        <div class="card mb-4">
+            <div class="card-header" style="background-color: #a2cc39; color: white;">
+                <h6 class="mb-0"><i class="fas fa-gavel me-2"></i>Auction Information</h6>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="{{ livestock_form.auctions_attended.id_for_label }}" class="form-label">
+                            1. How many livestock auctions attended this month?
+                        </label>
+                        {{ livestock_form.auctions_attended }}
+                    </div>
+                    <div class="col-md-8 mb-3">
+                        <label for="{{ livestock_form.auction_locations.id_for_label }}" class="form-label">
+                            2. Where were the auctions held? (Town/Market Name)
+                        </label>
+                        {{ livestock_form.auction_locations }}
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="{{ livestock_form.animals_to_auction.id_for_label }}" class="form-label">
+                            3. How many animals did you take to the auction?
+                        </label>
+                        {{ livestock_form.animals_to_auction }}
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">4. Were any animals sold at the auction?</label>
+                        <div>
+                            {% for radio in livestock_form.animals_sold_at_auction %}
+                                <div class="form-check form-check-inline">
+                                    {{ radio.tag }}
+                                    <label class="form-check-label" for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="{{ livestock_form.auction_receipt.id_for_label }}" class="form-label">
+                            5. Auction receipt/invoice (Photo or PDF)
+                        </label>
+                        {{ livestock_form.auction_receipt }}
+                        <small class="text-muted">Upload photo or PDF</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Monthly Sales Information -->
+        <div class="card mb-4">
+            <div class="card-header" style="background-color: #ef8070; color: white;">
+                <h6 class="mb-0"><i class="fas fa-money-bill-wave me-2"></i>Monthly Sales Information</h6>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="{{ livestock_form.cows_sold_this_month.id_for_label }}" class="form-label">
+                            6. How many cows did you sell this month?
+                        </label>
+                        {{ livestock_form.cows_sold_this_month }}
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="{{ livestock_form.average_selling_price.id_for_label }}" class="form-label">
+                            7. Average selling price per cow (Rands)?
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text">R</span>
+                            {{ livestock_form.average_selling_price }}
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="{{ livestock_form.cow_type_sold.id_for_label }}" class="form-label">
+                            8. What type of cow did you sell?
+                        </label>
+                        {{ livestock_form.cow_type_sold }}
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="{{ livestock_form.total_revenue_sales.id_for_label }}" class="form-label">
+                            9. Total revenue from these sales (Rands)?
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text">R</span>
+                            {{ livestock_form.total_revenue_sales }}
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="{{ livestock_form.sales_location.id_for_label }}" class="form-label">
+                            10. Where did you sell the animals?
+                        </label>
+                        {{ livestock_form.sales_location }}
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">11. Sales conducted individually or through association?</label>
+                        <div>
+                            {% for radio in livestock_form.sales_method %}
+                                <div class="form-check">
+                                    {{ radio.tag }}
+                                    <label class="form-check-label" for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ livestock_form.sale_invoices.id_for_label }}" class="form-label">
+                            12. Upload sale invoices or receipts
+                        </label>
+                        {{ livestock_form.sale_invoices }}
+                        <small class="text-muted">Photo or PDF</small>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ livestock_form.total_income_this_month.id_for_label }}" class="form-label fw-bold">
+                            13. Total income from livestock sales this month (Rands)?
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text">R</span>
+                            {{ livestock_form.total_income_this_month }}
+                        </div>
+                        {% if livestock_form.total_income_this_month.errors %}
+                            <div class="invalid-feedback d-block">{{ livestock_form.total_income_this_month.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Livestock Health & Mortality -->
+        <div class="card mb-4">
+            <div class="card-header bg-danger text-white">
+                <h6 class="mb-0"><i class="fas fa-heartbeat me-2"></i>Livestock Health & Mortality</h6>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">14. Any livestock mortality or loss this month?</label>
+                        <div>
+                            {% for radio in livestock_form.livestock_mortality %}
+                                <div class="form-check form-check-inline">
+                                    {{ radio.tag }}
+                                    <label class="form-check-label" for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="col-md-8 mb-3" id="mortalityReasonField">
+                        <label for="{{ livestock_form.mortality_reason.id_for_label }}" class="form-label">
+                            If yes, specify the reason
+                        </label>
+                        {{ livestock_form.mortality_reason }}
+                        {% if livestock_form.mortality_reason.errors %}
+                            <div class="invalid-feedback d-block">{{ livestock_form.mortality_reason.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">17. Did you do any vaccinations this month?</label>
+                        <div>
+                            {% for radio in livestock_form.vaccinations_done %}
+                                <div class="form-check form-check-inline">
+                                    {{ radio.tag }}
+                                    <label class="form-check-label" for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="col-md-8 mb-3" id="vaccinationDetailsField">
+                        <label for="{{ livestock_form.vaccination_details.id_for_label }}" class="form-label">
+                            If yes, provide details
+                        </label>
+                        {{ livestock_form.vaccination_details }}
+                        {% if livestock_form.vaccination_details.errors %}
+                            <div class="invalid-feedback d-block">{{ livestock_form.vaccination_details.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- New Animals & Newborns -->
+        <div class="card mb-4">
+            <div class="card-header bg-success text-white">
+                <h6 class="mb-0"><i class="fas fa-plus-circle me-2"></i>New Animals & Newborns</h6>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">18. Were there any new animals bought?</label>
+                        <div>
+                            {% for radio in livestock_form.new_animals_bought %}
+                                <div class="form-check form-check-inline">
+                                    {{ radio.tag }}
+                                    <label class="form-check-label" for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="col-md-8 mb-3" id="newAnimalsDetailsField">
+                        <label for="{{ livestock_form.new_animals_details.id_for_label }}" class="form-label">
+                            If yes, specify breed, age, gender and price
+                        </label>
+                        {{ livestock_form.new_animals_details }}
+                        {% if livestock_form.new_animals_details.errors %}
+                            <div class="invalid-feedback d-block">{{ livestock_form.new_animals_details.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">19. Were there any newborn animals?</label>
+                        <div>
+                            {% for radio in livestock_form.newborn_animals %}
+                                <div class="form-check form-check-inline">
+                                    {{ radio.tag }}
+                                    <label class="form-check-label" for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3" id="newbornCountField">
+                        <label for="{{ livestock_form.newborn_count.id_for_label }}" class="form-label">
+                            If yes, how many?
+                        </label>
+                        {{ livestock_form.newborn_count }}
+                        {% if livestock_form.newborn_count.errors %}
+                            <div class="invalid-feedback d-block">{{ livestock_form.newborn_count.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Meat Sales -->
+        <div class="card mb-4">
+            <div class="card-header" style="background-color: #8B4513; color: white;">
+                <h6 class="mb-0"><i class="fas fa-drumstick-bite me-2"></i>Meat Sales</h6>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">20. Were there any meat sales done this month?</label>
+                        <div>
+                            {% for radio in livestock_form.meat_sales_done %}
+                                <div class="form-check form-check-inline">
+                                    {{ radio.tag }}
+                                    <label class="form-check-label" for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3" id="meatSalesRevenueField">
+                        <label for="{{ livestock_form.meat_sales_revenue.id_for_label }}" class="form-label">
+                            21. Total revenue from meat sales (Rands)?
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text">R</span>
+                            {{ livestock_form.meat_sales_revenue }}
+                        </div>
+                        {% if livestock_form.meat_sales_revenue.errors %}
+                            <div class="invalid-feedback d-block">{{ livestock_form.meat_sales_revenue.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Form Errors Display -->
+    {% if livestock_form.non_field_errors %}
+    <div class="alert alert-danger">
+        {% for error in livestock_form.non_field_errors %}
+            <p class="mb-0">{{ error }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="d-grid">
+        <button type="submit" class="btn btn-success btn-lg" id="submitBtn">
+            <span id="buttonContent">
+                <i class="fas fa-arrow-right me-2"></i>Continue
+            </span>
+            <span id="spinnerContent" class="d-none">
+                <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                Saving...
+            </span>
+        </button>
+    </div>
+</form>
+
+<script>
+function toggleLivestockForm(show) {
+    const formContent = document.getElementById('livestockFormContent');
+    if (show) {
+        formContent.style.display = 'block';
+    } else {
+        formContent.style.display = 'none';
+    }
+}
+
+function toggleOtherAssociation() {
+    const associationSelect = document.getElementById('id_livestock_association');
+    const otherField = document.getElementById('otherAssociationField');
+    if (associationSelect && otherField) {
+        if (associationSelect.value === 'other') {
+            otherField.style.display = 'block';
+        } else {
+            otherField.style.display = 'none';
+        }
+    }
+}
+
+function toggleConditionalField(radioName, fieldId) {
+    const radios = document.querySelectorAll(`input[name="${radioName}"]`);
+    const field = document.getElementById(fieldId);
+    if (!field) return;
+    
+    radios.forEach(radio => {
+        radio.addEventListener('change', function() {
+            if (this.value === 'True' || this.value === 'true') {
+                field.style.display = 'block';
+            } else {
+                field.style.display = 'none';
+            }
+        });
+    });
+    
+    // Initial state
+    const checkedRadio = document.querySelector(`input[name="${radioName}"]:checked`);
+    if (checkedRadio) {
+        field.style.display = (checkedRadio.value === 'True' || checkedRadio.value === 'true') ? 'block' : 'none';
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Check initial state for activity question
+    const activityYes = document.getElementById('activity_yes');
+    const activityNo = document.getElementById('activity_no');
+    
+    if (activityYes && activityYes.checked) {
+        toggleLivestockForm(true);
+    } else if (activityNo && activityNo.checked) {
+        toggleLivestockForm(false);
+    }
+    
+    // Association other field toggle
+    const associationSelect = document.getElementById('id_livestock_association');
+    if (associationSelect) {
+        associationSelect.addEventListener('change', toggleOtherAssociation);
+        toggleOtherAssociation(); // Initial check
+    }
+    
+    // Conditional field toggles
+    toggleConditionalField('livestock_mortality', 'mortalityReasonField');
+    toggleConditionalField('vaccinations_done', 'vaccinationDetailsField');
+    toggleConditionalField('new_animals_bought', 'newAnimalsDetailsField');
+    toggleConditionalField('newborn_animals', 'newbornCountField');
+    toggleConditionalField('meat_sales_done', 'meatSalesRevenueField');
+    
+    // Form submission loading state
+    const form = document.getElementById('livestockForm');
+    if (form) {
+        form.addEventListener('submit', function() {
+            const submitBtn = document.getElementById('submitBtn');
+            const buttonContent = document.getElementById('buttonContent');
+            const spinnerContent = document.getElementById('spinnerContent');
+            
+            if (submitBtn && buttonContent && spinnerContent) {
+                submitBtn.disabled = true;
+                buttonContent.classList.add('d-none');
+                spinnerContent.classList.remove('d-none');
+            }
+        });
+    }
+});
+</script>

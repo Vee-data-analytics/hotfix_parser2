@@ -1,0 +1,340 @@
+{% extends "base_admin.html" %}
+{% load static %}
+
+{% block title %}Superuser Dashboard{% endblock %}
+{% block page_title %}System Overview{% endblock %}
+
+{% block extra_css %}
+<style>
+    .metric-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 10px;
+        padding: 25px;
+        margin-bottom: 20px;
+        transition: transform 0.2s;
+    }
+    
+    .metric-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .metric-card.success {
+        background: linear-gradient(135deg, #a2cc39 0%, #7cb342 100%);
+    }
+    
+    .metric-card.info {
+        background: linear-gradient(135deg, #2f6f7a 0%, #1e4d57 100%);
+    }
+    
+    .metric-card.warning {
+        background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+    }
+    
+    .metric-value {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin: 10px 0;
+    }
+    
+    .metric-label {
+        font-size: 0.9rem;
+        opacity: 0.9;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    .metric-icon {
+        font-size: 2rem;
+        opacity: 0.7;
+    }
+    
+    .activity-item {
+        padding: 15px;
+        border-bottom: 1px solid #e0e0e0;
+        transition: background-color 0.2s;
+    }
+    
+    .activity-item:hover {
+        background-color: #f8f9fa;
+    }
+    
+    .activity-item:last-child {
+        border-bottom: none;
+    }
+    
+    .business-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+    
+    .chart-card {
+        background: white;
+        border-radius: 10px;
+        padding: 25px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- KPI Metrics -->
+    <div class="col-md-3 col-sm-6">
+        <div class="metric-card info">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="metric-label">Total Businesses</div>
+                    <div class="metric-value">{{ total_businesses }}</div>
+                    <small>{{ active_businesses }} Active</small>
+                </div>
+                <div class="metric-icon">
+                    <i class="bi bi-building"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 col-sm-6">
+        <div class="metric-card success">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="metric-label">Total Reports</div>
+                    <div class="metric-value">{{ total_reports }}</div>
+                    <small>All Time</small>
+                </div>
+                <div class="metric-icon">
+                    <i class="bi bi-file-earmark-text"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 col-sm-6">
+        <div class="metric-card warning">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="metric-label">This Month</div>
+                    <div class="metric-value">{{ reports_this_month }}</div>
+                    <small>Reports Submitted</small>
+                </div>
+                <div class="metric-icon">
+                    <i class="bi bi-calendar-check"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 col-sm-6">
+        <div class="metric-card" style="background: linear-gradient(135deg, #ef8070 0%, #d66059 100%);">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="metric-label">Avg per Business</div>
+                    <div class="metric-value">
+                        {% if active_businesses > 0 %}
+                            {{ total_reports|floatformat:0|add:active_businesses|floatformat:0 }}
+                        {% else %}
+                            0
+                        {% endif %}
+                    </div>
+                    <small>Reports</small>
+                </div>
+                <div class="metric-icon">
+                    <i class="bi bi-graph-up"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="dashboard-card">
+            <h5 class="mb-3"><i class="bi bi-lightning-fill text-warning me-2"></i>Quick Actions</h5>
+            <div class="row">
+                <div class="col-md-3">
+                    <a href="{% url 'GBVC_database:business_management' %}" class="quick-action">
+                        <i class="bi bi-building"></i> Manage Businesses
+                    </a>
+                </div>
+                <div class="col-md-3">
+                    <a href="{% url 'GBVC_database:production_management' %}" class="quick-action">
+                        <i class="bi bi-file-earmark-text"></i> View All Reports
+                    </a>
+                </div>
+                <div class="col-md-3">
+                    <a href="{% url 'GBVC_database:system_analytics' %}" class="quick-action">
+                        <i class="bi bi-graph-up-arrow"></i> System Analytics
+                    </a>
+                </div>
+                <div class="col-md-3">
+                    <a href="{% url 'GBVC_database:export_all_data' %}" class="quick-action">
+                        <i class="bi bi-download"></i> Export All Data
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <!-- Recent Activity -->
+    <div class="col-md-8">
+        <div class="dashboard-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0"><i class="bi bi-clock-history me-2"></i>Recent Activity</h5>
+                <a href="{% url 'GBVC_database:production_management' %}" class="btn btn-sm btn-outline-primary">
+                    View All
+                </a>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Business</th>
+                            <th>Activities</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for report in recent_reports %}
+                        <tr>
+                            <td>{{ report.activity_date|date:"M d, Y" }}</td>
+                            <td>
+                                <strong>{{ report.business.name }}</strong><br>
+                                <small class="text-muted">{{ report.business.get_province_display }}</small>
+                            </td>
+                            <td>
+                                {% for activity in report.activities|slice:":3" %}
+                                    <span class="badge bg-secondary me-1">{{ activity }}</span>
+                                {% endfor %}
+                            </td>
+                            <td>
+                                <a href="{% url 'GBVC_database:production_detail_admin' report.pk %}" 
+                                   class="btn btn-sm btn-outline-info">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="text-center text-muted py-4">
+                                No recent activity
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Top Businesses -->
+    <div class="col-md-4">
+        <div class="dashboard-card">
+            <h5 class="mb-3"><i class="bi bi-trophy-fill text-warning me-2"></i>Top Businesses</h5>
+            
+            {% for business in top_businesses|slice:":5" %}
+            <div class="activity-item">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>{{ business.name }}</strong><br>
+                        <small class="text-muted">{{ business.get_province_display }}</small>
+                    </div>
+                    <div class="text-end">
+                        <div class="badge bg-primary">{{ business.report_count }} reports</div>
+                        {% if business.last_report %}
+                        <br><small class="text-muted">Last: {{ business.last_report|date:"M d" }}</small>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-muted text-center py-4">No data available</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Province Distribution -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="chart-card">
+            <h5 class="mb-3"><i class="bi bi-geo-alt-fill me-2"></i>Business Distribution by Province</h5>
+            <canvas id="provinceChart" height="80"></canvas>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Province Distribution Chart
+    const provinceData = {
+        labels: [
+            {% for stat in province_stats %}
+            "{{ stat.province }}",
+            {% endfor %}
+        ],
+        datasets: [{
+            label: 'Businesses',
+            data: [
+                {% for stat in province_stats %}
+                {{ stat.count }},
+                {% endfor %}
+            ],
+            backgroundColor: [
+                'rgba(47, 111, 122, 0.8)',
+                'rgba(162, 204, 57, 0.8)',
+                'rgba(239, 128, 112, 0.8)',
+                'rgba(102, 126, 234, 0.8)',
+                'rgba(118, 75, 162, 0.8)',
+            ],
+            borderColor: [
+                'rgba(47, 111, 122, 1)',
+                'rgba(162, 204, 57, 1)',
+                'rgba(239, 128, 112, 1)',
+                'rgba(102, 126, 234, 1)',
+                'rgba(118, 75, 162, 1)',
+            ],
+            borderWidth: 2
+        }]
+    };
+    
+    const provinceChart = new Chart(
+        document.getElementById('provinceChart'),
+        {
+            type: 'bar',
+            data: provinceData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    title: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1
+                        }
+                    }
+                }
+            }
+        }
+    );
+</script>
+{% endblock %}

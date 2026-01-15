@@ -1,0 +1,997 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow">
+                <div class="card-header text-white" style="background-color: #A2CC39;">
+                    <h3 class="mb-0">🌱 Avo Vision GBVC Production Report</h3>
+                </div>
+                <div class="card-body">
+
+                    {% if business %}
+                    <div class="alert alert-info mb-4">
+                        <h5 class="alert-heading">📊 Business Information</h5>
+                        <p class="mb-1"><strong>Name:</strong> {{ business.name }}</p>
+                        <p class="mb-1"><strong>Province:</strong> {{ business.get_province_display }}</p>
+                        <p class="mb-0"><strong>Email:</strong> {{ business.email }}</p>
+                    </div>
+                    {% endif %}
+
+                    <!-- Progress Indicator -->
+                    {% if step != 'initial' %}
+                    <div class="progress mb-4" style="height: 8px;">
+                        <div class="progress-bar" role="progressbar" 
+                             style="width: {% if step == 'final_comments' %}100{% else %}70{% endif %}%; background-color: #A2CC39;" 
+                             aria-valuenow="{% if step == 'final_comments' %}100{% else %}70{% endif %}" 
+                             aria-valuemin="0" aria-valuemax="100">
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <form method="post" enctype="multipart/form-data" novalidate>
+                        {% csrf_token %}
+                        
+                        <!-- Hidden field to track form step -->
+                        <input type="hidden" name="step" value="{{ step }}">
+                        
+                        {% if production_data_id %}
+                        <input type="hidden" name="production_data_id" value="{{ production_data_id }}">
+                        {% endif %}
+                        
+                        <!-- INITIAL FORM (Basic Information) -->
+                        {% if step == 'initial' %}
+                            <div class="text-center mb-4">
+                                <h4 class="text-success">🚀 Let's Start Your Green Business Report</h4>
+                                <p class="text-muted">Please fill in the basic information to begin your production report.</p>
+                            </div>
+
+                            <!-- Activities selection -->
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label class="form-label fw-bold">🔄 Select Activities Performed</label>
+                                    <small class="text-muted d-block mb-3">Choose all activities you performed during this reporting period.</small>
+                                    <div class="row">
+                                        {% for activity_id, activity_name in activities %}
+                                            <div class="col-md-6 mb-2">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" 
+                                                           name="{{ form.activities.name }}" 
+                                                           value="{{ activity_id }}" 
+                                                           id="activity_{{ activity_id }}"
+                                                           {% if activity_id in form.activities.value %}checked{% endif %}>
+                                                    <label class="form-check-label" for="activity_{{ activity_id }}">
+                                                        {{ activity_name }}
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        {% endfor %}
+                                    </div>
+                                    {% if form.activities.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ form.activities.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- Date field -->
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.date.id_for_label }}" class="form-label fw-bold">📅 Report Date</label>
+                                    <input type="date" name="{{ form.date.name }}" 
+                                           id="{{ form.date.id_for_label }}" 
+                                           class="form-control {% if form.date.errors %}is-invalid{% endif %}" 
+                                           value="{{ form.date.value|default:'' }}" required>
+                                    {% if form.date.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form.date.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- Photo upload -->
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.photo.id_for_label }}" class="form-label fw-bold">📸 Upload Photo</label>
+                                    <small class="text-muted d-block mb-2">Optional: Add a photo related to your activities</small>
+                                    <input type="file" name="{{ form.photo.name }}" 
+                                           id="{{ form.photo.id_for_label }}" 
+                                           class="form-control {% if form.photo.errors %}is-invalid{% endif %}" 
+                                           accept="image/*">
+                                    {% if form.photo.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form.photo.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- Impact Story field (stored for later) -->
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="impact_story" class="form-label fw-bold">💡 Impact Story</label>
+                                    <small class="text-muted d-block mb-2">Optional: Share how your green business activities made a positive impact</small>
+                                    <textarea name="impact_story" id="impact_story" 
+                                              class="form-control" rows="3" 
+                                              placeholder="Tell us about the positive impact of your green business activities...">{{ form.impact_story.value|default:'' }}</textarea>
+                                </div>
+                            </div>
+                            
+                            <!-- Other Comments field (stored for later) -->
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="other_comments" class="form-label fw-bold">💬 Additional Comments</label>
+                                    <small class="text-muted d-block mb-2">Optional: Any other comments or observations</small>
+                                    <textarea name="other_comments" id="other_comments" 
+                                              class="form-control" rows="3" 
+                                              placeholder="Share any additional thoughts or comments...">{{ form.other_comments.value|default:'' }}</textarea>
+                                </div>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-success btn-lg">
+                                    <i class="fas fa-arrow-right me-2"></i>Continue to Activity Details
+                                </button>
+                            </div>
+
+                        <!-- BUSH CLEARING FORM -->
+                        {% elif step == 'bush_clearing' %}
+                            <div class="text-center mb-4">
+                                <h4 class="text-success">🌿 Bush Clearing Activity</h4>
+                                <p class="text-muted">Please provide details about your bush clearing activities.</p>
+                            </div>
+                            
+                            {% if form %}
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.area_cleared.id_for_label }}" class="form-label fw-bold">📏 Area Cleared (hectares)</label>
+                                    <input type="number" name="{{ form.area_cleared.name }}" 
+                                           id="{{ form.area_cleared.id_for_label }}" 
+                                           class="form-control {% if form.area_cleared.errors %}is-invalid{% endif %}" 
+                                           step="0.01" required placeholder="0.00"
+                                           value="{{ form.area_cleared.value|default:'' }}">
+                                    {% if form.area_cleared.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form.area_cleared.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.bush_density.id_for_label }}" class="form-label fw-bold">🌱 Bush Density</label>
+                                    <select name="{{ form.bush_density.name }}" 
+                                            id="{{ form.bush_density.id_for_label }}" 
+                                            class="form-select {% if form.bush_density.errors %}is-invalid{% endif %}" required>
+                                        <option value="">Select Density Level</option>
+                                        <option value="low" {% if form.bush_density.value == 'low' %}selected{% endif %}>Low Density</option>
+                                        <option value="medium" {% if form.bush_density.value == 'medium' %}selected{% endif %}>Medium Density</option>
+                                        <option value="high" {% if form.bush_density.value == 'high' %}selected{% endif %}>High Density</option>
+                                    </select>
+                                    {% if form.bush_density.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form.bush_density.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.method_used.id_for_label }}" class="form-label fw-bold">⚙️ Clearing Method</label>
+                                    <select name="{{ form.method_used.name }}" 
+                                            id="{{ form.method_used.id_for_label }}" 
+                                            class="form-select {% if form.method_used.errors %}is-invalid{% endif %}" required>
+                                        <option value="">Select Method</option>
+                                        <option value="manual" {% if form.method_used.value == 'manual' %}selected{% endif %}>Manual (Hand tools)</option>
+                                        <option value="mechanical" {% if form.method_used.value == 'mechanical' %}selected{% endif %}>Mechanical (Machinery)</option>
+                                        <option value="combined" {% if form.method_used.value == 'combined' %}selected{% endif %}>Combined Approach</option>
+                                    </select>
+                                    {% if form.method_used.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form.method_used.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.labor_days.id_for_label }}" class="form-label fw-bold">👥 Labor Days</label>
+                                    <input type="number" name="{{ form.labor_days.name }}" 
+                                           id="{{ form.labor_days.id_for_label }}" 
+                                           class="form-control {% if form.labor_days.errors %}is-invalid{% endif %}" 
+                                           required placeholder="0"
+                                           value="{{ form.labor_days.value|default:'' }}">
+                                    {% if form.labor_days.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form.labor_days.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endif %}
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-success btn-lg">
+                                    <i class="fas fa-arrow-right me-2"></i>Continue
+                                </button>
+                            </div>
+
+                        <!-- CHARCOAL PRODUCTION FORM -->
+                        {% elif step == 'charcoal_production' %}
+                            <div class="text-center mb-4">
+                                <h4 class="text-success">🔥 Charcoal Production Activity</h4>
+                                <p class="text-muted">Please provide details about your charcoal production process.</p>
+                            </div>
+                            
+                            {% if form %}
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.earth_burning_method.id_for_label }}" class="form-label fw-bold">🏺 Earth Burning Method</label>
+                                    <select name="{{ form.earth_burning_method.name }}" 
+                                            id="{{ form.earth_burning_method.id_for_label }}" 
+                                            class="form-select {% if form.earth_burning_method.errors %}is-invalid{% endif %}" required>
+                                        <option value="">Select Method</option>
+                                        <option value="traditional" {% if form.earth_burning_method.value == 'traditional' %}selected{% endif %}>Traditional Kiln</option>
+                                        <option value="improved" {% if form.earth_burning_method.value == 'improved' %}selected{% endif %}>Improved Kiln</option>
+                                        <option value="retort" {% if form.earth_burning_method.value == 'retort' %}selected{% endif %}>Retort Kiln</option>
+                                    </select>
+                                    {% if form.earth_burning_method.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form.earth_burning_method.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.wood_quantity.id_for_label }}" class="form-label fw-bold">🪵 Wood Quantity (kg)</label>
+                                    <input type="number" name="{{ form.wood_quantity.name }}" 
+                                           id="{{ form.wood_quantity.id_for_label }}" 
+                                           class="form-control {% if form.wood_quantity.errors %}is-invalid{% endif %}" 
+                                           required placeholder="0"
+                                           value="{{ form.wood_quantity.value|default:'' }}">
+                                    {% if form.wood_quantity.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form.wood_quantity.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.charcoal_produced.id_for_label }}" class="form-label fw-bold">⚫ Charcoal Produced (kg)</label>
+                                    <input type="number" name="{{ form.charcoal_produced.name }}" 
+                                           id="{{ form.charcoal_produced.id_for_label }}" 
+                                           class="form-control {% if form.charcoal_produced.errors %}is-invalid{% endif %}" 
+                                           required placeholder="0"
+                                           value="{{ form.charcoal_produced.value|default:'' }}">
+                                    {% if form.charcoal_produced.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form.charcoal_produced.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.labor_days.id_for_label }}" class="form-label fw-bold">👥 Labor Days</label>
+                                    <input type="number" name="{{ form.labor_days.name }}" 
+                                           id="{{ form.labor_days.id_for_label }}" 
+                                           class="form-control {% if form.labor_days.errors %}is-invalid{% endif %}" 
+                                           required placeholder="0"
+                                           value="{{ form.labor_days.value|default:'' }}">
+                                    {% if form.labor_days.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form.labor_days.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- Safety equipment field -->
+                            {% if form.safety_equipment %}
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label class="form-label fw-bold">🦺 Safety Equipment Used</label>
+                                    <small class="text-muted d-block mb-3">Select all safety equipment that was used during production.</small>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-2">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" 
+                                                       name="{{ form.safety_equipment.name }}" 
+                                                       value="gloves" id="safety_gloves"
+                                                       {% if 'gloves' in form.safety_equipment.value %}checked{% endif %}>
+                                                <label class="form-check-label" for="safety_gloves">🧤 Gloves</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-2">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" 
+                                                       name="{{ form.safety_equipment.name }}" 
+                                                       value="mask" id="safety_mask"
+                                                       {% if 'mask' in form.safety_equipment.value %}checked{% endif %}>
+                                                <label class="form-check-label" for="safety_mask">😷 Mask</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-2">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" 
+                                                       name="{{ form.safety_equipment.name }}" 
+                                                       value="goggles" id="safety_goggles"
+                                                       {% if 'goggles' in form.safety_equipment.value %}checked{% endif %}>
+                                                <label class="form-check-label" for="safety_goggles">🥽 Goggles</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-2">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" 
+                                                       name="{{ form.safety_equipment.name }}" 
+                                                       value="boots" id="safety_boots"
+                                                       {% if 'boots' in form.safety_equipment.value %}checked{% endif %}>
+                                                <label class="form-check-label" for="safety_boots">🥾 Safety Boots</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {% if form.safety_equipment.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ form.safety_equipment.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endif %}
+                            {% endif %}
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-success btn-lg">
+                                    <i class="fas fa-arrow-right me-2"></i>Continue
+                                </button>
+                            </div>
+
+                        <!-- BRIQUETTE PRODUCTION FORM -->
+                        {% elif step == 'briquette_production' %}
+                            <div class="text-center mb-4">
+                                <h4 class="text-success">🧱 Briquette Production Activity</h4>
+                                <p class="text-muted">Please provide details about your briquette production process.</p>
+                            </div>
+                            
+                            {% if form %}
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.raw_material_quantity.id_for_label }}" class="form-label fw-bold">📦 Raw Material Quantity (kg)</label>
+                                    <input type="number" name="{{ form.raw_material_quantity.name }}" 
+                                           id="{{ form.raw_material_quantity.id_for_label }}" 
+                                           class="form-control {% if form.raw_material_quantity.errors %}is-invalid{% endif %}" 
+                                           required placeholder="0"
+                                           value="{{ form.raw_material_quantity.value|default:'' }}">
+                                    {% if form.raw_material_quantity.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form.raw_material_quantity.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.briquettes_produced.id_for_label }}" class="form-label fw-bold">🧱 Briquettes Produced (kg)</label>
+                                    <input type="number" name="{{ form.briquettes_produced.name }}" 
+                                           id="{{ form.briquettes_produced.id_for_label }}" 
+                                           class="form-control {% if form.briquettes_produced.errors %}is-invalid{% endif %}" 
+                                           required placeholder="0"
+                                           value="{{ form.briquettes_produced.value|default:'' }}">
+                                    {% if form.briquettes_produced.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form.briquettes_produced.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.labor_days.id_for_label }}" class="form-label fw-bold">👥 Labor Days</label>
+                                    <input type="number" name="{{ form.labor_days.name }}" 
+                                           id="{{ form.labor_days.id_for_label }}" 
+                                           class="form-control {% if form.labor_days.errors %}is-invalid{% endif %}" 
+                                           required placeholder="0"
+                                           value="{{ form.labor_days.value|default:'' }}">
+                                    {% if form.labor_days.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form.labor_days.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endif %}
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-success btn-lg">
+                                    <i class="fas fa-arrow-right me-2"></i>Continue
+                                </button>
+                            </div>
+
+                        <!-- BIOCHAR PRODUCTION FORM -->
+                        {% elif step == 'biochar_production' %}
+                            <div class="text-center mb-4">
+                                <h4 class="text-success">🌿 Biochar Production Activity</h4>
+                                <p class="text-muted">Please provide details about your biochar production process.</p>
+                            </div>
+                            
+                            {% if form %}
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.raw_material_quantity.id_for_label }}" class="form-label fw-bold">📦 Raw Material Quantity (kg)</label>
+                                    <input type="number" name="{{ form.raw_material_quantity.name }}" 
+                                           id="{{ form.raw_material_quantity.id_for_label }}" 
+                                           class="form-control {% if form.raw_material_quantity.errors %}is-invalid{% endif %}" 
+                                           required placeholder="0"
+                                           value="{{ form.raw_material_quantity.value|default:'' }}">
+                                    {% if form.raw_material_quantity.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form.raw_material_quantity.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.biochar_produced.id_for_label }}" class="form-label fw-bold">🌿 Biochar Produced (kg)</label>
+                                    <input type="number" name="{{ form.biochar_produced.name }}" 
+                                           id="{{ form.biochar_produced.id_for_label }}" 
+                                           class="form-control {% if form.biochar_produced.errors %}is-invalid{% endif %}" 
+                                           required placeholder="0"
+                                           value="{{ form.biochar_produced.value|default:'' }}">
+                                    {% if form.biochar_produced.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form.biochar_produced.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.labor_days.id_for_label }}" class="form-label fw-bold">👥 Labor Days</label>
+                                    <input type="number" name="{{ form.labor_days.name }}" 
+                                           id="{{ form.labor_days.id_for_label }}" 
+                                           class="form-control {% if form.labor_days.errors %}is-invalid{% endif %}" 
+                                           required placeholder="0"
+                                           value="{{ form.labor_days.value|default:'' }}">
+                                    {% if form.labor_days.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form.labor_days.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endif %}
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-success btn-lg">
+                                    <i class="fas fa-arrow-right me-2"></i>Continue
+                                </button>
+                            </div>
+
+                        <!-- ANIMAL FEED PRODUCTION FORM -->
+                        {% elif step == 'animal_feed_production' %}
+                            <div class="text-center mb-4">
+                                <h4 class="text-success">🐄 Animal Feed Production Activity</h4>
+                                <p class="text-muted">Please provide details about your animal feed production process.</p>
+                            </div>
+                            
+                            {% if form %}
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.raw_material_quantity.id_for_label }}" class="form-label fw-bold">📦 Raw Material Quantity (kg)</label>
+                                    <input type="number" name="{{ form.raw_material_quantity.name }}" 
+                                           id="{{ form.raw_material_quantity.id_for_label }}" 
+                                           class="form-control {% if form.raw_material_quantity.errors %}is-invalid{% endif %}" 
+                                           required placeholder="0"
+                                           value="{{ form.raw_material_quantity.value|default:'' }}">
+                                    {% if form.raw_material_quantity.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form.raw_material_quantity.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.animal_feed_produced.id_for_label }}" class="form-label fw-bold">🌾 Animal Feed Produced (kg)</label>
+                                    <input type="number" name="{{ form.animal_feed_produced.name }}" 
+                                           id="{{ form.animal_feed_produced.id_for_label }}" 
+                                           class="form-control {% if form.animal_feed_produced.errors %}is-invalid{% endif %}" 
+                                           required placeholder="0"
+                                           value="{{ form.animal_feed_produced.value|default:'' }}">
+                                    {% if form.animal_feed_produced.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form.animal_feed_produced.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.labor_days.id_for_label }}" class="form-label fw-bold">👥 Labor Days</label>
+                                    <input type="number" name="{{ form.labor_days.name }}" 
+                                           id="{{ form.labor_days.id_for_label }}" 
+                                           class="form-control {% if form.labor_days.errors %}is-invalid{% endif %}" 
+                                           required placeholder="0"
+                                           value="{{ form.labor_days.value|default:'' }}">
+                                    {% if form.labor_days.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form.labor_days.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endif %}
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-success btn-lg">
+                                    <i class="fas fa-arrow-right me-2"></i>Continue
+                                </button>
+                            </div>
+
+                        <!-- POTATO PRODUCTION FORM -->
+                        {% elif step == 'potato_production' %}
+                            <div class="text-center mb-4">
+                                <h4 class="text-success">🥔 Potato Production Activity</h4>
+                                <p class="text-muted">Please provide details about your potato farming activities.</p>
+                            </div>
+                            
+                            {% if form %}
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.area_planted.id_for_label }}" class="form-label fw-bold">📏 Area Planted (hectares)</label>
+                                    <input type="number" name="{{ form.area_planted.name }}" 
+                                           id="{{ form.area_planted.id_for_label }}" 
+                                           class="form-control {% if form.area_planted.errors %}is-invalid{% endif %}"
+                                           step="0.01" required placeholder="0.00"
+                                           value="{{ form.area_planted.value|default:'' }}">
+                                    {% if form.area_planted.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form.area_planted.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.potatoes_harvested.id_for_label }}" class="form-label fw-bold">🥔 Potatoes Harvested (kg)</label>
+                                    <input type="number" name="{{ form.potatoes_harvested.name }}" 
+                                           id="{{ form.potatoes_harvested.id_for_label }}" 
+                                           class="form-control {% if form.potatoes_harvested.errors %}is-invalid{% endif %}" 
+                                           required placeholder="0"
+                                           value="{{ form.potatoes_harvested.value|default:'' }}">
+                                    {% if form.potatoes_harvested.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form.potatoes_harvested.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.labor_days.id_for_label }}" class="form-label fw-bold">👥 Labor Days</label>
+                                    <input type="number" name="{{ form.labor_days.name }}" 
+                                           id="{{ form.labor_days.id_for_label }}" 
+                                           class="form-control {% if form.labor_days.errors %}is-invalid{% endif %}" 
+                                           required placeholder="0"
+                                           value="{{ form.labor_days.value|default:'' }}">
+                                    {% if form.labor_days.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form.labor_days.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endif %}
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-success btn-lg">
+                                    <i class="fas fa-arrow-right me-2"></i>Continue
+                                </button>
+                            </div>
+
+                        <!-- FIREWOOD PRODUCTION FORM -->
+                        {% elif step == 'firewood_production' %}
+                            <div class="text-center mb-4">
+                                <h4 class="text-success">🪵 Firewood Production Activity</h4>
+                                <p class="text-muted">Please provide details about your firewood production activities.</p>
+                            </div>
+                            
+                            {% if form %}
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.wood_quantity.id_for_label }}" class="form-label fw-bold">🪵 Wood Quantity Collected (kg)</label>
+                                    <input type="number" name="{{ form.wood_quantity.name }}" 
+                                           id="{{ form.wood_quantity.id_for_label }}" 
+                                           class="form-control {% if form.wood_quantity.errors %}is-invalid{% endif %}" 
+                                           required placeholder="0"
+                                           value="{{ form.wood_quantity.value|default:'' }}">
+                                    {% if form.wood_quantity.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form.wood_quantity.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.bundles_created.id_for_label }}" class="form-label fw-bold">📦 Bundles Created</label>
+                                    <input type="number" name="{{ form.bundles_created.name }}" 
+                                           id="{{ form.bundles_created.id_for_label }}" 
+                                           class="form-control {% if form.bundles_created.errors %}is-invalid{% endif %}" 
+                                           required placeholder="0"
+                                           value="{{ form.bundles_created.value|default:'' }}">
+                                    {% if form.bundles_created.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form.bundles_created.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="{{ form.labor_days.id_for_label }}" class="form-label fw-bold">👥 Labor Days</label>
+                                    <input type="number" name="{{ form.labor_days.name }}" 
+                                           id="{{ form.labor_days.id_for_label }}" 
+                                           class="form-control {% if form.labor_days.errors %}is-invalid{% endif %}" 
+                                           required placeholder="0"
+                                           value="{{ form.labor_days.value|default:'' }}">
+                                    {% if form.labor_days.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ form.labor_days.errors }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endif %}
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-success btn-lg">
+                                    <i class="fas fa-arrow-right me-2"></i>Continue
+                                </button>
+                            </div>
+
+                        <!-- FINAL COMMENTS FORM -->
+                        {% elif step == 'final_comments' %}
+                            <div class="text-center mb-4">
+                                <h4 class="text-success">💬 Final Comments & Review</h4>
+                                <p class="text-muted">Please review and add any final comments to complete your report.</p>
+                            </div>
+
+                            <div class="alert alert-success mb-4">
+                                <h6 class="alert-heading">✅ Great Progress!</h6>
+                                <p class="mb-0">You've completed all the activity-specific forms. Now add your final comments to complete the submission.</p>
+                            </div>
+
+                            <!-- Impact Story field -->
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="impact_story" class="form-label fw-bold">💡 Impact Story</label>
+                                    <small class="text-muted d-block mb-2">Optional: Share how your green business activities made a positive impact</small>
+                                    <textarea name="impact_story" id="impact_story" 
+                                              class="form-control" rows="4" 
+                                              placeholder="Tell us about the positive impact of your green business activities...">{{ impact_story|default:'' }}</textarea>
+                                </div>
+                            </div>
+                            
+                            <!-- Other Comments field -->
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="other_comments" class="form-label fw-bold">💬 Additional Comments</label>
+                                    <small class="text-muted d-block mb-2">Optional: Any other comments or observations</small>
+                                    <textarea name="other_comments" id="other_comments" 
+                                              class="form-control" rows="4" 
+                                              placeholder="Share any additional thoughts or comments...">{{ other_comments|default:'' }}</textarea>
+                                </div>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-success btn-lg">
+                                    <i class="fas fa-check me-2"></i>Submit Complete Report
+                                </button>
+                            </div>
+
+                        {% else %}
+                            <!-- Fallback for unknown steps -->
+                            <div class="text-center">
+                                <div class="alert alert-warning">
+                                    <h5 class="alert-heading">⚠️ Unknown Step</h5>
+                                    <p class="mb-0">There seems to be an issue with the form flow. Please start over.</p>
+                                </div>
+                                <a href="{% url 'GBVC_database:production_data_form' %}" class="btn btn-primary">
+                                    <i class="fas fa-refresh me-2"></i>Start Over
+                                </a>
+                            </div>
+                        {% endif %}
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Loading Overlay -->
+<div id="loadingOverlay" class="position-fixed top-0 start-0 w-100 h-100 d-none" 
+     style="background-color: rgba(0,0,0,0.5); z-index: 9999;">
+    <div class="d-flex align-items-center justify-content-center h-100">
+        <div class="text-center text-white">
+            <div class="spinner-border text-success mb-3" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <h5>Processing your data...</h5>
+        </div>
+    </div>
+</div>
+
+<script>
+// Form submission loading state
+document.addEventListener('DOMContentLoaded', function() {
+    const forms = document.querySelectorAll('form');
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    
+    forms.forEach(form => {
+        form.addEventListener('submit', function(e) {
+            // Show loading overlay
+            loadingOverlay.classList.remove('d-none');
+            
+            //Disable submit button to prevent double submission
+            const submitBtn = form.querySelector('button[type="submit"]');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Processing...';
+            }
+        });
+    });
+    
+    // Auto-hide loading overlay after 10 seconds as fallback
+    setTimeout(() => {
+        loadingOverlay.classList.add('d-none');
+    }, 10000);
+});
+
+// Progressive Web App - Add to home screen prompt
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+    // Prevent Chrome 67 and earlier from automatically showing the prompt
+    e.preventDefault();
+    // Stash the event so it can be triggered later
+    deferredPrompt = e;
+    
+    // Show install banner (you can customize this)
+    showInstallBanner();
+});
+
+function showInstallBanner() {
+    // Create a simple banner to prompt installation
+    const banner = document.createElement('div');
+    banner.className = 'alert alert-info alert-dismissible fade show position-fixed top-0 start-50 translate-middle-x mt-3';
+    banner.style.zIndex = '1050';
+    banner.innerHTML = `
+        <i class="fas fa-mobile-alt me-2"></i>
+        <strong>Install Avo Vision GBVC</strong> for easier access!
+        <button type="button" class="btn btn-sm btn-outline-info ms-2" onclick="installApp()">Install</button>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+    document.body.appendChild(banner);
+    
+    // Auto-hide after 8 seconds
+    setTimeout(() => {
+        if (banner.parentNode) {
+            banner.parentNode.removeChild(banner);
+        }
+    }, 8000);
+}
+
+function installApp() {
+    if (deferredPrompt) {
+        // Show the prompt
+        deferredPrompt.prompt();
+        // Wait for the user to respond to the prompt
+        deferredPrompt.userChoice.then((choiceResult) => {
+            if (choiceResult.outcome === 'accepted') {
+                console.log('User accepted the install prompt');
+            } else {
+                console.log('User dismissed the install prompt');
+            }
+            deferredPrompt = null;
+        });
+    }
+}
+
+// Form validation and UX improvements
+document.addEventListener('DOMContentLoaded', function() {
+    // Add floating labels effect
+    const inputs = document.querySelectorAll('.form-control, .form-select');
+    inputs.forEach(input => {
+        input.addEventListener('focus', function() {
+            this.closest('.form-group').classList.add('focused');
+        });
+        
+        input.addEventListener('blur', function() {
+            if (!this.value) {
+                this.closest('.form-group').classList.remove('focused');
+            }
+        });
+        
+        // Check if input has value on page load
+        if (input.value) {
+            input.closest('.form-group').classList.add('focused');
+        }
+    });
+    
+    // Auto-save form data to localStorage (as backup)
+    const formInputs = document.querySelectorAll('input, select, textarea');
+    formInputs.forEach(input => {
+        // Load saved data
+        const savedValue = localStorage.getItem(`form_${input.name}`);
+        if (savedValue && !input.value) {
+            input.value = savedValue;
+        }
+        
+        // Save data on change
+        input.addEventListener('change', function() {
+            localStorage.setItem(`form_${this.name}`, this.value);
+        });
+    });
+    
+    // Clear localStorage on successful form submission
+    window.addEventListener('beforeunload', function() {
+        // Only clear if we're navigating to success page
+        if (window.location.href.includes('success')) {
+            formInputs.forEach(input => {
+                localStorage.removeItem(`form_${input.name}`);
+            });
+        }
+    });
+});
+
+// Responsive file input styling
+document.addEventListener('DOMContentLoaded', function() {
+    const fileInputs = document.querySelectorAll('input[type="file"]');
+    fileInputs.forEach(input => {
+        input.addEventListener('change', function() {
+            const fileName = this.files[0]?.name || 'No file chosen';
+            const label = this.closest('.form-group').querySelector('.file-label');
+            if (label) {
+                label.textContent = fileName;
+            } else {
+                // Create label if it doesn't exist
+                const newLabel = document.createElement('small');
+                newLabel.className = 'text-muted file-label';
+                newLabel.textContent = fileName;
+                this.parentNode.appendChild(newLabel);
+            }
+        });
+    });
+});
+</script>
+
+<style>
+/* Custom CSS for enhanced UX */
+.form-group.focused .form-label {
+    color: #A2CC39;
+    font-weight: bold;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #A2CC39;
+    box-shadow: 0 0 0 0.2rem rgba(162, 204, 57, 0.25);
+}
+
+.btn-success {
+    background-color: #A2CC39;
+    border-color: #A2CC39;
+}
+
+.btn-success:hover {
+    background-color: #8fb832;
+    border-color: #8fb832;
+}
+
+.progress-bar {
+    transition: width 0.5s ease;
+}
+
+.card {
+    border: none;
+    border-radius: 15px;
+}
+
+.card-header {
+    border-radius: 15px 15px 0 0 !important;
+}
+
+.alert {
+    border-radius: 10px;
+}
+
+.form-control, .form-select {
+    border-radius: 8px;
+    border: 2px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(162, 204, 57, 0.15);
+}
+
+.btn {
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+/* Mobile responsive improvements */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 10px;
+    }
+    
+    .card {
+        margin: 10px 0;
+    }
+    
+    .btn-lg {
+        padding: 15px 20px;
+        font-size: 1.1rem;
+    }
+}
+
+/* Loading animation */
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+}
+
+/* PWA install banner */
+.alert.position-fixed {
+    max-width: 400px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Smooth transitions */
+* {
+    transition: all 0.3s ease;
+}
+
+/* Custom checkbox and radio styling */
+.form-check-input:checked {
+    background-color: #A2CC39;
+    border-color: #A2CC39;
+}
+
+.form-check-input:focus {
+    border-color: #A2CC39;
+    box-shadow: 0 0 0 0.2rem rgba(162, 204, 57, 0.25);
+}
+</style>
+{% endblock %}
